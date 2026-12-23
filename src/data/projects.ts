@@ -5,15 +5,19 @@ export const projects: readonly PortfolioProject[] = [
     id: "worksync-ai",
     name: "WorkSync AI",
     description:
-      "A workspace and team collaboration application with backend authorization and workspace management functionality.",
+      "A workspace and team collaboration application in development, with authentication, workspace management, and membership authorization.",
     priority: "featured",
     status: "In Development",
     screenshots: null,
     liveDemoUrl: null,
-    githubUrl: null,
+    githubUrl: "https://github.com/mahimeshmukherjee87-glitch/WorkSync-AI-",
     caseStudyUrl: null,
-    technologies: [],
-    keyFeatures: ["Backend authorization", "Workspace management"],
+    technologies: ["React", "TypeScript", "Node.js", "Express.js", "MongoDB", "Mongoose"],
+    keyFeatures: [
+      "Authentication and session security",
+      "Workspace management backend",
+      "Workspace membership and authorization",
+    ],
   },
   {
     id: "bank-transaction-system",

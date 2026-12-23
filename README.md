@@ -26,7 +26,7 @@ npm run build
 ## Project structure
 
 ```text
-public/                 Static files such as an approved resume or images
+public/                 Add only when approved static assets are supplied
 src/
   components/
     common/             Container and Button primitives
@@ -46,7 +46,14 @@ docs/                   Architecture, design system, roadmap, and phase report
 
 - Responsive single-page preview with Home, About, Skills, Experience, Projects, Education, Certifications, Resume, and Contact content.
 - Dark theme by default, light theme toggle, keyboard focus styles, reduced-motion handling, and responsive navigation.
-- Optional project URLs and screenshots stay `null` until supplied; unavailable actions are hidden. A resume button is disabled because no resume file was provided.
+- Project URLs and screenshots stay `null` until supplied; unavailable actions are hidden. WorkSync AI has a verified repository link and no live demo URL. A resume button is disabled because no resume file was provided.
 - No contact backend, project detail pages, admin dashboard, or deployment configuration is included in Phase 1.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), and [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Phase 1 verification status
+
+- `npm ci`, typecheck, lint, formatting, tests, and production build passed locally.
+- Browser screenshots and rendered viewport checks are pending: the installed Edge headless browser could not initialize its GPU process in this environment.
+- No Git remote is configured. GitHub Actions, PR review, and merge are pending the portfolio repository URL.
+- See [docs/PHASE_1_REPORT.md](docs/PHASE_1_REPORT.md) for the full results and limitations.

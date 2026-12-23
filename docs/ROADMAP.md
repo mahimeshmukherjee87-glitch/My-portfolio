@@ -9,11 +9,19 @@
 - [x] ESLint, Prettier, Vitest, React Testing Library, and CI workflow
 - [x] Architecture and design documentation
 
+### Final verification and GitHub integration
+
+- [x] Clean `npm ci` install and all local type, lint, format, test, and build checks
+- [x] Update WorkSync AI with the supplied repository, technologies, and verified features
+- [ ] Real-browser checks and desktop/mobile screenshots (Edge GPU startup blocked in this session)
+- [ ] Configure the portfolio remote, push branches, run GitHub Actions, open a PR, and obtain review (repository URL pending)
+- [ ] Merge after required CI and approval
+
 ## Phase 2 — Content and interaction refinement
 
 - Confirm the resume file and add the real download asset.
 - Add approved project screenshots and any verified demo or case-study URLs.
-- Review all project copy and technologies against the source repositories.
+- Recheck project copy and technologies against their source repositories before adding further claims.
 - Refine section-level interactions and responsive behavior from recruiter feedback.
 
 ## Later phases

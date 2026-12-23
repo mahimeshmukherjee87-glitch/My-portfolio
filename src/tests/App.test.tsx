@@ -63,11 +63,18 @@ describe("portfolio preview", () => {
     expect(menuButton.getAttribute("aria-expanded")).toBe("false");
   });
 
-  it("keeps unavailable project and resume links from appearing as active links", () => {
+  it("shows the verified WorkSync AI repository and hides its unavailable live demo", () => {
     render(<App />);
 
-    expect(screen.queryByRole("link", { name: "Source code for WorkSync AI" })).toBeNull();
+    expect(
+      screen
+        .getByRole("link", { name: "Source code for WorkSync AI" })
+        .getAttribute("href"),
+    ).toBe("https://github.com/mahimeshmukherjee87-glitch/WorkSync-AI-");
     expect(screen.queryByRole("link", { name: "Live demo for WorkSync AI" })).toBeNull();
+    expect(screen.getByText("Mongoose")).toBeTruthy();
+    expect(screen.getByText("Authentication and session security")).toBeTruthy();
+    expect(screen.getByText("Workspace membership and authorization")).toBeTruthy();
     expect(
       screen.getByRole("button", { name: "Download Resume" }).hasAttribute("disabled"),
     ).toBe(true);
