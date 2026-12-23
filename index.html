@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1120" />
+    <meta
+      name="description"
+      content="Mahimesh Mukherjee is a full stack and backend developer from Howrah, India, focused on secure, scalable, and maintainable web applications."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mahimesh Mukherjee — Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Computer Science graduate building dependable web applications from API to interface."
+    />
+    <meta property="og:locale" content="en_IN" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>Mahimesh Mukherjee — Full Stack Developer</title>
+    <script>
+      try {
+        const savedTheme = window.localStorage.getItem("portfolio-theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // Keep the default theme if browser storage is unavailable.
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
