@@ -55,5 +55,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DESIGN_SYSTEM.md](docs/D
 
 - `npm ci`, typecheck, lint, formatting, tests, and production build passed locally.
 - Browser screenshots and rendered viewport checks are pending: the installed Edge headless browser could not initialize its GPU process in this environment.
-- No Git remote is configured. GitHub Actions, PR review, and merge are pending the portfolio repository URL.
+- Portfolio repository: [mahimeshmukherjee87-glitch/My-portfolio](https://github.com/mahimeshmukherjee87-glitch/My-portfolio).
+- [PR #1](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/1) targets `main`; push and pull-request CI passed on commit `7c347c7`.
+- The repository owner is the only collaborator and authorized merge after checks pass. A documentation update will trigger a final CI rerun before merge.
 - See [docs/PHASE_1_REPORT.md](docs/PHASE_1_REPORT.md) for the full results and limitations.

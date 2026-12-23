@@ -14,8 +14,11 @@
 - [x] Clean `npm ci` install and all local type, lint, format, test, and build checks
 - [x] Update WorkSync AI with the supplied repository, technologies, and verified features
 - [ ] Real-browser checks and desktop/mobile screenshots (Edge GPU startup blocked in this session)
-- [ ] Configure the portfolio remote, push branches, run GitHub Actions, open a PR, and obtain review (repository URL pending)
-- [ ] Merge after required CI and approval
+- [x] Configure the portfolio remote, push both branches, and open PR #1 targeting `main`
+- [x] Verify push and pull-request CI runs passed on commit `7c347c7`
+- [x] Complete code review with no blocking issues; repository owner authorized merge
+- [ ] Verify final CI rerun for this documentation update, then merge PR #1 without bypassing branch rules
+- [ ] Synchronize local `main` from `origin/main` after merge
 
 ## Phase 2 — Content and interaction refinement
 
