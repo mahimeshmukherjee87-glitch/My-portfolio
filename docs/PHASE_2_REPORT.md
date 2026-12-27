@@ -6,7 +6,7 @@
 
 - Reworked the hero around Mahimesh Mukherjee’s verified professional title, location, and recruiter-focused introduction.
 - Added project, resume, and contact actions plus the verified GitHub and LinkedIn profiles.
-- Added a profile image area with an explicit placeholder because no supplied profile photo was available.
+- Kept the requested professional profile-photo placeholder. The referenced old photo was not published.
 - Expanded About with the supplied B.Tech background, internship work, MERN projects, and focus areas. No experience, testimonials, or performance figures were added.
 - Improved sticky navigation with active-section state, responsive menu behavior, Escape support, and return of keyboard focus to the menu toggle.
 - Preserved the dark/light theme, reduced-motion behavior, existing sections, TypeScript architecture, and project links.
@@ -14,8 +14,11 @@
 
 ## Assets and verified links
 
-- Profile photo: not supplied; the designed placeholder remains in use.
-- Latest approved CV: not supplied. `profile.resumeUrl` remains `null`, and Download Resume is disabled. No PDF links or personal details were fabricated.
+- Profile photo: an old image was referenced, but the request was to keep a temporary placeholder. The photo was not copied or published.
+- CV: a PDF was referenced but not identified as approved for public distribution. `profile.resumeUrl` remains `null`, and Download Resume is disabled.
+- Prepared photo path: `public/images/profile.webp`. Set `profile.photoUrl` to `/images/profile.webp` after the approved photo is added.
+- Prepared resume path: `public/resume/Mahimesh_Mukherjee_CV.pdf`. Set `profile.resumeUrl` to `/resume/Mahimesh_Mukherjee_CV.pdf` after the approved CV is added.
+- Both public folders are present with empty `.gitkeep` markers. No unapproved image or PDF content was copied.
 - GitHub: [Mahi-06-24](https://github.com/Mahi-06-24)
 - LinkedIn: [Mahimesh Mukherjee](https://www.linkedin.com/in/mahimesh-mukherjee-149428212/)
 - Email: `mahimeshmukherjee8@gmail.com`
@@ -29,7 +32,7 @@
 | `npm run typecheck`    | Passed                                                      |
 | `npm run lint`         | Passed                                                      |
 | `npm run format:check` | Passed                                                      |
-| `npm test`             | Passed; 6 tests                                             |
+| `npm test`             | Passed; 7 tests                                             |
 | `npm run build`        | Passed                                                      |
 
 ## Browser verification
@@ -45,7 +48,7 @@ Chrome headless was driven through the DevTools protocol. Viewport checks found 
 |  1440 px |        None         |     None     | Hidden; desktop links shown |
 |  1920 px |        None         |     None     | Hidden; desktop links shown |
 
-Additional checks passed for dark/light theme switching, supplied profile placeholder rendering, working GitHub and LinkedIn destinations, active-section updates while scrolling, mobile menu open/close, Escape handling and focus return, closing after link selection, and `prefers-reduced-motion` behavior. No supplied image was available to load; the intentionally local placeholder rendered without a broken image request.
+Additional checks passed for dark/light theme switching, placeholder rendering, the future photo and resume configuration paths, working GitHub and LinkedIn destinations, active-section updates while scrolling, mobile menu open/close, Escape handling and focus return, closing after link selection, and `prefers-reduced-motion` behavior. The placeholder rendered without broken image requests.
 
 ## Screenshots
 
@@ -78,6 +81,7 @@ Captured at 1440 × 1000 (desktop) and 390 × 844 (mobile).
 - `src/styles/global.css`
 - `src/tests/App.test.tsx`
 - `index.html`, `public/favicon.svg`, `README.md`, and `docs/ROADMAP.md`
+- Prepared `public/images/` and `public/resume/` directories with empty markers
 - Four screenshots under `docs/screenshots/`
 
 ## Phase 3 input

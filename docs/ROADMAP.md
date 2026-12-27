@@ -18,6 +18,7 @@
 - [x] About section with supplied education, internship experience, MERN project background, and focus areas
 - [x] Sticky navigation, active-section state, responsive menu, theme control, and keyboard close behavior
 - [x] Automated interaction tests and reduced-motion support
+- [x] Prepare profile and resume destinations; keep unapproved assets unpublished
 - [x] Browser checks at 360, 390, 768, 1024, 1440, and 1920 pixel widths
 - [x] Desktop/mobile screenshots in dark and light themes
 - [x] Local type, lint, format, test, and build checks
