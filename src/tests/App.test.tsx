@@ -63,6 +63,47 @@ describe("portfolio preview", () => {
     expect(menuButton.getAttribute("aria-expanded")).toBe("false");
   });
 
+  it("marks the active navigation link and closes the menu with Escape", () => {
+    render(<App />);
+
+    expect(screen.getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBe(
+      "location",
+    );
+
+    const menuButton = screen.getByRole("button", { name: "Open navigation menu" });
+    fireEvent.click(menuButton);
+    fireEvent.keyDown(document, { key: "Escape" });
+
+    const closedMenuButton = screen.getByRole("button", { name: "Open navigation menu" });
+    expect(document.activeElement).toBe(closedMenuButton);
+    expect(closedMenuButton.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("shows the requested introduction, verified social links, and About highlights", () => {
+    render(<App />);
+
+    expect(screen.getByRole("heading", { name: "Mahimesh Mukherjee" })).toBeTruthy();
+    expect(screen.getByText("Junior Full-Stack Developer")).toBeTruthy();
+    expect(screen.getByText("JavaScript & MERN Stack")).toBeTruthy();
+    expect(
+      screen
+        .getAllByRole("link")
+        .some((link) => link.getAttribute("href") === "https://github.com/Mahi-06-24"),
+    ).toBe(true);
+    expect(
+      screen
+        .getAllByRole("link")
+        .some(
+          (link) =>
+            link.getAttribute("href") ===
+            "https://www.linkedin.com/in/mahimesh-mukherjee-149428212/",
+        ),
+    ).toBe(true);
+    expect(screen.getByRole("img", { name: /Profile photo placeholder/ })).toBeTruthy();
+    expect(screen.getByText("MERN Stack development")).toBeTruthy();
+    expect(screen.getByText("REST API development")).toBeTruthy();
+  });
+
   it("shows the verified WorkSync AI repository and hides its unavailable live demo", () => {
     render(<App />);
 

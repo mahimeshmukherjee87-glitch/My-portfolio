@@ -6,6 +6,7 @@ export interface Profile {
   linkedInUrl: string;
   githubUrl: string;
   summary: string;
+  photoUrl: string | null;
   resumeUrl: string | null;
 }
 

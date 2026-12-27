@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { navigationItems } from "../../config/navigation";
 import { profile } from "../../data/profile";
@@ -12,7 +12,45 @@ interface NavbarProps {
 
 export function Navbar({ theme, onThemeChange }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState("#home");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const nextTheme = theme === "dark" ? "light" : "dark";
+
+  useEffect(() => {
+    const sections = navigationItems
+      .map((item) => document.querySelector<HTMLElement>(item.href))
+      .filter((section): section is HTMLElement => section !== null);
+
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+
+        if (visibleSection) setActiveHref(`#${visibleSection.target.id}`);
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.25, 0.5, 0.75] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [menuOpen]);
 
   return (
     <header className="site-header">
@@ -30,7 +68,16 @@ export function Navbar({ theme, onThemeChange }: NavbarProps) {
           id="site-navigation"
         >
           {navigationItems.map((item) => (
-            <a href={item.href} key={item.href} onClick={() => setMenuOpen(false)}>
+            <a
+              aria-current={activeHref === item.href ? "location" : undefined}
+              className={activeHref === item.href ? "is-active" : undefined}
+              href={item.href}
+              key={item.href}
+              onClick={() => {
+                setActiveHref(item.href);
+                setMenuOpen(false);
+              }}
+            >
               {item.label}
             </a>
           ))}
@@ -59,6 +106,7 @@ export function Navbar({ theme, onThemeChange }: NavbarProps) {
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             className="menu-toggle"
             onClick={() => setMenuOpen((open) => !open)}
+            ref={menuButtonRef}
             type="button"
           >
             {menuOpen ? (
