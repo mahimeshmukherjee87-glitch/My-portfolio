@@ -66,7 +66,7 @@ Desktop captures are 1425 × 6744 px from a 1440 px viewport. Mobile captures ar
 - `src/components/sections/ExperienceSection.tsx`
 - `src/components/sections/EducationSection.tsx`
 - `src/components/sections/CertificationCard.tsx`
-- `src/data/skills.ts`, `experience.ts`, `education.ts`, and `certifications.ts`
+- `src/data/skills.ts`, `experience.ts`, and `education.ts`
 - `src/types/portfolio.ts`, `src/tests/App.test.tsx`, and `src/styles/global.css`
 - `README.md`, `docs/ROADMAP.md`, this report, and four Phase 3 screenshots
 
