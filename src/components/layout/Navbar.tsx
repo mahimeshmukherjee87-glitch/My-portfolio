@@ -8,15 +8,18 @@ import { Container } from "../common/Container";
 interface NavbarProps {
   theme: Theme;
   onThemeChange: (theme: Theme) => void;
+  isCaseStudyPage?: boolean;
 }
 
-export function Navbar({ theme, onThemeChange }: NavbarProps) {
+export function Navbar({ theme, onThemeChange, isCaseStudyPage = false }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const nextTheme = theme === "dark" ? "light" : "dark";
 
   useEffect(() => {
+    if (isCaseStudyPage) return;
+
     const sections = navigationItems
       .map((item) => document.querySelector<HTMLElement>(item.href))
       .filter((section): section is HTMLElement => section !== null);
@@ -36,7 +39,7 @@ export function Navbar({ theme, onThemeChange }: NavbarProps) {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [isCaseStudyPage]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -55,7 +58,11 @@ export function Navbar({ theme, onThemeChange }: NavbarProps) {
   return (
     <header className="site-header">
       <Container className="nav-shell">
-        <a aria-label={`${profile.name}, home`} className="brand" href="#home">
+        <a
+          aria-label={`${profile.name}, home`}
+          className="brand"
+          href={isCaseStudyPage ? "/#home" : "#home"}
+        >
           <span aria-hidden="true" className="brand-mark">
             M.
           </span>
@@ -69,12 +76,16 @@ export function Navbar({ theme, onThemeChange }: NavbarProps) {
         >
           {navigationItems.map((item) => (
             <a
-              aria-current={activeHref === item.href ? "location" : undefined}
-              className={activeHref === item.href ? "is-active" : undefined}
-              href={item.href}
+              aria-current={
+                !isCaseStudyPage && activeHref === item.href ? "location" : undefined
+              }
+              className={
+                !isCaseStudyPage && activeHref === item.href ? "is-active" : undefined
+              }
+              href={isCaseStudyPage ? `/${item.href}` : item.href}
               key={item.href}
               onClick={() => {
-                setActiveHref(item.href);
+                if (!isCaseStudyPage) setActiveHref(item.href);
                 setMenuOpen(false);
               }}
             >

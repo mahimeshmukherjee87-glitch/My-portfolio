@@ -1,6 +1,6 @@
 # Mahimesh Portfolio
 
-A responsive personal portfolio for Mahimesh Mukherjee. Phase 3 organizes technical skills, professional experience, education, and a verified certification while preserving the completed Phase 1 and Phase 2 work.
+A responsive personal portfolio for Mahimesh Mukherjee. Phase 4 adds a recruiter-focused project showcase and shareable technical case studies while preserving the completed Phase 1, Phase 2, and Phase 3 work.
 
 ## Getting started
 
@@ -28,14 +28,15 @@ npm run build
 ```text
 public/
   images/profile.webp   Approved, optimized profile photo
+  images/projects/      Reserved project screenshot folders by project
   resume/Mahimesh_Mukherjee_CV.pdf  Approved CV for public download
 src/
   components/
     common/             Container and Button primitives
     layout/             Sticky navigation and footer
-    sections/           Portfolio sections and reusable certification card
+    sections/           Portfolio sections, project cards, gallery, and case studies
     ui/                 Section heading and small presentation components
-  config/               Navigation configuration
+  config/               Navigation and lightweight project route configuration
   data/                 Typed profile, project, skill, experience, and education content
   styles/               Theme tokens and responsive global styles
   tests/                UI behavior tests
@@ -49,18 +50,23 @@ docs/                   Architecture, design system, roadmap, reports, and scree
 - Recruiter-focused homepage with the verified professional title, location, project and contact actions, verified GitHub and LinkedIn links, and the supplied approved profile photo in optimized WebP format.
 - About section with the supplied education, internship experience, MERN project background, and verified focus areas.
 - Sticky responsive navigation with active-section state, Escape support, theme toggle, and reduced-motion support.
-- Existing Skills, Experience, Projects, Education, Certifications, and Contact sections are retained. WorkSync AI keeps its project details, but has no public source link or live-demo URL because the supplied repository is unavailable to public visitors.
-- Resume download is enabled for the approved CV. Its unavailable WorkSync AI hyperlink was removed while preserving the visible CV content, layout, and all other link annotations. No project screenshot, demo, or case-study links were invented.
+- Skills, Experience, Education, Certifications, and Contact remain intact. Projects now feature WorkSync AI and three additional project cards, each with a directly shareable case study.
+- WorkSync AI has no source button because its repository returned 404 to an unauthenticated public GitHub API request. Its visibility was not changed. No live demo URLs were supplied or verified, so demo buttons are hidden.
+- No project screenshots were supplied. Cards and case studies use text-first layouts; reserved screenshot folders are under `public/images/projects/`.
+- Case studies are available at `/projects/:projectId`. Static hosting must rewrite these paths to `index.html` while preserving the requested URL; no hosting configuration has been added.
+- Resume download is enabled for the approved CV. Its unavailable WorkSync AI hyperlink was removed while preserving the visible CV content, layout, and all other link annotations. No project screenshots or live demo URLs were invented.
 - Technical skills are grouped into eight recruiter-friendly categories with matching icons. TypeScript remains in the application codebase and is not listed as a personal skill.
 - Experience is presented as an internship timeline with the supplied responsibilities and Travclicks project context. Education is shown newest first with the supplied CGPAs and locations.
 - The reusable certification card links to the publicly viewable Internshala Core Java training certificate. No credential ID or issue date is repeated in the portfolio.
-- No contact backend, project detail pages, admin dashboard, or deployment configuration is included.
+- No contact backend, admin dashboard, or deployment configuration is included.
 
-## Phase 2 verification
+## Verification and project history
 
 - Phase 2 verification and screenshots are recorded in [docs/PHASE_2_REPORT.md](docs/PHASE_2_REPORT.md).
 - Phase 3 checks include the skill groups, internship facts, education order, accessible certificate link, resume download, theme behavior, and responsive navigation.
 - Phase 3 screenshots in both themes are in [docs/screenshots](docs/screenshots/); results are recorded in [docs/PHASE_3_REPORT.md](docs/PHASE_3_REPORT.md).
-- Phase 3 work is on `feature/phase-3-skills-experience-education` in [PR #3](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/3), targeting `main`. Merge awaits your authorization after required checks and final review; branch protection remains in force.
+- Phase 3 merged through [PR #3](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/3) at `96a1e3e`.
+- Phase 4 local and browser verification, screenshots, and repository link checks are recorded in [docs/PHASE_4_REPORT.md](docs/PHASE_4_REPORT.md).
+- Phase 4 work is on `feature/phase-4-projects-case-studies`; its pull request and CI status are recorded in the Phase 4 report.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), [docs/ROADMAP.md](docs/ROADMAP.md), and [docs/PHASE_1_REPORT.md](docs/PHASE_1_REPORT.md).

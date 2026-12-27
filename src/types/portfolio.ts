@@ -37,7 +37,30 @@ export interface ExperienceEntry {
   highlights: readonly string[];
 }
 
-export type ProjectStatus = "In Development" | "Completed" | "Archived";
+export type ProjectStatus = "In Development" | "Learning Project" | "Not specified";
+
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface ProjectArchitectureLayer {
+  label: string;
+  detail: string;
+}
+
+export interface ProjectCaseStudy {
+  overview: string;
+  problemStatement: string;
+  architecture: readonly ProjectArchitectureLayer[];
+  implementedFeatures: readonly string[];
+  securityAndAuthorization?: readonly string[];
+  technicalChallenges?: readonly string[];
+  testingAndVerification?: readonly string[];
+  currentDevelopmentStatus: string;
+  futureEnhancements?: readonly string[];
+}
 
 export interface PortfolioProject {
   id: string;
@@ -45,12 +68,13 @@ export interface PortfolioProject {
   description: string;
   priority?: "featured" | "standard";
   status?: ProjectStatus | null;
-  screenshots?: readonly string[] | null;
+  screenshots?: readonly ProjectScreenshot[] | null;
   liveDemoUrl?: string | null;
   githubUrl?: string | null;
   caseStudyUrl?: string | null;
   technologies: readonly string[];
   keyFeatures?: readonly string[] | null;
+  caseStudy?: ProjectCaseStudy | null;
 }
 
 export interface EducationEntry {
