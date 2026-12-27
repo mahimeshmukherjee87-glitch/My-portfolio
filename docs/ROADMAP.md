@@ -18,14 +18,15 @@
 - [x] About section with supplied education, internship experience, MERN project background, and focus areas
 - [x] Sticky navigation, active-section state, responsive menu, theme control, and keyboard close behavior
 - [x] Automated interaction tests and reduced-motion support
-- [x] Prepare profile and resume destinations; keep unapproved assets unpublished
+- [x] Publish the approved profile photo and CV at their prepared paths; enable the resume download
+- [x] Remove the unavailable WorkSync AI repository link from the CV and portfolio without changing CV content or layout
 - [x] Browser checks at 360, 390, 768, 1024, 1440, and 1920 pixel widths
 - [x] Desktop/mobile screenshots in dark and light themes
 - [x] Local type, lint, format, test, and build checks
 - [x] Update README and publish the Phase 2 report
-- [x] Push branch, open PR #2 targeting `main`, verify branch and PR CI, and complete code review
-- [ ] Confirm CV public-distribution approval, correct its broken WorkSync AI link, add the approved PDF, and verify download behavior
-- [ ] Request owner approval before merging; do not merge before approval
+- [x] Push the final Phase 2 changes to PR #2, verify mandatory CI, and complete the final code review
+- [x] Receive owner authorization to merge once mandatory checks pass and no blocking issues remain
+- [ ] Merge PR #2 under repository branch-protection rules and synchronize local `main` with `origin/main`
 
 ## Phase 3 — Project media and next-step planning
 

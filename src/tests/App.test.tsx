@@ -1,9 +1,12 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "../App";
 import { profile } from "../data/profile";
 
 const approvedPhotoUrl = profile.photoUrl;
+const approvedResumeUrl = profile.resumeUrl;
 
 afterEach(() => {
   cleanup();
@@ -12,7 +15,7 @@ afterEach(() => {
   document.documentElement.style.colorScheme = "dark";
   document.querySelector('meta[name="theme-color"]')?.remove();
   profile.photoUrl = approvedPhotoUrl;
-  profile.resumeUrl = null;
+  profile.resumeUrl = approvedResumeUrl;
 });
 
 describe("portfolio preview", () => {
@@ -111,6 +114,23 @@ describe("portfolio preview", () => {
     expect(screen.getByText("REST API development")).toBeTruthy();
   });
 
+  it("serves the approved CV through enabled download links", () => {
+    render(<App />);
+
+    expect(profile.resumeUrl).toBe("/resume/Mahimesh_Mukherjee_CV.pdf");
+    const resumeLinks = screen.getAllByRole("link", { name: "Download Resume" });
+    expect(resumeLinks).toHaveLength(2);
+    for (const link of resumeLinks) {
+      expect(link.getAttribute("href")).toBe(profile.resumeUrl);
+      expect(link.hasAttribute("download")).toBe(true);
+    }
+
+    const pdf = readFileSync(
+      resolve(process.cwd(), "public/resume/Mahimesh_Mukherjee_CV.pdf"),
+    );
+    expect(pdf.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+  });
+
   it("uses centralized future photo and resume paths without changing the homepage", () => {
     profile.photoUrl = "/images/test-profile.webp";
     profile.resumeUrl = "/resume/Mahimesh_Mukherjee_CV.pdf";
@@ -138,21 +158,17 @@ describe("portfolio preview", () => {
     expect(screen.getByRole("img", { name: /Profile photo placeholder/ })).toBeTruthy();
   });
 
-  it("shows the verified WorkSync AI repository and hides its unavailable live demo", () => {
+  it("keeps WorkSync AI project details without showing unavailable source or demo links", () => {
     render(<App />);
 
-    expect(
-      screen
-        .getByRole("link", { name: "Source code for WorkSync AI" })
-        .getAttribute("href"),
-    ).toBe("https://github.com/mahimeshmukherjee87-glitch/WorkSync-AI-");
+    expect(screen.getByRole("heading", { name: "WorkSync AI" })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Source code for WorkSync AI" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Live demo for WorkSync AI" })).toBeNull();
     expect(screen.getByText("Mongoose")).toBeTruthy();
     expect(screen.getByText("Authentication and session security")).toBeTruthy();
     expect(screen.getByText("Workspace membership and authorization")).toBeTruthy();
-    expect(
-      screen.getByRole("button", { name: "Download Resume" }).hasAttribute("disabled"),
-    ).toBe(true);
+    const resumeLinks = screen.getAllByRole("link", { name: "Download Resume" });
+    expect(resumeLinks.length).toBeGreaterThan(0);
     expect(
       screen.getByRole("link", { name: "Source code for Bank Transaction System" }),
     ).toBeTruthy();

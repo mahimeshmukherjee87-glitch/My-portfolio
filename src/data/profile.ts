@@ -10,6 +10,5 @@ export const profile: Profile = {
   summary:
     "B.Tech Computer Science and Engineering graduate with internship experience in backend application support, functional testing, and data validation. I build secure, maintainable, and user-focused web applications with the MERN stack.",
   photoUrl: "/images/profile.webp",
-  // resumeUrl: "/resume/Mahimesh_Mukherjee_CV.pdf",
-  resumeUrl: null,
+  resumeUrl: "/resume/Mahimesh_Mukherjee_CV.pdf",
 };
