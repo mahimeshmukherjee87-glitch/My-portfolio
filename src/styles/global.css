@@ -727,8 +727,8 @@ button.button {
 }
 
 .skill-card {
-  min-height: 250px;
-  padding: 1.2rem;
+  min-height: 265px;
+  padding: 1.25rem;
   border: 1px solid var(--line);
   border-radius: 0.95rem;
   background: var(--surface);
@@ -751,22 +751,35 @@ button.button {
   color: var(--primary);
 }
 
+.skill-icon {
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--line));
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+
 .skill-index {
   color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
 }
 
 .skill-card h3 {
-  margin: 1.2rem 0 0.35rem;
-  font-size: 1rem;
+  margin: 1rem 0 0.35rem;
+  font-size: 0.98rem;
   font-weight: 620;
   letter-spacing: -0.03em;
+  line-height: 1.4;
 }
 
 .skill-card > p {
-  min-height: 2.8rem;
+  min-height: 2.6rem;
   margin: 0;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   line-height: 1.65;
 }
 
@@ -786,18 +799,19 @@ button.button {
   background: color-mix(in srgb, var(--surface-raised) 65%, transparent);
   color: var(--muted);
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.57rem;
-  line-height: 1.25;
+  font-size: 0.61rem;
+  line-height: 1.35;
 }
 
 .experience-list {
-  max-width: 900px;
+  max-width: 960px;
+  margin-inline: auto;
 }
 
 .experience-card {
   display: grid;
-  grid-template-columns: 2.2rem minmax(0, 1fr);
-  gap: 1rem;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 1.1rem;
 }
 
 .experience-rail {
@@ -819,13 +833,19 @@ button.button {
 .timeline-line {
   width: 1px;
   flex: 1;
-  min-height: 22rem;
-  margin-top: 0.75rem;
+  min-height: 25rem;
+  margin-top: 0.8rem;
   background: linear-gradient(var(--primary), var(--line));
 }
 
 .experience-main {
-  padding: 0 0 2.5rem;
+  min-width: 0;
+  margin-bottom: 1.5rem;
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 14px 38px color-mix(in srgb, var(--text) 5%, transparent);
 }
 
 .experience-heading-row {
@@ -833,6 +853,10 @@ button.button {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.experience-heading-copy {
+  min-width: 0;
 }
 
 .experience-period {
@@ -854,31 +878,47 @@ button.button {
   font-size: 0.82rem;
 }
 
-.circle-link {
-  display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
+.experience-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 7%, var(--surface));
   color: var(--primary);
-  transition:
-    color 150ms ease,
-    background-color 150ms ease,
-    border-color 150ms ease;
+  font-size: 0.67rem;
+  font-weight: 600;
 }
 
-.circle-link:hover {
-  border-color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 9%, var(--surface));
+.experience-project {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.7rem;
+  margin: 1.15rem 0 0;
+  padding: 0.75rem 0.85rem;
+  border-left: 2px solid var(--primary);
+  border-radius: 0 0.55rem 0.55rem 0;
+  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+}
+
+.experience-project .mono-label {
+  color: var(--accent);
+}
+
+.experience-project > span:last-child {
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 560;
 }
 
 .experience-location {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  margin: 1.2rem 0 1rem;
+  margin: 0.9rem 0 1rem;
   color: var(--muted);
   font-size: 0.72rem;
 }
@@ -889,7 +929,7 @@ button.button {
 
 .experience-highlights {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.7rem;
 }
 
 .experience-highlights li {
@@ -897,6 +937,7 @@ button.button {
   padding-left: 1.1rem;
   color: var(--muted);
   font-size: 0.8rem;
+  line-height: 1.65;
 }
 
 .experience-highlights li::before {
@@ -1119,8 +1160,7 @@ button.button {
 }
 
 .education-card,
-.certification-card,
-.education-note {
+.certification-card {
   border: 1px solid var(--line);
   border-radius: 0.8rem;
   background: var(--surface);
@@ -1146,18 +1186,60 @@ button.button {
   color: var(--primary);
 }
 
+.education-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+  margin-top: 0.35rem;
+}
+
 .education-card h4,
 .certification-card h4 {
-  margin: 0.35rem 0 0.2rem;
+  margin: 0;
   font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: -0.025em;
+  line-height: 1.5;
 }
 
-.education-card > p:last-child {
+.education-grade {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  color: var(--text);
+  font-size: 0.67rem;
+  font-weight: 600;
+}
+
+.education-grade .mono-label {
+  color: var(--muted);
+  font-size: 0.53rem;
+}
+
+.education-institution {
   margin: 0;
   color: var(--muted);
   font-size: 0.73rem;
+}
+
+.education-location {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.education-location svg {
+  flex: 0 0 auto;
+  color: var(--accent);
 }
 
 .certification-card {
@@ -1179,28 +1261,13 @@ button.button {
   color: var(--accent);
 }
 
-.certification-card > div {
+.certification-details {
   min-width: 0;
   flex: 1;
 }
 
 .certification-card h4 {
   margin-bottom: 0;
-}
-
-.education-note {
-  padding: 0.9rem 1rem;
-  background: color-mix(in srgb, var(--surface) 56%, transparent);
-}
-
-.education-note .mono-label {
-  color: var(--accent);
-}
-
-.education-note p {
-  margin: 0.3rem 0 0;
-  color: var(--muted);
-  font-size: 0.7rem;
 }
 
 .contact-section {
@@ -1588,12 +1655,22 @@ button.button {
   }
 
   .experience-heading-row {
-    align-items: center;
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .experience-heading-row h3 {
-    max-width: 17rem;
     font-size: 1.05rem;
+  }
+
+  .experience-main {
+    margin-bottom: 1rem;
+    padding: 1rem;
+  }
+
+  .education-card-heading {
+    flex-direction: column;
+    gap: 0.55rem;
   }
 
   .project-content {
@@ -1609,7 +1686,8 @@ button.button {
   }
 
   .certification-card .button {
-    margin-left: auto;
+    justify-content: center;
+    flex: 1 0 100%;
   }
 
   .contact-panel {

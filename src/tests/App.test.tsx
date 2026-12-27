@@ -1,12 +1,48 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import App from "../App";
+import { certifications } from "../data/certifications";
+import { education } from "../data/education";
+import { experience } from "../data/experience";
 import { profile } from "../data/profile";
+import { skillGroups } from "../data/skills";
 
 const approvedPhotoUrl = profile.photoUrl;
 const approvedResumeUrl = profile.resumeUrl;
+
+class TestIntersectionObserver implements IntersectionObserver {
+  readonly root: Element | Document | null;
+  readonly rootMargin: string;
+  readonly thresholds: readonly number[];
+
+  constructor(_callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+    this.root = options?.root ?? null;
+    this.rootMargin = options?.rootMargin ?? "0px";
+    this.thresholds = Array.isArray(options?.threshold)
+      ? options.threshold
+      : [options?.threshold ?? 0];
+  }
+
+  disconnect() {}
+
+  observe() {}
+
+  takeRecords() {
+    return [];
+  }
+
+  unobserve() {}
+}
+
+beforeAll(() => {
+  vi.stubGlobal("IntersectionObserver", TestIntersectionObserver);
+});
+
+afterAll(() => {
+  vi.unstubAllGlobals();
+});
 
 afterEach(() => {
   cleanup();
@@ -114,6 +150,85 @@ describe("portfolio preview", () => {
     expect(screen.getByText("REST API development")).toBeTruthy();
   });
 
+  it("renders the requested skill groups without listing TypeScript as a personal skill", () => {
+    render(<App />);
+
+    const skills = screen.getByRole("region", { name: "Skills across the stack." });
+    const expectedGroups = [
+      "Programming Languages",
+      "Frontend Development",
+      "Backend & APIs",
+      "Databases",
+      "Testing & Quality Assurance",
+      "DevOps & Development Tools",
+      "Third-Party Integrations",
+      "Additional Exposure",
+    ];
+
+    expect(skillGroups).toHaveLength(expectedGroups.length);
+    for (const label of expectedGroups) {
+      expect(within(skills).getByRole("heading", { name: label })).toBeTruthy();
+    }
+    expect(within(skills).getByText("React.js")).toBeTruthy();
+    expect(within(skills).getByText("Role-Based Access Control")).toBeTruthy();
+    expect(within(skills).getByText("Docker")).toBeTruthy();
+    expect(within(skills).getByText("Jest")).toBeTruthy();
+    expect(within(skills).queryByText("TypeScript")).toBeNull();
+  });
+
+  it("renders the internship timeline from the supplied experience details", () => {
+    render(<App />);
+
+    const section = screen.getByRole("region", { name: "Learning by contributing." });
+    const entry = experience[0];
+    if (!entry) throw new Error("Expected one experience entry");
+
+    expect(experience).toHaveLength(1);
+    expect(within(section).getByRole("heading", { name: entry.role })).toBeTruthy();
+    expect(within(section).getByText(entry.company)).toBeTruthy();
+    expect(within(section).getByText("Internship")).toBeTruthy();
+    expect(within(section).getByText(entry.period)).toBeTruthy();
+    expect(within(section).getByText(entry.project)).toBeTruthy();
+    expect(within(section).getByText(entry.location)).toBeTruthy();
+    for (const responsibility of entry.highlights) {
+      expect(within(section).getByText(responsibility)).toBeTruthy();
+    }
+  });
+
+  it("shows education in reverse chronological order with the supplied CGPAs and locations", () => {
+    render(<App />);
+
+    const section = screen.getByRole("region", { name: "A foundation for the work." });
+    const educationCards = [...section.querySelectorAll(".education-card h4")];
+
+    expect(education).toHaveLength(2);
+    expect(educationCards.map((heading) => heading.textContent)).toEqual(
+      education.map((entry) => entry.program),
+    );
+    expect(section.textContent).toContain("CGPA 6.69");
+    expect(section.textContent).toContain("CGPA 7.6");
+    for (const entry of education) {
+      expect(within(section).getByText(entry.institution)).toBeTruthy();
+      expect(within(section).getByText(entry.location)).toBeTruthy();
+      expect(within(section).getByText(entry.period)).toBeTruthy();
+    }
+  });
+
+  it("links to the verified public Core Java certificate", () => {
+    render(<App />);
+
+    expect(certifications).toHaveLength(1);
+    const certification = certifications[0];
+    if (!certification) throw new Error("Expected one certification entry");
+
+    const certificateLink = screen.getByRole("link", {
+      name: "View Core Java certificate",
+    });
+    expect(certificateLink.getAttribute("href")).toBe(certification.certificateUrl);
+    expect(certificateLink.getAttribute("target")).toBe("_blank");
+    expect(certificateLink.getAttribute("rel")).toContain("noreferrer");
+  });
+
   it("serves the approved CV through enabled download links", () => {
     render(<App />);
 
@@ -161,12 +276,19 @@ describe("portfolio preview", () => {
   it("keeps WorkSync AI project details without showing unavailable source or demo links", () => {
     render(<App />);
 
-    expect(screen.getByRole("heading", { name: "WorkSync AI" })).toBeTruthy();
+    const workSyncHeading = screen.getByRole("heading", { name: "WorkSync AI" });
+    const workSyncCard = workSyncHeading.closest("article");
+    if (!workSyncCard) throw new Error("Expected a WorkSync AI project card");
+
     expect(screen.queryByRole("link", { name: "Source code for WorkSync AI" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Live demo for WorkSync AI" })).toBeNull();
-    expect(screen.getByText("Mongoose")).toBeTruthy();
-    expect(screen.getByText("Authentication and session security")).toBeTruthy();
-    expect(screen.getByText("Workspace membership and authorization")).toBeTruthy();
+    expect(within(workSyncCard).getByText("Mongoose")).toBeTruthy();
+    expect(
+      within(workSyncCard).getByText("Authentication and session security"),
+    ).toBeTruthy();
+    expect(
+      within(workSyncCard).getByText("Workspace membership and authorization"),
+    ).toBeTruthy();
     const resumeLinks = screen.getAllByRole("link", { name: "Download Resume" });
     expect(resumeLinks.length).toBeGreaterThan(0);
     expect(

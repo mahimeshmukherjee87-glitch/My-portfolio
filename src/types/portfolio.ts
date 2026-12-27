@@ -13,14 +13,27 @@ export interface Profile {
 export interface SkillGroup {
   label: string;
   description: string;
+  icon: SkillGroupIcon;
   skills: readonly string[];
 }
+
+export type SkillGroupIcon =
+  | "languages"
+  | "frontend"
+  | "backend"
+  | "databases"
+  | "testing"
+  | "tooling"
+  | "integrations"
+  | "additional";
 
 export interface ExperienceEntry {
   company: string;
   role: string;
+  employmentType: "Internship";
   period: string;
   location: string;
+  project: string;
   highlights: readonly string[];
 }
 
@@ -44,6 +57,8 @@ export interface EducationEntry {
   program: string;
   institution: string;
   period: string;
+  cgpa: string;
+  location: string;
 }
 
 export interface CertificationEntry {

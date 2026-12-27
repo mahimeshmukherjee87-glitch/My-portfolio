@@ -1,8 +1,8 @@
-import { ArrowUpRight, Award, GraduationCap } from "lucide-react";
+import { Award, GraduationCap, MapPin } from "lucide-react";
 import { certifications } from "../../data/certifications";
 import { education } from "../../data/education";
-import { Button } from "../common/Button";
 import { Container } from "../common/Container";
+import { CertificationCard } from "./CertificationCard";
 import { SectionHeading } from "../ui/SectionHeading";
 
 export function EducationSection() {
@@ -14,7 +14,7 @@ export function EducationSection() {
     >
       <Container>
         <SectionHeading
-          description="An engineering foundation and a focused Java certification."
+          description="Computer science and civil engineering education, alongside a verified Core Java certificate."
           eyebrow="05 / Education & certification"
           id="education-title"
           title="A foundation for the work."
@@ -29,8 +29,16 @@ export function EducationSection() {
                 <article className="education-card" key={entry.program}>
                   <span aria-hidden="true" className="education-marker" />
                   <p className="education-period mono-label">{entry.period}</p>
-                  <h4>{entry.program}</h4>
-                  <p>{entry.institution}</p>
+                  <div className="education-card-heading">
+                    <h4>{entry.program}</h4>
+                    <p className="education-grade">
+                      <span className="mono-label">CGPA</span> {entry.cgpa}
+                    </p>
+                  </div>
+                  <p className="education-institution">{entry.institution}</p>
+                  <p className="education-location">
+                    <MapPin aria-hidden="true" size={14} /> {entry.location}
+                  </p>
                 </article>
               ))}
             </div>
@@ -39,36 +47,13 @@ export function EducationSection() {
             <h3 className="column-label">
               <Award aria-hidden="true" size={17} /> Certification
             </h3>
-            <div className="certification-list">
+            <div aria-label="Certifications" className="certification-list">
               {certifications.map((certification) => (
-                <article
-                  className="certification-card"
+                <CertificationCard
+                  certification={certification}
                   key={`${certification.name}-${certification.provider}`}
-                >
-                  <span className="certification-icon">
-                    <Award aria-hidden="true" size={19} />
-                  </span>
-                  <div>
-                    <p className="mono-label">{certification.provider}</p>
-                    <h4>{certification.name}</h4>
-                  </div>
-                  {certification.certificateUrl ? (
-                    <Button
-                      aria-label={`View ${certification.name} certificate`}
-                      href={certification.certificateUrl}
-                      rel="noreferrer"
-                      target="_blank"
-                      variant="quiet"
-                    >
-                      View <ArrowUpRight aria-hidden="true" size={15} />
-                    </Button>
-                  ) : null}
-                </article>
+                />
               ))}
-              <div className="education-note">
-                <span className="mono-label">NEXT UP</span>
-                <p>Continuing to grow through practical projects and hands-on learning.</p>
-              </div>
             </div>
           </div>
         </div>
