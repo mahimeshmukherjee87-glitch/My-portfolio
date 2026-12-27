@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import App from "../App";
+import { profile } from "../data/profile";
 
 afterEach(() => {
   cleanup();
@@ -8,6 +9,8 @@ afterEach(() => {
   document.documentElement.dataset.theme = "dark";
   document.documentElement.style.colorScheme = "dark";
   document.querySelector('meta[name="theme-color"]')?.remove();
+  profile.photoUrl = null;
+  profile.resumeUrl = null;
 });
 
 describe("portfolio preview", () => {
@@ -102,6 +105,24 @@ describe("portfolio preview", () => {
     expect(screen.getByRole("img", { name: /Profile photo placeholder/ })).toBeTruthy();
     expect(screen.getByText("MERN Stack development")).toBeTruthy();
     expect(screen.getByText("REST API development")).toBeTruthy();
+  });
+
+  it("uses centralized future photo and resume paths without changing the homepage", () => {
+    profile.photoUrl = "/images/profile.webp";
+    profile.resumeUrl = "/resume/Mahimesh_Mukherjee_CV.pdf";
+    render(<App />);
+
+    expect(screen.getByRole("img", { name: profile.name }).getAttribute("src")).toBe(
+      "/images/profile.webp",
+    );
+    expect(screen.queryByRole("img", { name: /Profile photo placeholder/ })).toBeNull();
+
+    const resumeLinks = screen.getAllByRole("link", { name: "Download Resume" });
+    expect(resumeLinks).toHaveLength(2);
+    for (const link of resumeLinks) {
+      expect(link.getAttribute("href")).toBe("/resume/Mahimesh_Mukherjee_CV.pdf");
+      expect(link.hasAttribute("download")).toBe(true);
+    }
   });
 
   it("shows the verified WorkSync AI repository and hides its unavailable live demo", () => {
