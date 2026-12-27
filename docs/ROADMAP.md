@@ -26,12 +26,18 @@
 - [x] Update README and publish the Phase 2 report
 - [x] Push the final Phase 2 changes to PR #2, verify mandatory CI, and complete the final code review
 - [x] Receive owner authorization to merge once mandatory checks pass and no blocking issues remain
-- [ ] Merge PR #2 under repository branch-protection rules and synchronize local `main` with `origin/main`
+- [x] Merge PR #2 under repository branch-protection rules and synchronize local `main` with `origin/main`
 
-## Phase 3 — Project media and next-step planning
+## Phase 3 — Skills, experience, education, and certification
 
-- Supply any approved project screenshots.
-- Confirm verified project demos or case-study URLs before adding them.
-- Decide whether a contact backend, deployment, or custom domain is needed.
+- [x] Organize the supplied personal skills into accessible, responsive categories with relevant icons; do not list TypeScript as a personal skill
+- [x] Present the Coactive internship as a professional timeline with the supplied Travclicks context and responsibilities
+- [x] Show Heritage Institute of Technology and Ramakrishna Mission Shilpamandira in reverse chronological order with supplied CGPAs and locations
+- [x] Add a reusable certification card and verify the public Internshala Core Java certificate link
+- [x] Extend automated tests for skills, internship, education, certification, and preserved Phase 2 functionality
+- [x] Verify desktop/mobile viewports, themes, reduced motion, navigation, profile photo, resume, certificate link, overflow, and browser console
+- [x] Update the README and add `docs/PHASE_3_REPORT.md`
+- [x] Push the Phase 3 feature branch, verify mandatory CI, and complete final review
+- [ ] Request owner authorization before merging the Phase 3 PR; after authorized merge, synchronize local `main` with `origin/main`
 
-Phase 3 has not started. Stop Phase 2 after the PR is ready for owner review and approval.
+Phase 3 is ready for owner review and approval. Phase 4 has not started.
