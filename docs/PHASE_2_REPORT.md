@@ -1,6 +1,6 @@
 # Phase 2 report
 
-**Status:** Photo integration and local/browser verification are complete. The CV is held out of the public branch pending confirmation of public distribution and correction of one broken project link. PR #2 is open and unmerged; CI for this update will be checked after push.
+**Status:** Photo integration and local/browser verification are complete. The CV is held out of the public branch pending confirmation of public distribution and correction of one broken project link. PR #2 is open and unmerged; latest CI results are available on the PR.
 
 ## Summary
 
