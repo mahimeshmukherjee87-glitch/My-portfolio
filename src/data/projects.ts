@@ -10,7 +10,7 @@ export const projects: readonly PortfolioProject[] = [
     status: "In Development",
     screenshots: null,
     liveDemoUrl: null,
-    githubUrl: "https://github.com/mahimeshmukherjee87-glitch/WorkSync-AI-",
+    githubUrl: null,
     caseStudyUrl: null,
     technologies: ["React", "TypeScript", "Node.js", "Express.js", "MongoDB", "Mongoose"],
     keyFeatures: [
