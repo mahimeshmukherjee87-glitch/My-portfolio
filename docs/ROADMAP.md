@@ -14,7 +14,7 @@
 ## Phase 2 — Premium homepage, About, and personal branding
 
 - [x] Recruiter-focused hero, verified profile title, social links, and calls to action
-- [x] Intentional profile-photo placeholder and disabled resume action while approved files are unavailable
+- [x] Integrate the approved profile photo as optimized WebP and retain a fallback placeholder
 - [x] About section with supplied education, internship experience, MERN project background, and focus areas
 - [x] Sticky navigation, active-section state, responsive menu, theme control, and keyboard close behavior
 - [x] Automated interaction tests and reduced-motion support
@@ -24,12 +24,12 @@
 - [x] Local type, lint, format, test, and build checks
 - [x] Update README and publish the Phase 2 report
 - [x] Push branch, open PR #2 targeting `main`, verify branch and PR CI, and complete code review
+- [ ] Confirm CV public-distribution approval, correct its broken WorkSync AI link, add the approved PDF, and verify download behavior
 - [ ] Request owner approval before merging; do not merge before approval
 
-## Phase 3 — Approved assets and next-step planning
+## Phase 3 — Project media and next-step planning
 
-- Supply the latest approved CV and decide whether it may be published on the public portfolio.
-- Supply the profile photograph and any approved project screenshots.
+- Supply any approved project screenshots.
 - Confirm verified project demos or case-study URLs before adding them.
 - Decide whether a contact backend, deployment, or custom domain is needed.
 

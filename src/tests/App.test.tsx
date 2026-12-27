@@ -3,13 +3,15 @@ import { afterEach, describe, expect, it } from "vitest";
 import App from "../App";
 import { profile } from "../data/profile";
 
+const approvedPhotoUrl = profile.photoUrl;
+
 afterEach(() => {
   cleanup();
   window.localStorage.clear();
   document.documentElement.dataset.theme = "dark";
   document.documentElement.style.colorScheme = "dark";
   document.querySelector('meta[name="theme-color"]')?.remove();
-  profile.photoUrl = null;
+  profile.photoUrl = approvedPhotoUrl;
   profile.resumeUrl = null;
 });
 
@@ -102,19 +104,23 @@ describe("portfolio preview", () => {
             "https://www.linkedin.com/in/mahimesh-mukherjee-149428212/",
         ),
     ).toBe(true);
-    expect(screen.getByRole("img", { name: /Profile photo placeholder/ })).toBeTruthy();
+    expect(
+      screen.getByRole("img", { name: "Mahimesh Mukherjee, profile photograph" }),
+    ).toBeTruthy();
     expect(screen.getByText("MERN Stack development")).toBeTruthy();
     expect(screen.getByText("REST API development")).toBeTruthy();
   });
 
   it("uses centralized future photo and resume paths without changing the homepage", () => {
-    profile.photoUrl = "/images/profile.webp";
+    profile.photoUrl = "/images/test-profile.webp";
     profile.resumeUrl = "/resume/Mahimesh_Mukherjee_CV.pdf";
     render(<App />);
 
-    expect(screen.getByRole("img", { name: profile.name }).getAttribute("src")).toBe(
-      "/images/profile.webp",
-    );
+    expect(
+      screen
+        .getByRole("img", { name: "Mahimesh Mukherjee, profile photograph" })
+        .getAttribute("src"),
+    ).toBe("/images/test-profile.webp");
     expect(screen.queryByRole("img", { name: /Profile photo placeholder/ })).toBeNull();
 
     const resumeLinks = screen.getAllByRole("link", { name: "Download Resume" });
@@ -123,6 +129,13 @@ describe("portfolio preview", () => {
       expect(link.getAttribute("href")).toBe("/resume/Mahimesh_Mukherjee_CV.pdf");
       expect(link.hasAttribute("download")).toBe(true);
     }
+  });
+
+  it("keeps the intentional photo placeholder available when no photo URL is configured", () => {
+    profile.photoUrl = null;
+    render(<App />);
+
+    expect(screen.getByRole("img", { name: /Profile photo placeholder/ })).toBeTruthy();
   });
 
   it("shows the verified WorkSync AI repository and hides its unavailable live demo", () => {

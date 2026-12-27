@@ -27,8 +27,8 @@ npm run build
 
 ```text
 public/
-  images/profile.webp   Prepared destination for an approved profile photo
-  resume/Mahimesh_Mukherjee_CV.pdf  Prepared destination for an approved CV
+  images/profile.webp   Approved, optimized profile photo
+  resume/Mahimesh_Mukherjee_CV.pdf  Prepared destination for the CV after distribution approval
 src/
   components/
     common/             Container and Button primitives
@@ -46,11 +46,11 @@ docs/                   Architecture, design system, roadmap, reports, and scree
 
 ## Current scope
 
-- Recruiter-focused homepage with the verified professional title, location, project and contact actions, verified GitHub and LinkedIn links, and an intentional profile-photo placeholder.
+- Recruiter-focused homepage with the verified professional title, location, project and contact actions, verified GitHub and LinkedIn links, and the supplied approved profile photo in optimized WebP format.
 - About section with the supplied education, internship experience, MERN project background, and verified focus areas.
 - Sticky responsive navigation with active-section state, Escape support, theme toggle, and reduced-motion support.
 - Existing Skills, Experience, Projects, Education, Certifications, and Contact sections are retained. WorkSync AI keeps its verified repository URL and has no live-demo URL.
-- Resume download remains disabled because the referenced CV has not been confirmed as approved for public distribution. The old photo reference was not published; the requested professional placeholder remains. No project screenshot, demo, or case-study links were invented.
+- Resume download remains disabled pending confirmation that the referenced CV may be published and correction of its WorkSync AI hyperlink, which returned 404. No project screenshot, demo, or case-study links were invented.
 - No contact backend, project detail pages, admin dashboard, or deployment configuration is included.
 
 ## Phase 2 verification

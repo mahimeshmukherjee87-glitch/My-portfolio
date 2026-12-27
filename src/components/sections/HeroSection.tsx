@@ -51,7 +51,7 @@ export function HeroSection() {
               </Button>
             )}
             <span className="sr-only" id="resume-unavailable">
-              The latest approved resume file has not been supplied yet.
+              The CV is waiting for public-distribution approval.
             </span>
             <Button href={`mailto:${profile.email}`} variant="quiet">
               <Mail aria-hidden="true" size={16} /> Contact Me
@@ -77,10 +77,18 @@ export function HeroSection() {
           transition={{ delay: 0.12, duration: 0.6, ease: "easeOut" }}
         >
           {profile.photoUrl ? (
-            <img alt={profile.name} className="hero-portrait" src={profile.photoUrl} />
+            <img
+              alt={`${profile.name}, profile photograph`}
+              className="hero-portrait"
+              decoding="async"
+              fetchPriority="high"
+              height={899}
+              src={profile.photoUrl}
+              width={1200}
+            />
           ) : (
             <div
-              aria-label="Profile photo placeholder; no photograph has been supplied"
+              aria-label="Profile photo placeholder; add an approved photograph to show the portrait"
               className="hero-photo-placeholder"
               role="img"
             >
