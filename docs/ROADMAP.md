@@ -22,7 +22,7 @@
 - [x] Desktop/mobile screenshots in dark and light themes
 - [x] Local type, lint, format, test, and build checks
 - [x] Update README and publish the Phase 2 report
-- [ ] Push branch, open PR targeting `main`, verify PR CI, and complete code review
+- [x] Push branch, open PR #2 targeting `main`, verify branch and PR CI, and complete code review
 - [ ] Request owner approval before merging; do not merge before approval
 
 ## Phase 3 — Approved assets and next-step planning

@@ -56,6 +56,6 @@ docs/                   Architecture, design system, roadmap, reports, and scree
 - `npm ci`, typecheck, lint, formatting, tests, and production build passed locally.
 - Chrome headless checks at 360, 390, 768, 1024, 1440, and 1920 pixels found no horizontal overflow or clipped text. Dark/light themes, mobile navigation, social link targets, keyboard close behavior, image loading, reduced motion, and console errors were checked.
 - Desktop and mobile screenshots in both themes are in [docs/screenshots](docs/screenshots/). Detailed results are in [docs/PHASE_2_REPORT.md](docs/PHASE_2_REPORT.md).
-- The latest `main` CI run passed on `2d770c0`. Phase 2 remains on `feature/phase-2-homepage-about` until its PR checks and owner review are complete.
+- The latest `main` CI run passed on `2d770c0`. [PR #2](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/2) is open from `feature/phase-2-homepage-about`; branch and PR CI passed. Owner review is pending before merge.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), [docs/ROADMAP.md](docs/ROADMAP.md), and [docs/PHASE_1_REPORT.md](docs/PHASE_1_REPORT.md).

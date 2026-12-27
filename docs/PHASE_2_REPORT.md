@@ -1,6 +1,6 @@
 # Phase 2 report
 
-**Status:** Implementation and local/browser verification complete. The feature branch still needs a pull request, remote CI, and owner review before merge.
+**Status:** Implementation, local/browser verification, PR creation, and PR CI are complete. The PR is open and awaiting owner review; it has not been merged.
 
 ## Summary
 
@@ -64,8 +64,10 @@ Captured at 1440 × 1000 (desktop) and 390 × 844 (mobile).
 - Starting point: clean `main`, synchronized to `origin/main` at `2d770c0`.
 - Latest `main` CI run before Phase 2: [CI run 51265104173](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/actions/runs/51265104173), completed successfully on `2d770c0`.
 - Feature branch: `feature/phase-2-homepage-about`.
-- Phase 2 PR and remote CI status: pending.
-- Merge status: not merged. Owner approval is required after code review and passing PR checks.
+- Initial feature and report commits: `dfe4a10` (`feat: refine homepage, about and navigation`) and `937f1a5` (`docs: report phase 2 implementation and browser checks`).
+- [PR #2](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/2) targets `main` and is open.
+- Both the branch push and pull-request runs passed: [push CI 52119505370](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/actions/runs/52119505370) and [PR CI 52119613909](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/actions/runs/52119613909).
+- Code review found no blocking issues. Merge status: not merged; owner approval is still required.
 
 ## Files changed
 
