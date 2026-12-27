@@ -67,6 +67,6 @@ docs/                   Architecture, design system, roadmap, reports, and scree
 - Phase 3 screenshots in both themes are in [docs/screenshots](docs/screenshots/); results are recorded in [docs/PHASE_3_REPORT.md](docs/PHASE_3_REPORT.md).
 - Phase 3 merged through [PR #3](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/3) at `96a1e3e`.
 - Phase 4 local and browser verification, screenshots, and repository link checks are recorded in [docs/PHASE_4_REPORT.md](docs/PHASE_4_REPORT.md).
-- Phase 4 work is on `feature/phase-4-projects-case-studies`; its pull request and CI status are recorded in the Phase 4 report.
+- Phase 4 work is on `feature/phase-4-projects-case-studies` in [PR #4](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/4), targeting `main`. Required CI passed on the implementation commit; see PR #4 for the latest rollup.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), [docs/ROADMAP.md](docs/ROADMAP.md), and [docs/PHASE_1_REPORT.md](docs/PHASE_1_REPORT.md).

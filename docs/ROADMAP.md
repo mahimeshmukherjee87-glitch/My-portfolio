@@ -52,7 +52,7 @@
 - [x] Finish viewport, theme, keyboard, reduced-motion, refresh/back-navigation, and browser-console verification
 - [x] Capture desktop and mobile screenshots in both themes and complete `docs/PHASE_4_REPORT.md`
 - [x] Run `npm ci`, typecheck, lint, format check, tests, and production build on the local branch state
-- [ ] Push the feature branch, create a pull request, verify CI, and complete final code review
+- [x] Push the feature branch, create PR #4, verify its required CI, and complete final code review
 - [ ] Request owner authorization before merge; after authorized merge, verify `main` CI and synchronize local `main`
 
 The `/projects/:projectId` routes require static hosting to rewrite project paths to `index.html` while preserving the requested path. No host-specific rewrite is configured yet.

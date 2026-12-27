@@ -78,7 +78,7 @@ Full-page dimensions: projects desktop 1425 × 6476 px; projects mobile 390 × 9
 
 - Base branch: `main`, synchronized from `origin/main` at Phase 3 merge `96a1e3e` before development. Main CI run `52150182312` passed.
 - Feature branch: `feature/phase-4-projects-case-studies`.
-- Pull request: see the Phase 4 PR linked from the project repository; it targets `main` and remains subject to repository protection.
+- Pull request: [PR #4](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/4) targets `main`. Both required Quality checks passed on implementation commit `ab0975e`; see the PR for the latest check rollup.
 - Final code review checks the project data, public-link gating, absent screenshot behavior, case-study paths, responsive layouts, and preservation of earlier portfolio sections.
 - Merge status: not merged. Owner approval is required before merge. No branch-protection rule was bypassed.
 
