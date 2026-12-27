@@ -61,3 +61,7 @@ Responsive CSS is implemented for mobile, tablet, and desktop breakpoints, but h
 - PR #1 is merged. Phase 1 is complete apart from the documented real-browser viewport and screenshot review limitation.
 
 Phase 1 stops here. Phase 2 has not started.
+
+## Browser verification follow-up
+
+The browser checks and screenshots that were pending when this Phase 1 report was written were completed during Phase 2. Chrome headless verified the portfolio at 360, 390, 768, 1024, 1440, and 1920 pixels. See [the Phase 2 report](PHASE_2_REPORT.md) for viewport results and screenshots.
