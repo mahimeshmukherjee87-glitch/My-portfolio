@@ -23,6 +23,8 @@ The adapter sends JSON with `Accept: application/json`, treats an HTTP success r
 
 `.env.example` contains a blank `VITE_CONTACT_FORM_ENDPOINT`. No endpoint or Formspree account details were supplied. The form displays an explicit unconfigured state and keeps direct email, LinkedIn, GitHub, and resume actions available. Automated tests use a mocked provider; no real inquiry was sent. Provider acceptance and inbox delivery have not been tested.
 
+Endpoint follow-up (2026-12-28): the endpoint value in the latest request was the literal placeholder `[PASTE MY ACTUAL FORMSPREE ENDPOINT HERE]`, and no local `.env.local` file was present. The endpoint could not be configured, so no test inquiry was sent. Formspree acceptance and inbox delivery remain unverified; provide the actual HTTPS Formspree endpoint to continue.
+
 The form tells visitors their contact details are used only to respond to the inquiry. Form submissions are not saved in `localStorage` or sent to another service.
 
 ## Automated checks
