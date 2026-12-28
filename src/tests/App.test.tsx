@@ -7,6 +7,7 @@ import { certifications } from "../data/certifications";
 import { education } from "../data/education";
 import { experience } from "../data/experience";
 import { profile } from "../data/profile";
+import { projects } from "../data/projects";
 import { skillGroups } from "../data/skills";
 
 const approvedPhotoUrl = profile.photoUrl;
@@ -46,6 +47,7 @@ afterAll(() => {
 
 afterEach(() => {
   cleanup();
+  window.history.replaceState(null, "", "/");
   window.localStorage.clear();
   document.documentElement.dataset.theme = "dark";
   document.documentElement.style.colorScheme = "dark";
@@ -276,23 +278,144 @@ describe("portfolio preview", () => {
   it("keeps WorkSync AI project details without showing unavailable source or demo links", () => {
     render(<App />);
 
-    const workSyncHeading = screen.getByRole("heading", { name: "WorkSync AI" });
+    const workSyncHeading = screen.getByRole("heading", {
+      name: "WorkSync AI — Team Collaboration Platform",
+    });
     const workSyncCard = workSyncHeading.closest("article");
     if (!workSyncCard) throw new Error("Expected a WorkSync AI project card");
 
-    expect(screen.queryByRole("link", { name: "Source code for WorkSync AI" })).toBeNull();
-    expect(screen.queryByRole("link", { name: "Live demo for WorkSync AI" })).toBeNull();
+    expect(
+      within(workSyncCard).queryByRole("link", {
+        name: "Source code for WorkSync AI — Team Collaboration Platform",
+      }),
+    ).toBeNull();
+    expect(
+      within(workSyncCard).queryByRole("link", {
+        name: "Live demo for WorkSync AI — Team Collaboration Platform",
+      }),
+    ).toBeNull();
     expect(within(workSyncCard).getByText("Mongoose")).toBeTruthy();
-    expect(
-      within(workSyncCard).getByText("Authentication and session security"),
-    ).toBeTruthy();
-    expect(
-      within(workSyncCard).getByText("Workspace membership and authorization"),
-    ).toBeTruthy();
-    const resumeLinks = screen.getAllByRole("link", { name: "Download Resume" });
-    expect(resumeLinks.length).toBeGreaterThan(0);
+    expect(within(workSyncCard).getByText("MongoDB transactions")).toBeTruthy();
+    expect(within(workSyncCard).getByText("Responsive dashboard shell")).toBeTruthy();
     expect(
       screen.getByRole("link", { name: "Source code for Bank Transaction System" }),
     ).toBeTruthy();
+  });
+
+  it("renders the featured project and three text-first cards with deep case-study links", () => {
+    render(<App />);
+
+    const section = screen.getByRole("region", {
+      name: "Projects, with the engineering behind them.",
+    });
+    expect(projects).toHaveLength(4);
+    expect(section.querySelector(".featured-project")).toBeTruthy();
+    expect(section.querySelectorAll(".project-card")).toHaveLength(3);
+    expect(
+      within(section).getByRole("heading", {
+        name: "WorkSync AI — Team Collaboration Platform",
+      }),
+    ).toBeTruthy();
+
+    for (const project of projects) {
+      expect(
+        within(section)
+          .getByRole("link", {
+            name: `View case study for ${project.name}`,
+          })
+          .getAttribute("href"),
+      ).toBe(project.caseStudyUrl);
+    }
+    expect(within(section).queryByRole("img")).toBeNull();
+    expect(
+      within(section).getByText("No approved project screenshots were supplied."),
+    ).toBeTruthy();
+  });
+
+  it("shows repository actions only for publicly available repositories and hides all unverified demos", () => {
+    render(<App />);
+
+    const section = screen.getByRole("region", {
+      name: "Projects, with the engineering behind them.",
+    });
+    expect(
+      within(section).queryByRole("link", {
+        name: "Source code for WorkSync AI — Team Collaboration Platform",
+      }),
+    ).toBeNull();
+
+    for (const project of projects.filter((entry) => entry.githubUrl)) {
+      const sourceLink = within(section).getByRole("link", {
+        name: `Source code for ${project.name}`,
+      });
+      expect(sourceLink.getAttribute("href")).toBe(project.githubUrl);
+      expect(sourceLink.getAttribute("target")).toBe("_blank");
+    }
+    expect(within(section).queryByRole("link", { name: /Live demo for/ })).toBeNull();
+  });
+
+  it("renders a directly shareable case-study route and preserves homepage navigation anchors", () => {
+    window.history.replaceState(null, "", "/projects/worksync-ai");
+    render(<App />);
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "WorkSync AI — Team Collaboration Platform",
+      }),
+    ).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Technical Architecture" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Implemented Features" })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: "Security and Authorization" }),
+    ).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Testing and Verification" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Future Enhancements" })).toBeTruthy();
+    expect(document.title).toContain(
+      "WorkSync AI — Team Collaboration Platform Case Study",
+    );
+
+    for (const label of ["Home", "About", "Skills", "Experience", "Projects", "Contact"]) {
+      expect(screen.getByRole("link", { name: label }).getAttribute("href")).toBe(
+        `/#${label.toLowerCase()}`,
+      );
+    }
+    expect(
+      screen.getByRole("link", { name: "Return to Projects" }).getAttribute("href"),
+    ).toBe("/#projects");
+    expect(
+      screen.queryByRole("link", {
+        name: "View case study for WorkSync AI — Team Collaboration Platform",
+      }),
+    ).toBeNull();
+  });
+
+  it("renders all four case-study routes with truthful screenshot fallbacks and project status", () => {
+    for (const project of projects) {
+      cleanup();
+      window.history.replaceState(null, "", project.caseStudyUrl ?? "/");
+      const { unmount } = render(<App />);
+
+      expect(screen.getByRole("heading", { level: 1, name: project.name })).toBeTruthy();
+      expect(screen.getByText(`Project status: ${project.status}`)).toBeTruthy();
+      expect(
+        screen.getByText("No approved project screenshots were supplied."),
+      ).toBeTruthy();
+      expect(screen.queryByRole("img", { name: /project preview/i })).toBeNull();
+      expect(screen.queryByRole("link", { name: /Live demo for/ })).toBeNull();
+      unmount();
+    }
+  });
+
+  it("shows an accessible not-found page for unknown project deep links", () => {
+    window.history.replaceState(null, "", "/projects/not-a-project");
+    render(<App />);
+
+    expect(
+      screen.getByRole("heading", { name: "That case study could not be found." }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: "Return to Projects" }).getAttribute("href"),
+    ).toBe("/#projects");
   });
 });

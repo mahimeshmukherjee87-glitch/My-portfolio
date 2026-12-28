@@ -38,6 +38,23 @@
 - [x] Verify desktop/mobile viewports, themes, reduced motion, navigation, profile photo, resume, certificate link, overflow, and browser console
 - [x] Update the README and add `docs/PHASE_3_REPORT.md`
 - [x] Push the Phase 3 feature branch, verify mandatory CI, and complete final review
-- [ ] Request owner authorization before merging the Phase 3 PR; after authorized merge, synchronize local `main` with `origin/main`
+- [x] Receive owner authorization, merge PR #3 under repository branch-protection rules, verify post-merge CI, and synchronize local `main` with `origin/main`
 
-Phase 3 is ready for owner review and approval. Phase 4 has not started.
+## Phase 4 — Projects showcase and professional case studies
+
+- [x] Synchronize `main` with `origin/main`, verify main CI, and create `feature/phase-4-projects-case-studies`
+- [x] Rework Projects into a featured WorkSync AI panel and a responsive text-first grid
+- [x] Use only publicly verified repository links; omit the unavailable WorkSync AI source button without changing repository visibility
+- [x] Add four data-driven project case studies and direct `/projects/:projectId` routes
+- [x] Hide unverified live demos and use screenshot fallbacks without broken images or fabricated project UI
+- [x] Add reusable project card, featured project, technology list, gallery, and case study components
+- [x] Add regression tests for project content, conditional links, missing screenshots, and case study routes
+- [x] Finish viewport, theme, keyboard, reduced-motion, refresh/back-navigation, and browser-console verification
+- [x] Capture desktop and mobile screenshots in both themes and complete `docs/PHASE_4_REPORT.md`
+- [x] Run `npm ci`, typecheck, lint, format check, tests, and production build on the local branch state
+- [x] Push the feature branch, create PR #4, verify its required CI, and complete final code review
+- [ ] Request owner authorization before merge; after authorized merge, verify `main` CI and synchronize local `main`
+
+The `/projects/:projectId` routes require static hosting to rewrite project paths to `index.html` while preserving the requested path. No host-specific rewrite is configured yet.
+
+Phase 5 has not started.

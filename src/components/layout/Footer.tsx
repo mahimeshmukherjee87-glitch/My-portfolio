@@ -2,11 +2,19 @@ import { ArrowUpRight, BriefcaseBusiness, CodeXml } from "lucide-react";
 import { profile } from "../../data/profile";
 import { Container } from "../common/Container";
 
-export function Footer() {
+interface FooterProps {
+  isCaseStudyPage?: boolean;
+}
+
+export function Footer({ isCaseStudyPage = false }: FooterProps) {
   return (
     <footer className="site-footer">
       <Container className="footer-content">
-        <a aria-label="Back to top" className="footer-brand" href="#home">
+        <a
+          aria-label="Back to top"
+          className="footer-brand"
+          href={isCaseStudyPage ? "/#home" : "#home"}
+        >
           <span className="brand-mark" aria-hidden="true">
             M.
           </span>
