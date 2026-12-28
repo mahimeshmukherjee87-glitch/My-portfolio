@@ -77,5 +77,6 @@ docs/                   Architecture, design system, roadmap, reports, and scree
 - Phase 4 local and browser verification, screenshots, and repository link checks are recorded in [docs/PHASE_4_REPORT.md](docs/PHASE_4_REPORT.md).
 - Phase 4 work is on `feature/phase-4-projects-case-studies` in [PR #4](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/4), targeting `main`. Required CI passed on the implementation commit; see PR #4 for the latest rollup.
 - Phase 5 contact form validation, provider setup, privacy notes, and delivery status are recorded in [docs/PHASE_5_REPORT.md](docs/PHASE_5_REPORT.md).
+- Phase 5 is on `feature/phase-5-contact-integration` in [PR #5](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/5), targeting `main`. Required Quality checks passed on the implementation commit; the PR has not been merged.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), [docs/ROADMAP.md](docs/ROADMAP.md), and [docs/PHASE_1_REPORT.md](docs/PHASE_1_REPORT.md).
