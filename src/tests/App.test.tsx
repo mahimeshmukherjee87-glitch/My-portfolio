@@ -47,6 +47,7 @@ afterAll(() => {
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllEnvs();
   window.history.replaceState(null, "", "/");
   window.localStorage.clear();
   document.documentElement.dataset.theme = "dark";
@@ -249,6 +250,7 @@ describe("portfolio preview", () => {
   });
 
   it("shows centralized contact details, social links, and the accessible message form", () => {
+    vi.stubEnv("VITE_CONTACT_FORM_ENDPOINT", "");
     render(<App />);
 
     const contact = screen.getByRole("region", { name: "Have a good problem to solve?" });
