@@ -83,6 +83,7 @@ export function HeroSection() {
               decoding="async"
               fetchPriority="high"
               height={899}
+              loading="eager"
               src={profile.photoUrl}
               width={1200}
             />

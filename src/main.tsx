@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import "./styles/global.css";
 
@@ -9,8 +9,15 @@ if (!rootElement) {
   throw new Error("The application root element was not found.");
 }
 
-createRoot(rootElement).render(
+const initialTheme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App initialTheme={initialTheme} pathname={window.location.pathname} />
+  </StrictMode>
 );
+
+if (rootElement.hasChildNodes()) {
+  hydrateRoot(rootElement, app);
+} else {
+  createRoot(rootElement).render(app);
+}

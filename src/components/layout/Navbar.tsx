@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Sun, X } from "lucide-react";
 import { navigationItems } from "../../config/navigation";
 import { profile } from "../../data/profile";
 import type { Theme } from "../../types/theme";
@@ -96,20 +96,13 @@ export function Navbar({ theme, onThemeChange, isCaseStudyPage = false }: Navbar
 
         <div className="nav-actions">
           <button
-            aria-label={`Switch to ${nextTheme} theme`}
-            aria-pressed={theme === "light"}
+            aria-label="Toggle color theme"
             className="theme-toggle"
             onClick={() => onThemeChange(nextTheme)}
             type="button"
           >
-            {theme === "dark" ? (
-              <Sun aria-hidden="true" size={17} />
-            ) : (
-              <Moon aria-hidden="true" size={17} />
-            )}
-            <span className="theme-toggle-label">
-              {theme === "dark" ? "Light" : "Dark"}
-            </span>
+            <Sun aria-hidden="true" size={17} />
+            <span className="theme-toggle-label">Theme</span>
           </button>
           <button
             aria-controls="site-navigation"
