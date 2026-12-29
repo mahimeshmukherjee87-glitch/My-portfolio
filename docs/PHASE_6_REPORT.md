@@ -3,8 +3,9 @@
 ## Status
 
 Phase 6 implementation and local verification are complete on
-`feature/phase-6-production-optimization`. The changes have not been deployed.
-The feature branch still needs its pull request, CI run, and owner review.
+`feature/phase-6-production-optimization`. [PR #6](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/6)
+is open against `main`. The changes have not been deployed or merged. Current CI
+status and review are tracked on the pull request.
 
 ## SEO and route rendering
 
@@ -108,9 +109,9 @@ The application uses Node.js 24. The previous Node 20 deprecation notice came
 from GitHub Actions runtime versions on `actions/checkout@v4` and
 `actions/setup-node@v4`, not from the application’s Node version. The workflow
 now pins `actions/checkout@v7.0.1` and `actions/setup-node@v7.1.0`, which use the
-supported Node 24 action runtime. The latest branch CI result is still pending
-until the feature branch is pushed. A separate `punycode` deprecation notice
-seen in local tooling is unrelated to the GitHub Actions Node 20 runtime.
+supported Node 24 action runtime. The latest CI result is tracked on [PR #6](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/6).
+A separate `punycode` deprecation notice seen in local tooling is unrelated to
+the GitHub Actions Node 20 runtime.
 
 Official references checked for the action update:
 

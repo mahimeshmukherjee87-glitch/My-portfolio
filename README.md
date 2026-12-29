@@ -98,7 +98,8 @@ docs/                                Architecture, reports, roadmap, screenshots
 - Phase 5 contact integration and owner-confirmed Gmail delivery are complete
   and merged through PR #5. See `docs/PHASE_5_REPORT.md`.
 - Phase 6 is implemented on `feature/phase-6-production-optimization` and is
-  awaiting its pull request and owner review. Phase 7 has not started.
+  open in [PR #6](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/6)
+  for CI and owner review. Phase 7 has not started.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
 [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), and
