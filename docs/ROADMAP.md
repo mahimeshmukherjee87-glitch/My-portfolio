@@ -103,4 +103,21 @@ The `/projects/:projectId` routes are prerendered in Phase 6. Phase 7 restores t
 - [ ] Obtain launch approval, deploy, run live Lighthouse and route/contact verification, then update deployment reports
 - [ ] Request separate approval before any final real contact-form test email and confirm provider acceptance and inbox delivery separately
 
-Netlify Free includes 300 credits each month, with a hard limit and no auto recharge. Each successful production deploy uses 15 credits; projects pause when the monthly limit is exhausted. No Netlify project or account has been connected, no production deployment has occurred, and no paid plan, add-on, domain, or auto recharge was enabled. A confirmed Netlify origin and approved project screenshots remain pending.
+Netlify Free includes 300 credits each month, with a hard limit and no auto recharge. Each successful production deploy uses 15 credits; projects pause when the monthly limit is exhausted. The Phase 7 report records the hosting preparation state at that time. The owner later supplied the production origin used for local Phase 8.1 SEO output; hosting settings and live behavior still require direct verification. Approved project screenshots remain pending.
+
+## Phase 8.1 — Premium homepage hero redesign
+
+- [x] Synchronize `main` with `origin/main`, confirm Phase 7 merge and main CI, and create `feature/phase-8.1-premium-hero-redesign`
+- [x] Establish reusable dark navy and mint design tokens with an accessible light theme
+- [x] Replace only the hero portrait presentation with an original animated developer constellation; retain the profile photo asset unchanged
+- [x] Add the requested hero copy, opportunity status, technology labels, work/CV/contact actions, and professional links
+- [x] Respect reduced-motion preferences and disable pointer response on touch devices
+- [x] Preserve project routes, approved CV download, contact integration, themes, SEO, sitemap, and Netlify configuration
+- [x] Run clean install, typecheck, lint, format check, tests, build, and dependency audit; verify all local production routes, assets, canonical URLs, and sitemap
+- [x] Test theme switching, keyboard-reachable mobile navigation, pointer response, and reduced-motion/touch behavior in automated tests
+- [ ] Complete desktop/mobile browser layout and console review, then capture screenshots in both themes; the local headless Chrome renderer currently crashes before rendering
+- [ ] Capture desktop and mobile screenshots in both themes; update `docs/PHASE_8_1_REPORT.md`
+- [ ] Push the existing feature branch, open a PR targeting `main`, and verify all required checks
+- [ ] Wait for owner review and approval; do not merge, manually deploy, alter Netlify visibility, or begin Phase 8.2
+
+The owner supplied `https://my-portfolio-mahimesh.netlify.app` as the production origin. Local production builds use it through ignored `.env.local`; the Netlify environment and live deployment behavior are not changed by Phase 8.1.

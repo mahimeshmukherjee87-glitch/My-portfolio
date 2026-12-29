@@ -37,7 +37,7 @@ export function AppShell({
 
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (themeColor) {
-      themeColor.content = theme === "dark" ? "#0b1120" : "#f5f7fb";
+      themeColor.content = theme === "dark" ? "#08151d" : "#f6faf8";
     }
 
     try {

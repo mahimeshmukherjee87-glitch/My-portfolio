@@ -77,6 +77,7 @@ afterEach(() => {
 describe("portfolio preview", async () => {
   it("provides working in-page navigation for the primary sections", async () => {
     await renderApp();
+    const navigation = screen.getByRole("navigation", { name: "Main navigation" });
 
     const expectedLinks = [
       ["Home", "#home"],
@@ -88,7 +89,9 @@ describe("portfolio preview", async () => {
     ] as const;
 
     for (const [label, href] of expectedLinks) {
-      expect(screen.getByRole("link", { name: label }).getAttribute("href")).toBe(href);
+      expect(
+        within(navigation).getByRole("link", { name: label }).getAttribute("href"),
+      ).toBe(href);
       expect(document.querySelector(href)).not.toBeNull();
     }
   });
@@ -96,7 +99,7 @@ describe("portfolio preview", async () => {
   it("switches the document theme and persists the preference", async () => {
     const themeColor = document.createElement("meta");
     themeColor.name = "theme-color";
-    themeColor.content = "#0b1120";
+    themeColor.content = "#08151d";
     document.head.append(themeColor);
     await renderApp();
 
@@ -106,7 +109,7 @@ describe("portfolio preview", async () => {
     expect(document.documentElement.dataset.theme).toBe("light");
     expect(
       document.querySelector('meta[name="theme-color"]')?.getAttribute("content"),
-    ).toBe("#f5f7fb");
+    ).toBe("#f6faf8");
     expect(window.localStorage.getItem("portfolio-theme")).toBe("light");
     expect(screen.getByRole("button", { name: "Toggle color theme" })).toBe(themeButton);
   });
@@ -150,7 +153,13 @@ describe("portfolio preview", async () => {
 
     expect(screen.getByRole("heading", { name: "Mahimesh Mukherjee" })).toBeTruthy();
     expect(screen.getByText("Junior Full-Stack Developer")).toBeTruthy();
-    expect(screen.getByText("JavaScript & MERN Stack")).toBeTruthy();
+    expect(screen.getByText("Thoughtful interfaces. Reliable APIs.")).toBeTruthy();
+    expect(screen.getByText("Secure backend systems.")).toBeTruthy();
+    expect(screen.getByText("Open to Opportunities")).toBeTruthy();
+    const coreTechnologies = screen.getByRole("list", { name: "Core technologies" });
+    for (const technology of ["JavaScript", "React", "Node.js", "MongoDB"]) {
+      expect(within(coreTechnologies).getByText(technology)).toBeTruthy();
+    }
     expect(
       screen
         .getAllByRole("link")
@@ -166,8 +175,20 @@ describe("portfolio preview", async () => {
         ),
     ).toBe(true);
     expect(
-      screen.getByRole("img", { name: "Mahimesh Mukherjee, profile photograph" }),
+      screen.getByRole("img", { name: /Interactive coding constellation/ }),
     ).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Download CV" }).getAttribute("href")).toBe(
+      profile.resumeUrl,
+    );
+    expect(screen.getByRole("link", { name: "Download CV" }).hasAttribute("download")).toBe(
+      true,
+    );
+    expect(screen.queryByText(/public distribution/i)).toBeNull();
+    expect(
+      screen
+        .getAllByRole("link", { name: "Contact" })
+        .some((link) => link.getAttribute("href") === `mailto:${profile.email}`),
+    ).toBe(true);
     expect(screen.getByText("MERN Stack development")).toBeTruthy();
     expect(screen.getByText("REST API development")).toBeTruthy();
   });
@@ -255,7 +276,10 @@ describe("portfolio preview", async () => {
     await renderApp();
 
     expect(profile.resumeUrl).toBe("/resume/Mahimesh_Mukherjee_CV.pdf");
-    const resumeLinks = screen.getAllByRole("link", { name: "Download Resume" });
+    const resumeLinks = [
+      screen.getByRole("link", { name: "Download CV" }),
+      screen.getByRole("link", { name: "Download Resume" }),
+    ];
     expect(resumeLinks).toHaveLength(2);
     for (const link of resumeLinks) {
       expect(link.getAttribute("href")).toBe(profile.resumeUrl);
@@ -291,31 +315,27 @@ describe("portfolio preview", async () => {
     expect(within(contact).getByText(/delivery is not configured yet/i)).toBeTruthy();
   });
 
-  it("uses centralized future photo and resume paths without changing the homepage", async () => {
-    profile.photoUrl = "/images/test-profile.webp";
+  it("keeps the profile photo asset available while the hero uses the constellation", async () => {
     profile.resumeUrl = "/resume/Mahimesh_Mukherjee_CV.pdf";
     await renderApp();
 
+    expect(profile.photoUrl).toBe("/images/profile.webp");
     expect(
-      screen
-        .getByRole("img", { name: "Mahimesh Mukherjee, profile photograph" })
-        .getAttribute("src"),
-    ).toBe("/images/test-profile.webp");
-    expect(screen.queryByRole("img", { name: /Profile photo placeholder/ })).toBeNull();
+      screen.queryByRole("img", { name: "Mahimesh Mukherjee, profile photograph" }),
+    ).toBeNull();
+    expect(
+      screen.getByRole("img", { name: /Interactive coding constellation/ }),
+    ).toBeTruthy();
 
-    const resumeLinks = screen.getAllByRole("link", { name: "Download Resume" });
+    const resumeLinks = [
+      screen.getByRole("link", { name: "Download CV" }),
+      screen.getByRole("link", { name: "Download Resume" }),
+    ];
     expect(resumeLinks).toHaveLength(2);
     for (const link of resumeLinks) {
       expect(link.getAttribute("href")).toBe("/resume/Mahimesh_Mukherjee_CV.pdf");
       expect(link.hasAttribute("download")).toBe(true);
     }
-  });
-
-  it("keeps the intentional photo placeholder available when no photo URL is configured", async () => {
-    profile.photoUrl = null;
-    await renderApp();
-
-    expect(screen.getByRole("img", { name: /Profile photo placeholder/ })).toBeTruthy();
   });
 
   it("keeps WorkSync AI project details without showing unavailable source or demo links", async () => {
