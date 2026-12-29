@@ -55,7 +55,7 @@
 - [x] Push the feature branch, create PR #4, verify its required CI, and complete final code review
 - [x] Receive owner authorization, merge PR #4 under repository protection, verify post-merge CI, and synchronize `main`
 
-The `/projects/:projectId` routes are prerendered in Phase 6. Netlify-compatible rewrites are prepared in `public/_redirects`; activate and verify them only after a production host is selected.
+The `/projects/:projectId` routes are prerendered in Phase 6. Phase 7 restores the Netlify headers and exact case-study rewrites; no SPA catch-all overrides the five HTML documents or static assets.
 
 ## Phase 5 — Professional contact form and email integration
 
@@ -83,7 +83,24 @@ The `/projects/:projectId` routes are prerendered in Phase 6. Netlify-compatible
 - [x] Run all quality checks, dependency audit, Lighthouse mobile/desktop audits, and production preview checks
 - [x] Save Phase 6 screenshots and update this roadmap, README, Phase 6 report, and production readiness guide
 - [x] Push the feature branch, create PR #6, and add the measured implementation and screenshots
-- [ ] Verify the latest mandatory PR CI and complete the final code review
-- [ ] Request owner approval before merging; after approval, verify post-merge CI and synchronize local `main`
+- [x] Verify the latest mandatory PR CI and complete the final code review
+- [x] Receive owner approval, merge PR #6 under repository protection, verify post-merge main CI, and synchronize local `main`
 
-No public deployment has been made. A production hostname and approved project screenshots are still needed before production configuration can be completed. Phase 7 has not started.
+## Phase 7 — Netlify Free production deployment preparation
+
+- [x] Verify PR #6 merged, latest main CI passed, and clean local `main` matches `origin/main` at `624bf366`
+- [x] Create `feature/phase-7-production-deployment` from synchronized `main`
+- [x] Verify current Netlify Vite, build, Node 24, Git, routing, project visibility, and Free plan terms
+- [x] Prepare Netlify build/output configuration, Node 24, exact case-study rewrites, and security headers
+- [x] Confirm this public GitHub repository is compatible with Netlify Free without changing repository visibility
+- [x] Keep production canonical generation gated on a confirmed Netlify origin; preserve the existing Formspree integration
+- [x] Complete all local quality checks, production build, dependency audit, and configuration review
+- [x] Run local checks for the Netlify configuration, restore local production files, and verify the latest build
+- [x] Push the Netlify update to existing [PR #7](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/7), verify required CI, and review the update
+- [ ] Request owner approval before merge; do not enable production launch without separate approval
+- [ ] After Netlify account setup, link the public repository, set production branch `main`, keep Free with no paid add-ons or recharge, and configure production variables
+- [ ] Confirm the actual Netlify production origin, set `VITE_SITE_URL`, verify generated canonical/sitemap and production security headers
+- [ ] Obtain launch approval, deploy, run live Lighthouse and route/contact verification, then update deployment reports
+- [ ] Request separate approval before any final real contact-form test email and confirm provider acceptance and inbox delivery separately
+
+Netlify Free includes 300 credits each month, with a hard limit and no auto recharge. Each successful production deploy uses 15 credits; projects pause when the monthly limit is exhausted. No Netlify project or account has been connected, no production deployment has occurred, and no paid plan, add-on, domain, or auto recharge was enabled. A confirmed Netlify origin and approved project screenshots remain pending.

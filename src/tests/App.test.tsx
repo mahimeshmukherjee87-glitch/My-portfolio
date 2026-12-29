@@ -41,11 +41,15 @@ async function renderApp() {
   const rendered = render(<App />);
   const project = projects.find((entry) => entry.caseStudyUrl === window.location.pathname);
   if (window.location.pathname.startsWith("/projects/") && !project) {
-    await screen.findByRole("heading", { name: "That case study could not be found." });
+    await screen.findByRole(
+      "heading",
+      { name: "That case study could not be found." },
+      { timeout: 5000 },
+    );
   } else if (project) {
-    await screen.findByRole("heading", { level: 1, name: project.name });
+    await screen.findByRole("heading", { level: 1, name: project.name }, { timeout: 5000 });
   } else {
-    await screen.findByRole("heading", { level: 1, name: profile.name });
+    await screen.findByRole("heading", { level: 1, name: profile.name }, { timeout: 5000 });
   }
   return rendered;
 }

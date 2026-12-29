@@ -1,48 +1,91 @@
 # Production readiness
 
-Phase 6 prepares the portfolio for a production host without publishing it.
-The deployment provider and public site URL remain unconfirmed.
+Phase 7 now prepares this prerendered Vite site for Netlify Free. No Netlify
+account or project is connected, no production origin has been assigned or
+confirmed, and no deployment has been made.
 
-## Ready in the repository
+## Repository and plan compatibility
 
-- Homepage and four case-study routes are prerendered with route-specific
-  titles, descriptions, social metadata, and structured data.
-- The production preview serves the route documents directly, including
-  extensionless project paths and browser refreshes.
-- `robots.txt` is included. Sitemap and canonical generation are gated on a
-  valid, confirmed `VITE_SITE_URL`; no local or placeholder URL is emitted.
-- Local system fonts remove the previous blocked Google Fonts dependency.
-- Responsive browser checks passed at 360, 390, 768, 1024, 1440, and 1920 pixels
-  in both themes. Lighthouse homepage scores were 100 for all four categories
-  on both mobile and desktop.
-- The approved profile photograph and CV render from their existing public
-  paths. Contact form validation and provider behavior are covered by mocked
-  tests, and the existing user-confirmed email delivery is recorded in the
-  Phase 5 report.
-- Dependency audit is clean. `.env.local` is ignored and is not tracked.
-- Netlify-compatible headers and rewrites are prepared in `public/_headers` and
-  `public/_redirects`. Preview applies the same security headers locally.
+- The GitHub repository is public. Netlify Free supports public repository
+  workflows; its current plan comparison does not include connected private
+  repositories on Free. Repository visibility was not changed.
+- Netlify Free includes 300 credits per month, a hard limit, and no auto
+  recharge. A successful production deploy uses 15 credits. Projects pause
+  when the credit balance reaches zero, so avoid unnecessary production
+  deployments and monitor usage.
+- Free supports private project visibility for the Team Owner. Before launch,
+  the production site must be intentionally made public so visitors can view
+  it. No Netlify project settings were changed.
 
-## Required before public deployment
+## Repository configuration
 
-- Confirm the production hostname. Set `VITE_SITE_URL` to its HTTPS origin in
-  the host build environment, then verify canonical URLs, social image URLs,
-  and the generated sitemap.
-- Set `VITE_CONTACT_FORM_ENDPOINT` in the host build environment. The endpoint
-  is intentionally public browser configuration; never place private secrets
-  in a `VITE_` variable.
-- Select the host and confirm its rewrite and header syntax. Verify that all
-  five prerendered HTML documents remain reachable at their intended URLs,
-  static assets are not rewritten, the CSP permits Formspree, and all prepared
-  headers are present on actual production responses.
-- Provide approved project screenshots if they are to appear in the case-study
-  galleries. No project screenshots were supplied, so the current text-first
-  fallbacks remain.
-- After an authorized deployment in a future phase, repeat route, download,
-  contact, accessibility, browser-console, and Lighthouse checks on the live
-  origin.
+- `netlify.toml` sets `npm run build`, `dist`, and `NODE_VERSION = "24"`.
+  Netlify's current build image is Ubuntu 24.04 with Node 24 as its default.
+- Vite prerenders the homepage and four case-study pages. The exact rewrites
+  in `public/_redirects` target only the four case-study `index.html` files;
+  there is no SPA catch-all and the rules are not forced over static files.
+- `public/_headers` restores the reviewed CSP, content-type, referrer,
+  permissions, and frame-protection headers. The CSP allows Formspree for
+  both form submission and `fetch` requests.
+- Netlify copies the `public` directory into the Vite `dist` output, so the
+  `_headers` and `_redirects` files are present in the publish directory.
+- The Netlify production branch is set in the Netlify project UI, not in
+  `netlify.toml`. Set it to `main` during account setup.
+- Vercel-specific configuration has been removed.
 
-## Deployment state
+## Environment variables and SEO
 
-No public deployment has been made. No production URL or host-specific active
-configuration has been asserted. Phase 7 has not started.
+No production origin has been supplied or assigned. Keep `VITE_SITE_URL`
+unset until Netlify assigns the actual production site URL and the owner
+confirms it. The build intentionally omits canonical URLs, absolute Open Graph
+image URLs, and `sitemap.xml` until then. The five prerendered HTML routes and
+`robots.txt` remain available in local builds.
+
+The owner-provided Formspree endpoint remains in the ignored local `.env.local`.
+After a Netlify project exists, add `VITE_CONTACT_FORM_ENDPOINT` and the
+confirmed `VITE_SITE_URL` in the production deploy context through Netlify's
+UI. Do not add either value to `netlify.toml` or commit local environment
+files. The Formspree URL is public browser configuration, not a secret.
+
+## Netlify account setup requirements
+
+1. Create or select a Netlify account and choose the Free plan only.
+2. Connect the existing public GitHub repository without changing its
+   visibility. Keep paid add-ons and auto recharge disabled.
+3. Set `main` as the production branch and keep the existing Phase 7 PR branch
+   out of the production role.
+4. Confirm that production publishing is paused until the owner authorizes
+   launch. Keep project visibility private while preparing the site; make the
+   production site public only with launch approval.
+5. After Netlify assigns a real production origin, set `VITE_SITE_URL` and
+   `VITE_CONTACT_FORM_ENDPOINT` in the production environment and rebuild.
+
+## Verification still required after account setup
+
+- Confirm Netlify's account settings, public repository integration,
+  production branch, Free plan, disabled recharge, and project visibility.
+- Verify all five routes on a Netlify preview or production deploy, including
+  direct access and refresh for the four case studies, static assets,
+  response headers, and HTTPS.
+- Confirm generated canonicals, Open Graph URLs, and `sitemap.xml` after the
+  real production origin is set. Do not claim Google indexing without checking
+  it directly.
+- Confirm contact-form configuration in Netlify. A real production email test
+  requires separate owner approval; provider acceptance and inbox delivery
+  must be verified separately.
+- Run Lighthouse against the actual public origin after launch. No production
+  Lighthouse scores or live browser-console results are claimed yet.
+- Approved case-study screenshots remain unavailable; the existing text-first
+  fallbacks are unchanged.
+
+## Official Netlify references
+
+- [Vite on Netlify](https://docs.netlify.com/build/frameworks/framework-setup-guides/vite/)
+- [Build configuration](https://docs.netlify.com/build/configure-builds/overview/)
+- [Available build software](https://docs.netlify.com/build/configure-builds/available-software-at-build-time/)
+- [Redirects and rewrites](https://docs.netlify.com/manage/routing/redirects/overview/)
+- [Custom headers](https://docs.netlify.com/manage/routing/headers/)
+- [Connect a project to Git](https://docs.netlify.com/manage/projects/connect-project-to-repo/)
+- [Production branch and deploys](https://docs.netlify.com/deploy/deploy-overview/)
+- [Credit-based plan limits](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/)
+- [Project visibility](https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/)
