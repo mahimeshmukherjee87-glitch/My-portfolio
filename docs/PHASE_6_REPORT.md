@@ -109,9 +109,10 @@ The application uses Node.js 24. The previous Node 20 deprecation notice came
 from GitHub Actions runtime versions on `actions/checkout@v4` and
 `actions/setup-node@v4`, not from the application’s Node version. The workflow
 now pins `actions/checkout@v7.0.1` and `actions/setup-node@v7.1.0`, which use the
-supported Node 24 action runtime. The latest CI result is tracked on [PR #6](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/6).
-A separate `punycode` deprecation notice seen in local tooling is unrelated to
-the GitHub Actions Node 20 runtime.
+supported Node 24 action runtime. Both push and pull-request Quality checks
+passed on commit `847e185`; their logs contained no Node 20 runtime warning and
+no `punycode` deprecation notice. Current latest status is tracked on
+[PR #6](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/6).
 
 Official references checked for the action update:
 
