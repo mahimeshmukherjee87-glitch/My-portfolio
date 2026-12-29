@@ -117,7 +117,8 @@ Netlify Free includes 300 credits each month, with a hard limit and no auto rech
 - [x] Test theme switching, keyboard-reachable mobile navigation, pointer response, and reduced-motion/touch behavior in automated tests
 - [ ] Complete desktop/mobile browser layout and console review, then capture screenshots in both themes; the local headless Chrome renderer currently crashes before rendering
 - [ ] Capture desktop and mobile screenshots in both themes; update `docs/PHASE_8_1_REPORT.md`
-- [ ] Push the existing feature branch, open a PR targeting `main`, and verify all required checks
+- [x] Push `feature/phase-8.1-premium-hero-redesign`, open [PR #8](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/8) targeting `main`, and verify the implementation commit's GitHub checks
+- [ ] Verify checks for the latest report/documentation commit and complete the desktop/mobile visual review
 - [ ] Wait for owner review and approval; do not merge, manually deploy, alter Netlify visibility, or begin Phase 8.2
 
 The owner supplied `https://my-portfolio-mahimesh.netlify.app` as the production origin. Local production builds use it through ignored `.env.local`; the Netlify environment and live deployment behavior are not changed by Phase 8.1.

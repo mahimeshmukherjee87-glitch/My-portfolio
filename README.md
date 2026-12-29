@@ -114,8 +114,9 @@ docs/                                Architecture, reports, roadmap, screenshots
   Its report records the preparation state at that time. See
   [docs/PHASE_7_REPORT.md](docs/PHASE_7_REPORT.md) and
   [docs/FINAL_DEPLOYMENT_REPORT.md](docs/FINAL_DEPLOYMENT_REPORT.md).
-- Phase 8.1 is in implementation on
-  `feature/phase-8.1-premium-hero-redesign`; see
+- Phase 8.1 is under owner review in
+  [PR #8](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/8)
+  from `feature/phase-8.1-premium-hero-redesign`; see
   [docs/PHASE_8_1_REPORT.md](docs/PHASE_8_1_REPORT.md). It has not been merged
   and does not start Phase 8.2.
 

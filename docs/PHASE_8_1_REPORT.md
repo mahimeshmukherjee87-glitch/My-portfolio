@@ -3,7 +3,9 @@
 ## Status
 
 Implementation is on `feature/phase-8.1-premium-hero-redesign`, based on
-Phase 7 merge `2e44cf5a4f612924332d636d8069ca8adc174fb2`. The owner-confirmed
+Phase 7 merge `2e44cf5a4f612924332d636d8069ca8adc174fb2`. It is open for
+owner review in [PR #8](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/8).
+The owner-confirmed
 production origin is `https://my-portfolio-mahimesh.netlify.app`; it is used by
 the ignored local `.env.local` for build-time canonical and sitemap output.
 This work has not been merged or deployed, and no Netlify account or project
@@ -59,8 +61,9 @@ reduced-motion behavior; they do not replace visual browser verification.
 
 ## Delivery state
 
-The feature branch is ready for final review after the browser screenshot
-limitation is addressed. The PR and GitHub Actions status will be recorded
-after the branch is pushed and the PR is opened. No merge, manual production
-deployment, Netlify visibility change, paid service, or Phase 8.2 work was
-started.
+On the implementation commit `abe3a634d395e21c6637b5578c8276d63dd3a823`, both
+GitHub Actions `Quality checks` runs passed. Netlify redirect and header checks
+passed, and the Pages changed job completed neutral. The documentation update
+will trigger checks for a new head; see PR #8 for its current status. No merge,
+manual production deployment, Netlify visibility change, paid service, or
+Phase 8.2 work was started.
