@@ -55,7 +55,7 @@
 - [x] Push the feature branch, create PR #4, verify its required CI, and complete final code review
 - [x] Receive owner authorization, merge PR #4 under repository protection, verify post-merge CI, and synchronize `main`
 
-The `/projects/:projectId` routes are prerendered in Phase 6. Phase 7 replaces the Netlify-specific files with exact Vercel rewrites that preserve static assets and all five HTML routes.
+The `/projects/:projectId` routes are prerendered in Phase 6. Phase 7 restores the Netlify headers and exact case-study rewrites; no SPA catch-all overrides the five HTML documents or static assets.
 
 ## Phase 5 — Professional contact form and email integration
 
@@ -86,19 +86,21 @@ The `/projects/:projectId` routes are prerendered in Phase 6. Phase 7 replaces t
 - [x] Verify the latest mandatory PR CI and complete the final code review
 - [x] Receive owner approval, merge PR #6 under repository protection, verify post-merge main CI, and synchronize local `main`
 
-## Phase 7 — Vercel production deployment preparation
+## Phase 7 — Netlify Free production deployment preparation
 
 - [x] Verify PR #6 merged, latest main CI passed, and clean local `main` matches `origin/main` at `624bf366`
 - [x] Create `feature/phase-7-production-deployment` from synchronized `main`
-- [x] Verify current Vercel Vite, build, Node, Git integration, HTTPS, routing, and plan terms
-- [x] Prepare Vercel build/output configuration, Node 24.x, exact case-study rewrites, and security headers
-- [x] Keep production canonical generation gated on a confirmed public URL; preserve the existing Formspree integration
+- [x] Verify current Netlify Vite, build, Node 24, Git, routing, project visibility, and Free plan terms
+- [x] Prepare Netlify build/output configuration, Node 24, exact case-study rewrites, and security headers
+- [x] Confirm this public GitHub repository is compatible with Netlify Free without changing repository visibility
+- [x] Keep production canonical generation gated on a confirmed Netlify origin; preserve the existing Formspree integration
 - [x] Complete all local quality checks, production build, dependency audit, and configuration review
-- [x] Push the branch, create [PR #7](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/7), verify its initial required CI checks, and perform final code review
+- [x] Run local checks for the Netlify configuration, restore local production files, and verify the latest build
+- [ ] Push the Netlify update to existing [PR #7](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/7), verify required CI, and review the update
 - [ ] Request owner approval before merge; do not enable production launch without separate approval
-- [ ] After Vercel account/project access, confirm plan eligibility, connect GitHub, and configure production variables
-- [ ] Confirm the actual public origin, set `VITE_SITE_URL`, verify generated canonical/sitemap and production security headers
+- [ ] After Netlify account setup, link the public repository, set production branch `main`, keep Free with no paid add-ons or recharge, and configure production variables
+- [ ] Confirm the actual Netlify production origin, set `VITE_SITE_URL`, verify generated canonical/sitemap and production security headers
 - [ ] Obtain launch approval, deploy, run live Lighthouse and route/contact verification, then update deployment reports
 - [ ] Request separate approval before any final real contact-form test email and confirm provider acceptance and inbox delivery separately
 
-Production deployment has not occurred. Vercel account/project access, an eligible plan decision, a confirmed public origin, and approved project screenshots remain pending. No paid plan or domain was purchased.
+Netlify Free includes 300 credits each month, with a hard limit and no auto recharge. Each successful production deploy uses 15 credits; projects pause when the monthly limit is exhausted. No Netlify project or account has been connected, no production deployment has occurred, and no paid plan, add-on, domain, or auto recharge was enabled. A confirmed Netlify origin and approved project screenshots remain pending.

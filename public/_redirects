@@ -1,0 +1,6 @@
+# Keep these exact rewrites so direct requests and refreshes use each
+# prerendered case-study document. No SPA catch-all is used.
+/projects/worksync-ai /projects/worksync-ai/index.html 200
+/projects/bank-transaction-system /projects/bank-transaction-system/index.html 200
+/projects/music-streaming-backend /projects/music-streaming-backend/index.html 200
+/projects/imagify /projects/imagify/index.html 200
