@@ -14,7 +14,7 @@ live results are claimed.
 | GitHub repository     | Public `mahimeshmukherjee87-glitch/My-portfolio`; visibility was not changed     |
 | Production branch     | Set `main` in Netlify project settings during account setup                      |
 | Phase 7 pull request  | [PR #7](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/7), open |
-| CI status             | Check the linked PR for checks on the latest Netlify update                      |
+| CI status             | Both checks passed on Netlify config commit `ea32a47`; PR shows later commits    |
 | Merge status          | Not merged; owner approval is required                                           |
 | Netlify deployment    | Not started                                                                      |
 | Production Lighthouse | Not run; there is no public production origin                                    |

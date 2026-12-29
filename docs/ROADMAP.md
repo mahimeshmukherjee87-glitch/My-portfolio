@@ -96,7 +96,7 @@ The `/projects/:projectId` routes are prerendered in Phase 6. Phase 7 restores t
 - [x] Keep production canonical generation gated on a confirmed Netlify origin; preserve the existing Formspree integration
 - [x] Complete all local quality checks, production build, dependency audit, and configuration review
 - [x] Run local checks for the Netlify configuration, restore local production files, and verify the latest build
-- [ ] Push the Netlify update to existing [PR #7](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/7), verify required CI, and review the update
+- [x] Push the Netlify update to existing [PR #7](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/7), verify required CI, and review the update
 - [ ] Request owner approval before merge; do not enable production launch without separate approval
 - [ ] After Netlify account setup, link the public repository, set production branch `main`, keep Free with no paid add-ons or recharge, and configure production variables
 - [ ] Confirm the actual Netlify production origin, set `VITE_SITE_URL`, verify generated canonical/sitemap and production security headers

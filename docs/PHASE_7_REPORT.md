@@ -10,8 +10,10 @@ Work continues on `feature/phase-7-production-deployment` and the existing
 [PR #7](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/7).
 The initial Phase 7 commit `f485360aa9e49418afb621ff000c1e932d131a8a` and
 documentation commit `1cfd57c0de991a09edac65954066763c3aa749f6` each passed
-both GitHub Actions `Quality checks` runs. The Netlify update must be checked
-on its pushed PR head. No new PR was created.
+both GitHub Actions `Quality checks` runs. The Netlify configuration commit
+`ea32a4719ecd83324edf43404394ff8c0519fc9e` also passed both checks (runs
+`52531716072` and `52531704449`). Use the linked PR for the current status
+after any later commit. No new PR was created.
 
 Netlify Free is the selected host and the budget is $0. No Netlify account or
 project is connected, no production URL has been assigned or confirmed, and
@@ -94,11 +96,12 @@ Local checks for this Netlify conversion passed:
 | Netlify files in `dist`     | Passed — `_headers` and `_redirects` match their public source files                               |
 | Local production preview    | Passed — homepage, case-study paths, profile, CV, robots, favicon, and built JS returned HTTP 200  |
 | Netlify configuration tests | Passed — build settings, exact routes, header parity, and Formspree CSP permissions                |
+| GitHub Actions on `ea32a47` | Passed — both `Quality checks` runs completed successfully                                         |
 
 The local production preview uses Vite, not a deployed Netlify site. Netlify's
 live redirect processing and response headers remain unverified until a
-Netlify project exists. CI for the pushed update must be checked on the latest
-PR head.
+Netlify project exists. The linked PR is the source of current CI status for
+any commits made after `ea32a47`.
 
 No claim is made that a Netlify deployment, live response header, public
 contact submission, inbox delivery, or production Lighthouse run has occurred.
