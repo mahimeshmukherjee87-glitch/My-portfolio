@@ -37,6 +37,19 @@ class TestIntersectionObserver implements IntersectionObserver {
   unobserve() {}
 }
 
+async function renderApp() {
+  const rendered = render(<App />);
+  const project = projects.find((entry) => entry.caseStudyUrl === window.location.pathname);
+  if (window.location.pathname.startsWith("/projects/") && !project) {
+    await screen.findByRole("heading", { name: "That case study could not be found." });
+  } else if (project) {
+    await screen.findByRole("heading", { level: 1, name: project.name });
+  } else {
+    await screen.findByRole("heading", { level: 1, name: profile.name });
+  }
+  return rendered;
+}
+
 beforeAll(() => {
   vi.stubGlobal("IntersectionObserver", TestIntersectionObserver);
 });
@@ -57,9 +70,9 @@ afterEach(() => {
   profile.resumeUrl = approvedResumeUrl;
 });
 
-describe("portfolio preview", () => {
-  it("provides working in-page navigation for the primary sections", () => {
-    render(<App />);
+describe("portfolio preview", async () => {
+  it("provides working in-page navigation for the primary sections", async () => {
+    await renderApp();
 
     const expectedLinks = [
       ["Home", "#home"],
@@ -76,28 +89,30 @@ describe("portfolio preview", () => {
     }
   });
 
-  it("switches the document theme and persists the preference", () => {
+  it("switches the document theme and persists the preference", async () => {
     const themeColor = document.createElement("meta");
     themeColor.name = "theme-color";
     themeColor.content = "#0b1120";
     document.head.append(themeColor);
-    render(<App />);
+    await renderApp();
 
-    fireEvent.click(screen.getByRole("button", { name: "Switch to light theme" }));
+    const themeButton = screen.getByRole("button", { name: "Toggle color theme" });
+    fireEvent.click(themeButton);
 
     expect(document.documentElement.dataset.theme).toBe("light");
     expect(
       document.querySelector('meta[name="theme-color"]')?.getAttribute("content"),
     ).toBe("#f5f7fb");
     expect(window.localStorage.getItem("portfolio-theme")).toBe("light");
-    expect(screen.getByRole("button", { name: "Switch to dark theme" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Toggle color theme" })).toBe(themeButton);
   });
 
-  it("restores a saved theme and exposes a keyboard reachable mobile menu", () => {
+  it("restores a saved theme and exposes a keyboard reachable mobile menu", async () => {
     window.localStorage.setItem("portfolio-theme", "light");
-    render(<App />);
+    await renderApp();
 
-    expect(screen.getByRole("button", { name: "Switch to dark theme" })).toBeTruthy();
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(screen.getByRole("button", { name: "Toggle color theme" })).toBeTruthy();
 
     const menuButton = screen.getByRole("button", { name: "Open navigation menu" });
     menuButton.focus();
@@ -110,8 +125,8 @@ describe("portfolio preview", () => {
     expect(menuButton.getAttribute("aria-expanded")).toBe("false");
   });
 
-  it("marks the active navigation link and closes the menu with Escape", () => {
-    render(<App />);
+  it("marks the active navigation link and closes the menu with Escape", async () => {
+    await renderApp();
 
     expect(screen.getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBe(
       "location",
@@ -126,8 +141,8 @@ describe("portfolio preview", () => {
     expect(closedMenuButton.getAttribute("aria-expanded")).toBe("false");
   });
 
-  it("shows the requested introduction, verified social links, and About highlights", () => {
-    render(<App />);
+  it("shows the requested introduction, verified social links, and About highlights", async () => {
+    await renderApp();
 
     expect(screen.getByRole("heading", { name: "Mahimesh Mukherjee" })).toBeTruthy();
     expect(screen.getByText("Junior Full-Stack Developer")).toBeTruthy();
@@ -153,8 +168,8 @@ describe("portfolio preview", () => {
     expect(screen.getByText("REST API development")).toBeTruthy();
   });
 
-  it("renders the requested skill groups without listing TypeScript as a personal skill", () => {
-    render(<App />);
+  it("renders the requested skill groups without listing TypeScript as a personal skill", async () => {
+    await renderApp();
 
     const skills = screen.getByRole("region", { name: "Skills across the stack." });
     const expectedGroups = [
@@ -179,8 +194,8 @@ describe("portfolio preview", () => {
     expect(within(skills).queryByText("TypeScript")).toBeNull();
   });
 
-  it("renders the internship timeline from the supplied experience details", () => {
-    render(<App />);
+  it("renders the internship timeline from the supplied experience details", async () => {
+    await renderApp();
 
     const section = screen.getByRole("region", { name: "Learning by contributing." });
     const entry = experience[0];
@@ -198,8 +213,8 @@ describe("portfolio preview", () => {
     }
   });
 
-  it("shows education in reverse chronological order with the supplied CGPAs and locations", () => {
-    render(<App />);
+  it("shows education in reverse chronological order with the supplied CGPAs and locations", async () => {
+    await renderApp();
 
     const section = screen.getByRole("region", { name: "A foundation for the work." });
     const educationCards = [...section.querySelectorAll(".education-card h4")];
@@ -217,8 +232,8 @@ describe("portfolio preview", () => {
     }
   });
 
-  it("links to the verified public Core Java certificate", () => {
-    render(<App />);
+  it("links to the verified public Core Java certificate", async () => {
+    await renderApp();
 
     expect(certifications).toHaveLength(1);
     const certification = certifications[0];
@@ -232,8 +247,8 @@ describe("portfolio preview", () => {
     expect(certificateLink.getAttribute("rel")).toContain("noreferrer");
   });
 
-  it("serves the approved CV through enabled download links", () => {
-    render(<App />);
+  it("serves the approved CV through enabled download links", async () => {
+    await renderApp();
 
     expect(profile.resumeUrl).toBe("/resume/Mahimesh_Mukherjee_CV.pdf");
     const resumeLinks = screen.getAllByRole("link", { name: "Download Resume" });
@@ -249,9 +264,9 @@ describe("portfolio preview", () => {
     expect(pdf.subarray(0, 5).toString("ascii")).toBe("%PDF-");
   });
 
-  it("shows centralized contact details, social links, and the accessible message form", () => {
+  it("shows centralized contact details, social links, and the accessible message form", async () => {
     vi.stubEnv("VITE_CONTACT_FORM_ENDPOINT", "");
-    render(<App />);
+    await renderApp();
 
     const contact = screen.getByRole("region", { name: "Have a good problem to solve?" });
     expect(within(contact).getByText(profile.name)).toBeTruthy();
@@ -272,10 +287,10 @@ describe("portfolio preview", () => {
     expect(within(contact).getByText(/delivery is not configured yet/i)).toBeTruthy();
   });
 
-  it("uses centralized future photo and resume paths without changing the homepage", () => {
+  it("uses centralized future photo and resume paths without changing the homepage", async () => {
     profile.photoUrl = "/images/test-profile.webp";
     profile.resumeUrl = "/resume/Mahimesh_Mukherjee_CV.pdf";
-    render(<App />);
+    await renderApp();
 
     expect(
       screen
@@ -292,15 +307,15 @@ describe("portfolio preview", () => {
     }
   });
 
-  it("keeps the intentional photo placeholder available when no photo URL is configured", () => {
+  it("keeps the intentional photo placeholder available when no photo URL is configured", async () => {
     profile.photoUrl = null;
-    render(<App />);
+    await renderApp();
 
     expect(screen.getByRole("img", { name: /Profile photo placeholder/ })).toBeTruthy();
   });
 
-  it("keeps WorkSync AI project details without showing unavailable source or demo links", () => {
-    render(<App />);
+  it("keeps WorkSync AI project details without showing unavailable source or demo links", async () => {
+    await renderApp();
 
     const workSyncHeading = screen.getByRole("heading", {
       name: "WorkSync AI — Team Collaboration Platform",
@@ -326,8 +341,8 @@ describe("portfolio preview", () => {
     ).toBeTruthy();
   });
 
-  it("renders the featured project and three text-first cards with deep case-study links", () => {
-    render(<App />);
+  it("renders the featured project and three text-first cards with deep case-study links", async () => {
+    await renderApp();
 
     const section = screen.getByRole("region", {
       name: "Projects, with the engineering behind them.",
@@ -356,8 +371,8 @@ describe("portfolio preview", () => {
     ).toBeTruthy();
   });
 
-  it("shows repository actions only for publicly available repositories and hides all unverified demos", () => {
-    render(<App />);
+  it("shows repository actions only for publicly available repositories and hides all unverified demos", async () => {
+    await renderApp();
 
     const section = screen.getByRole("region", {
       name: "Projects, with the engineering behind them.",
@@ -378,9 +393,9 @@ describe("portfolio preview", () => {
     expect(within(section).queryByRole("link", { name: /Live demo for/ })).toBeNull();
   });
 
-  it("renders a directly shareable case-study route and preserves homepage navigation anchors", () => {
+  it("renders a directly shareable case-study route and preserves homepage navigation anchors", async () => {
     window.history.replaceState(null, "", "/projects/worksync-ai");
-    render(<App />);
+    await renderApp();
 
     expect(
       screen.getByRole("heading", {
@@ -414,11 +429,11 @@ describe("portfolio preview", () => {
     ).toBeNull();
   });
 
-  it("renders all four case-study routes with truthful screenshot fallbacks and project status", () => {
+  it("renders all four case-study routes with truthful screenshot fallbacks and project status", async () => {
     for (const project of projects) {
       cleanup();
       window.history.replaceState(null, "", project.caseStudyUrl ?? "/");
-      const { unmount } = render(<App />);
+      const { unmount } = await renderApp();
 
       expect(screen.getByRole("heading", { level: 1, name: project.name })).toBeTruthy();
       expect(screen.getByText(`Project status: ${project.status}`)).toBeTruthy();
@@ -431,9 +446,9 @@ describe("portfolio preview", () => {
     }
   });
 
-  it("shows an accessible not-found page for unknown project deep links", () => {
+  it("shows an accessible not-found page for unknown project deep links", async () => {
     window.history.replaceState(null, "", "/projects/not-a-project");
-    render(<App />);
+    await renderApp();
 
     expect(
       screen.getByRole("heading", { name: "That case study could not be found." }),

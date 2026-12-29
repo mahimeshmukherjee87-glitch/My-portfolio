@@ -5,7 +5,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist/**", "coverage/**", "node_modules/**"] },
+  { ignores: ["dist/**", ".phase6-ssr/**", "coverage/**", "node_modules/**"] },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -24,6 +24,18 @@ export default tseslint.config(
   },
   {
     files: ["vite.config.ts"],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
+  {
+    files: ["public/**/*.js"],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.es2022 },
+    },
+  },
+  {
+    files: ["scripts/**/*.mjs"],
     languageOptions: {
       globals: globals.node,
     },

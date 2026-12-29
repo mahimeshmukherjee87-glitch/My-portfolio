@@ -36,7 +36,14 @@ export function ProjectGallery({ project, compact = false }: ProjectGalleryProps
     >
       {screenshots.map((screenshot) => (
         <figure className="project-gallery-item" key={screenshot.src}>
-          <img alt={screenshot.alt} loading="lazy" src={screenshot.src} />
+          <img
+            alt={screenshot.alt}
+            decoding="async"
+            height={screenshot.height}
+            loading="lazy"
+            src={screenshot.src}
+            width={screenshot.width}
+          />
           {screenshot.caption ? <figcaption>{screenshot.caption}</figcaption> : null}
         </figure>
       ))}

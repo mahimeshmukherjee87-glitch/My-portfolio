@@ -42,6 +42,8 @@ export type ProjectStatus = "In Development" | "Learning Project" | "Not specifi
 export interface ProjectScreenshot {
   src: string;
   alt: string;
+  width: number;
+  height: number;
   caption?: string;
 }
 

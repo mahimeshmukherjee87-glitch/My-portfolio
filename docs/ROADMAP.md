@@ -53,9 +53,9 @@
 - [x] Capture desktop and mobile screenshots in both themes and complete `docs/PHASE_4_REPORT.md`
 - [x] Run `npm ci`, typecheck, lint, format check, tests, and production build on the local branch state
 - [x] Push the feature branch, create PR #4, verify its required CI, and complete final code review
-- [ ] Request owner authorization before merge; after authorized merge, verify `main` CI and synchronize local `main`
+- [x] Receive owner authorization, merge PR #4 under repository protection, verify post-merge CI, and synchronize `main`
 
-The `/projects/:projectId` routes require static hosting to rewrite project paths to `index.html` while preserving the requested path. No host-specific rewrite is configured yet.
+The `/projects/:projectId` routes are prerendered in Phase 6. Netlify-compatible rewrites are prepared in `public/_redirects`; activate and verify them only after a production host is selected.
 
 ## Phase 5 — Professional contact form and email integration
 
@@ -66,8 +66,24 @@ The `/projects/:projectId` routes require static hosting to rewrite project path
 - [x] Add Formspree `_gotcha` honeypot support and provider-level spam/rate-limit guidance without adding secrets, storage, analytics, a server, or a database
 - [x] Add automated tests for required fields, invalid email, input lengths, provider acceptance/rejection, network errors, rate limits, duplicate submits, and missing endpoint behavior
 - [x] Complete all quality checks and desktop/mobile browser verification, and capture screenshots in both themes
-- [ ] Provide the actual Formspree endpoint, configure it in hosting, and verify any real email delivery (with approval before sending a test inquiry)
+- [x] Configure the owner-provided Formspree endpoint locally and record the owner-confirmed Gmail delivery
 - [x] Update the Phase 5 report with final results, push the feature branch, create PR #5, verify required CI, and complete the final code review
-- [ ] Request owner authorization before merge; after authorized merge, verify `main` CI and synchronize local `main`
+- [x] Receive owner authorization, merge PR #5 under repository protection, verify post-merge CI, and synchronize local `main`
 
-No Formspree endpoint has been supplied, so live contact email delivery is not configured. Phase 6 has not started.
+## Phase 6 — SEO, security, performance, and production readiness
+
+- [x] Synchronize with the merged Phase 5 `main` and create `feature/phase-6-production-optimization`
+- [x] Prerender the homepage and four case-study routes with unique SEO/social metadata and structured data
+- [x] Gate canonical URLs, absolute social images, and sitemap generation on a confirmed `VITE_SITE_URL`; do not invent a deployment domain
+- [x] Remove the blocked Google Fonts dependency, preserve the eager hero image, lazy-load project images, and split route chunks
+- [x] Prepare and locally verify CSP, content-type, referrer, permissions, and route-rewrite configuration
+- [x] Review dependencies, public assets, environment files, external links, Formspree validation, and safe rendering
+- [x] Replace the GitHub Actions Node 20 runtime pins with supported Node 24-compatible action releases
+- [x] Verify keyboard navigation, responsive layouts, both themes, routes, assets, and browser console
+- [x] Run all quality checks, dependency audit, Lighthouse mobile/desktop audits, and production preview checks
+- [x] Save Phase 6 screenshots and update this roadmap, README, Phase 6 report, and production readiness guide
+- [x] Push the feature branch, create PR #6, and add the measured implementation and screenshots
+- [ ] Verify the latest mandatory PR CI and complete the final code review
+- [ ] Request owner approval before merging; after approval, verify post-merge CI and synchronize local `main`
+
+No public deployment has been made. A production hostname and approved project screenshots are still needed before production configuration can be completed. Phase 7 has not started.
