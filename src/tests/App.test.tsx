@@ -47,6 +47,7 @@ afterAll(() => {
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllEnvs();
   window.history.replaceState(null, "", "/");
   window.localStorage.clear();
   document.documentElement.dataset.theme = "dark";
@@ -246,6 +247,29 @@ describe("portfolio preview", () => {
       resolve(process.cwd(), "public/resume/Mahimesh_Mukherjee_CV.pdf"),
     );
     expect(pdf.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+  });
+
+  it("shows centralized contact details, social links, and the accessible message form", () => {
+    vi.stubEnv("VITE_CONTACT_FORM_ENDPOINT", "");
+    render(<App />);
+
+    const contact = screen.getByRole("region", { name: "Have a good problem to solve?" });
+    expect(within(contact).getByText(profile.name)).toBeTruthy();
+    expect(within(contact).getByText(profile.email)).toBeTruthy();
+    expect(within(contact).getByText(profile.location)).toBeTruthy();
+    expect(
+      within(contact).getByRole("link", { name: "LinkedIn profile" }).getAttribute("href"),
+    ).toBe(profile.linkedInUrl);
+    expect(
+      within(contact).getByRole("link", { name: "GitHub profile" }).getAttribute("href"),
+    ).toBe(profile.githubUrl);
+    for (const label of ["Full name", "Email address", "Subject", "Message"]) {
+      expect(within(contact).getByLabelText(label)).toBeTruthy();
+    }
+    expect(
+      within(contact).getByRole("link", { name: "Download Resume" }).getAttribute("href"),
+    ).toBe(profile.resumeUrl);
+    expect(within(contact).getByText(/delivery is not configured yet/i)).toBeTruthy();
   });
 
   it("uses centralized future photo and resume paths without changing the homepage", () => {

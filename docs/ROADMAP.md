@@ -57,4 +57,17 @@
 
 The `/projects/:projectId` routes require static hosting to rewrite project paths to `index.html` while preserving the requested path. No host-specific rewrite is configured yet.
 
-Phase 5 has not started.
+## Phase 5 — Professional contact form and email integration
+
+- [x] Synchronize clean `main` with `origin/main`, verify main CI, and create `feature/phase-5-contact-integration`
+- [x] Redesign Contact as a responsive two-column communication section with centralized profile details, social links, email, and resume action
+- [x] Add an accessible ContactForm with required-field, email, and maximum-length validation; field errors; pending, accepted, failure, retry, and unconfigured states
+- [x] Add a typed contact adapter that accepts only a configured HTTPS Formspree form endpoint and handles rejection, network, and rate-limit responses
+- [x] Add Formspree `_gotcha` honeypot support and provider-level spam/rate-limit guidance without adding secrets, storage, analytics, a server, or a database
+- [x] Add automated tests for required fields, invalid email, input lengths, provider acceptance/rejection, network errors, rate limits, duplicate submits, and missing endpoint behavior
+- [x] Complete all quality checks and desktop/mobile browser verification, and capture screenshots in both themes
+- [ ] Provide the actual Formspree endpoint, configure it in hosting, and verify any real email delivery (with approval before sending a test inquiry)
+- [x] Update the Phase 5 report with final results, push the feature branch, create PR #5, verify required CI, and complete the final code review
+- [ ] Request owner authorization before merge; after authorized merge, verify `main` CI and synchronize local `main`
+
+No Formspree endpoint has been supplied, so live contact email delivery is not configured. Phase 6 has not started.
