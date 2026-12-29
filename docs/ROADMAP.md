@@ -94,7 +94,7 @@ The `/projects/:projectId` routes are prerendered in Phase 6. Phase 7 replaces t
 - [x] Prepare Vercel build/output configuration, Node 24.x, exact case-study rewrites, and security headers
 - [x] Keep production canonical generation gated on a confirmed public URL; preserve the existing Formspree integration
 - [x] Complete all local quality checks, production build, dependency audit, and configuration review
-- [ ] Push the branch, create PR #7, verify required CI, and perform final code review
+- [x] Push the branch, create [PR #7](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/7), verify its initial required CI checks, and perform final code review
 - [ ] Request owner approval before merge; do not enable production launch without separate approval
 - [ ] After Vercel account/project access, confirm plan eligibility, connect GitHub, and configure production variables
 - [ ] Confirm the actual public origin, set `VITE_SITE_URL`, verify generated canonical/sitemap and production security headers

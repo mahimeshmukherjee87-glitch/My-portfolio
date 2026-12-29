@@ -100,10 +100,10 @@ docs/                                Architecture, reports, roadmap, screenshots
 - Phase 5 contact integration and owner-confirmed Gmail delivery are complete
   and merged through PR #5. See `docs/PHASE_5_REPORT.md`.
 - Phase 6 merged through [PR #6](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/6).
-- Phase 7 is being prepared on `feature/phase-7-production-deployment`. See
-  [docs/PHASE_7_REPORT.md](docs/PHASE_7_REPORT.md) and
-  [docs/FINAL_DEPLOYMENT_REPORT.md](docs/FINAL_DEPLOYMENT_REPORT.md). No public
-  deployment has been launched.
+- Phase 7 Vercel preparation is open for review in [PR #7](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/7)
+  from `feature/phase-7-production-deployment`. Its initial CI checks passed;
+  no public deployment has been launched. See [docs/PHASE_7_REPORT.md](docs/PHASE_7_REPORT.md)
+  and [docs/FINAL_DEPLOYMENT_REPORT.md](docs/FINAL_DEPLOYMENT_REPORT.md).
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
 [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), and

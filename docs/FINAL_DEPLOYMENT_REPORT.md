@@ -5,15 +5,16 @@
 **Not deployed.** No Vercel project is connected and no actual public portfolio
 URL has been assigned or confirmed. This report does not claim a live launch.
 
-| Item                  | Status                                                     |
-| --------------------- | ---------------------------------------------------------- |
-| Public portfolio URL  | Not available; no deployment URL confirmed                 |
-| GitHub repository     | `mahimeshmukherjee87-glitch/My-portfolio`                  |
-| Production branch     | `main`                                                     |
-| Phase 7 pull request  | To be created from `feature/phase-7-production-deployment` |
-| Merge status          | Pending owner approval after CI and final review           |
-| Vercel deployment     | Not started                                                |
-| Production Lighthouse | Not run; a public URL does not exist yet                   |
+| Item                  | Status                                                                           |
+| --------------------- | -------------------------------------------------------------------------------- |
+| Public portfolio URL  | Not available; no deployment URL confirmed                                       |
+| GitHub repository     | `mahimeshmukherjee87-glitch/My-portfolio`                                        |
+| Production branch     | `main`                                                                           |
+| Phase 7 pull request  | [PR #7](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/7), open |
+| Latest CI status      | Initial required checks passed on `f485360`; recheck after report update         |
+| Merge status          | Not merged; pending owner approval                                               |
+| Vercel deployment     | Not started                                                                      |
+| Production Lighthouse | Not run; a public URL does not exist yet                                         |
 
 ## Prepared configuration
 
