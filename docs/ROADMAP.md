@@ -55,7 +55,7 @@
 - [x] Push the feature branch, create PR #4, verify its required CI, and complete final code review
 - [x] Receive owner authorization, merge PR #4 under repository protection, verify post-merge CI, and synchronize `main`
 
-The `/projects/:projectId` routes are prerendered in Phase 6. Netlify-compatible rewrites are prepared in `public/_redirects`; activate and verify them only after a production host is selected.
+The `/projects/:projectId` routes are prerendered in Phase 6. Phase 7 replaces the Netlify-specific files with exact Vercel rewrites that preserve static assets and all five HTML routes.
 
 ## Phase 5 — Professional contact form and email integration
 
@@ -83,7 +83,22 @@ The `/projects/:projectId` routes are prerendered in Phase 6. Netlify-compatible
 - [x] Run all quality checks, dependency audit, Lighthouse mobile/desktop audits, and production preview checks
 - [x] Save Phase 6 screenshots and update this roadmap, README, Phase 6 report, and production readiness guide
 - [x] Push the feature branch, create PR #6, and add the measured implementation and screenshots
-- [ ] Verify the latest mandatory PR CI and complete the final code review
-- [ ] Request owner approval before merging; after approval, verify post-merge CI and synchronize local `main`
+- [x] Verify the latest mandatory PR CI and complete the final code review
+- [x] Receive owner approval, merge PR #6 under repository protection, verify post-merge main CI, and synchronize local `main`
 
-No public deployment has been made. A production hostname and approved project screenshots are still needed before production configuration can be completed. Phase 7 has not started.
+## Phase 7 — Vercel production deployment preparation
+
+- [x] Verify PR #6 merged, latest main CI passed, and clean local `main` matches `origin/main` at `624bf366`
+- [x] Create `feature/phase-7-production-deployment` from synchronized `main`
+- [x] Verify current Vercel Vite, build, Node, Git integration, HTTPS, routing, and plan terms
+- [x] Prepare Vercel build/output configuration, Node 24.x, exact case-study rewrites, and security headers
+- [x] Keep production canonical generation gated on a confirmed public URL; preserve the existing Formspree integration
+- [x] Complete all local quality checks, production build, dependency audit, and configuration review
+- [ ] Push the branch, create PR #7, verify required CI, and perform final code review
+- [ ] Request owner approval before merge; do not enable production launch without separate approval
+- [ ] After Vercel account/project access, confirm plan eligibility, connect GitHub, and configure production variables
+- [ ] Confirm the actual public origin, set `VITE_SITE_URL`, verify generated canonical/sitemap and production security headers
+- [ ] Obtain launch approval, deploy, run live Lighthouse and route/contact verification, then update deployment reports
+- [ ] Request separate approval before any final real contact-form test email and confirm provider acceptance and inbox delivery separately
+
+Production deployment has not occurred. Vercel account/project access, an eligible plan decision, a confirmed public origin, and approved project screenshots remain pending. No paid plan or domain was purchased.

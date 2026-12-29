@@ -1,48 +1,71 @@
 # Production readiness
 
-Phase 6 prepares the portfolio for a production host without publishing it.
-The deployment provider and public site URL remain unconfirmed.
+Phase 6 prepared static prerendering and the security policy. Phase 7 adapts
+that configuration for Vercel. No Vercel project has been linked and no public
+deployment has been made.
 
-## Ready in the repository
+## Repository configuration
 
-- Homepage and four case-study routes are prerendered with route-specific
-  titles, descriptions, social metadata, and structured data.
-- The production preview serves the route documents directly, including
-  extensionless project paths and browser refreshes.
-- `robots.txt` is included. Sitemap and canonical generation are gated on a
-  valid, confirmed `VITE_SITE_URL`; no local or placeholder URL is emitted.
-- Local system fonts remove the previous blocked Google Fonts dependency.
-- Responsive browser checks passed at 360, 390, 768, 1024, 1440, and 1920 pixels
-  in both themes. Lighthouse homepage scores were 100 for all four categories
-  on both mobile and desktop.
-- The approved profile photograph and CV render from their existing public
-  paths. Contact form validation and provider behavior are covered by mocked
-  tests, and the existing user-confirmed email delivery is recorded in the
-  Phase 5 report.
-- Dependency audit is clean. `.env.local` is ignored and is not tracked.
-- Netlify-compatible headers and rewrites are prepared in `public/_headers` and
-  `public/_redirects`. Preview applies the same security headers locally.
+- `vercel.json` declares the Vite framework, `npm ci`, `npm run build`, and
+  `dist` output directory.
+- `package.json` and `package-lock.json` pin the build engine to Node.js 24.x,
+  which is supported by Vercel and matches GitHub Actions.
+- Four exact route rewrites target each prerendered project `index.html`. There
+  is no catch-all rewrite, so the homepage, case-study pages, and static assets
+  are not routed to the homepage.
+- Vercel headers include CSP, `X-Content-Type-Options`, `Referrer-Policy`,
+  `Permissions-Policy`, and `X-Frame-Options`. CSP permits same-origin assets
+  and the Formspree HTTPS form endpoint.
+- `public/_headers` and `public/_redirects` were removed after replacing their
+  Netlify-specific rules with `vercel.json`.
 
-## Required before public deployment
+## Required Vercel account setup
 
-- Confirm the production hostname. Set `VITE_SITE_URL` to its HTTPS origin in
-  the host build environment, then verify canonical URLs, social image URLs,
-  and the generated sitemap.
-- Set `VITE_CONTACT_FORM_ENDPOINT` in the host build environment. The endpoint
-  is intentionally public browser configuration; never place private secrets
-  in a `VITE_` variable.
-- Select the host and confirm its rewrite and header syntax. Verify that all
-  five prerendered HTML documents remain reachable at their intended URLs,
-  static assets are not rewritten, the CSP permits Formspree, and all prepared
-  headers are present on actual production responses.
-- Provide approved project screenshots if they are to appear in the case-study
-  galleries. No project screenshots were supplied, so the current text-first
-  fallbacks remain.
-- After an authorized deployment in a future phase, repeat route, download,
-  contact, accessibility, browser-console, and Lighthouse checks on the live
-  origin.
+The repository does not have access to a connected Vercel account or project.
+Before enabling GitHub integration, import this repository in Vercel and
+confirm that the selected Production Branch is `main`. Vercel's Git integration
+can create preview deployments on pushes and production deployments after
+merging to the production branch, so project setup must align with the owner's
+launch approval.
 
-## Deployment state
+Set these project environment variables for the production build:
 
-No public deployment has been made. No production URL or host-specific active
-configuration has been asserted. Phase 7 has not started.
+```text
+VITE_CONTACT_FORM_ENDPOINT=https://formspree.io/f/xrpkjgyg
+VITE_SITE_URL=<owner-confirmed HTTPS production origin>
+```
+
+The Formspree value is a public browser configuration value, not a private
+secret. `VITE_SITE_URL` remains unset until the actual public deployment origin
+is confirmed. Without it, the build intentionally omits canonical URLs,
+absolute Open Graph images, and `sitemap.xml`; it does not emit a placeholder.
+
+## Hosting plan eligibility
+
+Vercel's current Terms restrict the free Hobby plan to personal or
+non-commercial use. Because the portfolio includes a freelance inquiry path,
+Hobby eligibility is not established and may not cover the intended commercial
+use. Confirm eligibility with Vercel or select a paid plan before connecting
+the project. No plan or domain has been purchased.
+
+## Verification still required after account setup
+
+- Validate the Vercel project settings and exact rewrite/header behavior using
+  an owner-approved preview deployment.
+- Confirm HTTPS and the assigned public origin. Then set `VITE_SITE_URL` and
+  rebuild to generate canonicals, social image URLs, and `sitemap.xml`.
+- Verify the production environment variable, Formspree provider acceptance,
+  and the live route/assets/header behavior. A final real contact email needs
+  separate owner approval, followed by separate inbox-delivery confirmation.
+- Capture live Lighthouse results and record the production URL only after the
+  website is actually deployed.
+
+## Official Vercel references
+
+- [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite)
+- [Configuring a Vercel build](https://vercel.com/docs/builds/configure-a-build)
+- [Supported Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
+- [Static configuration and `vercel.json`](https://vercel.com/docs/project-configuration/vercel-json)
+- [Deploying Git repositories](https://vercel.com/docs/git)
+- [Vercel Terms of Service](https://vercel.com/legal/terms)
+- [Vercel pricing](https://vercel.com/pricing)

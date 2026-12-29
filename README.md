@@ -2,12 +2,12 @@
 
 A responsive personal portfolio for Mahimesh Mukherjee, with an accessible
 homepage, four project case studies, and a Formspree contact form. Phase 6 adds
-route prerendering, production SEO, security configuration, and measured
-performance improvements. The site has not been publicly deployed.
+route prerendering, SEO, and performance improvements. Phase 7 prepares Vercel
+deployment; the public site has not been launched.
 
 ## Getting started
 
-Requirements: Node.js 24 or Node.js 22.13+ within the 22.x line, and npm.
+Requirements: Node.js 24.x and npm.
 
 ```sh
 npm ci
@@ -45,10 +45,9 @@ public/
   images/profile.webp                Approved optimized profile photo
   images/projects/                   Reserved folders for approved screenshots
   resume/Mahimesh_Mukherjee_CV.pdf   Approved CV for public download
-  _headers                           Prepared Netlify security headers
-  _redirects                         Prepared Netlify route rewrites
 config/                              Route and security-header configuration
 scripts/prerender.mjs                Production route and SEO generation
+vercel.json                          Vercel build, exact route rewrites, headers
 src/
   components/                        Layout, contact, project, and UI components
   data/                              Typed profile and portfolio content
@@ -84,8 +83,11 @@ docs/                                Architecture, reports, roadmap, screenshots
 - No project screenshots or live demo URLs have been supplied and verified.
   Project galleries therefore keep their text-first fallback; no project UI
   screenshots or repository status were fabricated.
-- The prepared Netlify-style `_headers` and `_redirects` are not active on a
-  public host. Confirm the host and domain before deployment.
+- Vercel build settings, security headers, and four exact case-study rewrites
+  are prepared in `vercel.json`. There is no catch-all rewrite. No Vercel
+  project is connected, and no deployment has been made. Configure
+  `VITE_CONTACT_FORM_ENDPOINT` in Vercel and set `VITE_SITE_URL` only after the
+  actual public origin is confirmed.
 
 ## Phase history
 
@@ -97,9 +99,11 @@ docs/                                Architecture, reports, roadmap, screenshots
   `docs/PHASE_4_REPORT.md`.
 - Phase 5 contact integration and owner-confirmed Gmail delivery are complete
   and merged through PR #5. See `docs/PHASE_5_REPORT.md`.
-- Phase 6 is implemented on `feature/phase-6-production-optimization` and is
-  open in [PR #6](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/6)
-  for CI and owner review. Phase 7 has not started.
+- Phase 6 merged through [PR #6](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/6).
+- Phase 7 is being prepared on `feature/phase-7-production-deployment`. See
+  [docs/PHASE_7_REPORT.md](docs/PHASE_7_REPORT.md) and
+  [docs/FINAL_DEPLOYMENT_REPORT.md](docs/FINAL_DEPLOYMENT_REPORT.md). No public
+  deployment has been launched.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
 [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), and
