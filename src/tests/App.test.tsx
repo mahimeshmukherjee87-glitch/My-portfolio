@@ -231,6 +231,36 @@ describe("portfolio preview", async () => {
     expect(within(skills).getByText("Docker")).toBeTruthy();
     expect(within(skills).getByText("Jest")).toBeTruthy();
     expect(within(skills).queryByText("TypeScript")).toBeNull();
+    expect(skills.querySelectorAll(".skill-tag-icon").length).toBeGreaterThan(0);
+
+    const additionalExposure = skills.querySelector<HTMLElement>(".skill-card--additional");
+    if (!additionalExposure) throw new Error("Expected Additional Exposure skill card");
+    expect(within(additionalExposure).getByText("Docker")).toBeTruthy();
+    expect(within(additionalExposure).getByText("Jest")).toBeTruthy();
+    expect(additionalExposure.getAttribute("tabindex")).toBe("0");
+  });
+
+  it("presents verified profile, education, internship, and focus in the About bento grid", async () => {
+    await renderApp();
+
+    const about = screen.getByRole("region", {
+      name: "Good software starts with clear thinking.",
+    });
+    const degree = education[0];
+    const internship = experience[0];
+    if (!degree || !internship)
+      throw new Error("Expected verified education and internship data");
+
+    expect(about.querySelectorAll(".about-bento-card")).toHaveLength(4);
+    expect(within(about).getByRole("heading", { name: degree.program })).toBeTruthy();
+    expect(within(about).getByText(degree.institution)).toBeTruthy();
+    expect(within(about).getByText(`CGPA ${degree.cgpa}`)).toBeTruthy();
+    expect(within(about).getByRole("heading", { name: internship.role })).toBeTruthy();
+    expect(within(about).getByText(internship.company)).toBeTruthy();
+    expect(within(about).getByText(internship.project)).toBeTruthy();
+    expect(
+      within(about).getByText("Security, maintainability, and clear interfaces."),
+    ).toBeTruthy();
   });
 
   it("renders the internship timeline from the supplied experience details", async () => {

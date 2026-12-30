@@ -287,7 +287,7 @@ a:focus-visible {
 .theme-toggle,
 .menu-toggle,
 .section--muted,
-.principles-card,
+.about-bento-card,
 .skill-card,
 .project-card,
 .education-card,
@@ -895,31 +895,117 @@ button.button {
   font-size: 0.92rem;
 }
 
-.about-grid {
+.about-bento-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.about-bento-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(1.2rem, 2vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in srgb, var(--primary) 10%, transparent),
+      transparent 15rem
+    ),
+    color-mix(in srgb, var(--surface) 94%, var(--surface-soft));
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.about-bento-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 36%, var(--line));
+  box-shadow: var(--card-shadow);
+}
+
+.about-bento-card--profile {
+  grid-column: span 7;
+  min-height: 280px;
+  justify-content: space-between;
+}
+
+.about-bento-card--education {
+  grid-column: span 5;
+}
+
+.about-bento-card--experience {
+  grid-column: span 5;
+}
+
+.about-bento-card--focus {
+  grid-column: span 7;
+}
+
+.about-card-kicker {
+  display: flex;
   align-items: center;
-  gap: clamp(2.5rem, 7vw, 6rem);
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--primary);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
-.about-copy p {
-  margin: 0 0 1rem;
+.about-card-kicker svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.about-card-signal {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.about-bento-card h3 {
+  margin: 0.8rem 0 0.45rem;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  line-height: 1.28;
+}
+
+.about-bento-card--profile h3 {
+  margin-top: 1.5rem;
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  letter-spacing: -0.065em;
+}
+
+.about-profile-summary,
+.about-card-organization,
+.about-experience-summary {
   color: var(--muted);
-  line-height: 1.9;
 }
 
-.about-copy .lead-copy {
-  color: var(--text);
-  font-size: 1.08rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+.about-profile-summary {
+  max-width: 680px;
+  margin: 0.55rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.75;
 }
 
 .text-link {
   display: inline-flex;
+  width: fit-content;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 0.45rem;
+  margin-top: 1.1rem;
   color: var(--primary);
   font-size: 0.8rem;
   font-weight: 650;
@@ -933,16 +1019,65 @@ button.button {
   transform: translate(2px, -2px);
 }
 
-.principles-card {
-  padding: 1.35rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
+.about-card-organization {
+  margin: 0.1rem 0 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 550;
+  line-height: 1.55;
 }
 
-.principles-mark,
-.principle-number,
+.about-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+}
+
+.about-card-details span {
+  padding: 0.32rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--surface-raised) 72%, transparent);
+  color: var(--muted);
+  font-size: 0.64rem;
+  line-height: 1.4;
+}
+
+.about-experience-summary {
+  margin: 0.9rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+.about-principles,
+.about-strengths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-principles li,
+.about-strengths li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-raised) 72%, transparent);
+  color: var(--muted);
+  font-size: 0.65rem;
+  line-height: 1.35;
+}
+
+.about-principles li svg {
+  flex: 0 0 auto;
+  color: var(--primary);
+}
+
 .skill-index,
 .project-number,
 .education-period {
@@ -951,7 +1086,6 @@ button.button {
   font-size: 0.62rem;
 }
 
-.principles-card ul,
 .skill-tags,
 .project-tech,
 .project-features,
@@ -961,84 +1095,65 @@ button.button {
   list-style: none;
 }
 
-.principles-card ul {
-  margin-top: 1.2rem;
-}
-
-.principles-card li {
-  display: grid;
-  grid-template-columns: 2.3rem 1fr auto;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.9rem 0;
-  border-top: 1px solid var(--line);
-  font-size: 0.82rem;
-  font-weight: 550;
-}
-
-.principles-card li svg {
-  color: var(--primary);
-}
-
-.principle-number {
-  color: var(--accent);
-}
-
-.principles-footer {
-  margin-top: 0.65rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.65rem;
-}
-
-.signal-bars {
-  display: flex;
-  align-items: end;
-  gap: 0.2rem;
-  height: 0.8rem;
-}
-
-.signal-bars i {
-  width: 0.16rem;
-  border-radius: 2px;
-  background: var(--primary);
-}
-
-.signal-bars i:nth-child(1) {
-  height: 40%;
-}
-
-.signal-bars i:nth-child(2) {
-  height: 70%;
-}
-
-.signal-bars i:nth-child(3) {
-  height: 100%;
-}
-
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.9rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .skill-card {
-  min-height: 265px;
+  display: flex;
+  min-width: 0;
+  min-height: 235px;
+  flex-direction: column;
   padding: 1.25rem;
   border: 1px solid var(--line);
   border-radius: 0.95rem;
-  background: var(--surface);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in srgb, var(--primary) 8%, transparent),
+      transparent 13rem
+    ),
+    var(--surface);
   transition:
+    color 160ms ease,
+    background-color 160ms ease,
     border-color 160ms ease,
     transform 160ms ease,
     box-shadow 160ms ease;
 }
 
+.skill-card--languages {
+  grid-column: span 4;
+}
+
+.skill-card--frontend,
+.skill-card--backend {
+  grid-column: span 8;
+}
+
+.skill-card--databases {
+  grid-column: span 4;
+}
+
+.skill-card--testing,
+.skill-card--tooling,
+.skill-card--integrations,
+.skill-card--additional {
+  grid-column: span 6;
+}
+
 .skill-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--primary) 36%, var(--line));
   box-shadow: var(--card-shadow);
+}
+
+.skill-card:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+  border-color: var(--primary);
 }
 
 .skill-card-top {
@@ -1073,7 +1188,6 @@ button.button {
 }
 
 .skill-card > p {
-  min-height: 2.6rem;
   margin: 0;
   color: var(--muted);
   font-size: 0.74rem;
@@ -1090,6 +1204,9 @@ button.button {
 
 .skill-tags li,
 .project-tech li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
   padding: 0.3rem 0.5rem;
   border: 1px solid var(--line);
   border-radius: 0.4rem;
@@ -1098,6 +1215,11 @@ button.button {
   font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   font-size: 0.61rem;
   line-height: 1.35;
+}
+
+.skill-tag-icon {
+  flex: 0 0 auto;
+  color: var(--primary);
 }
 
 .experience-list {
@@ -2327,6 +2449,24 @@ button.button {
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .skill-card {
+    grid-column: span 1;
+  }
+
+  .about-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-bento-card--profile,
+  .about-bento-card--focus {
+    grid-column: span 2;
+  }
+
+  .about-bento-card--education,
+  .about-bento-card--experience {
+    grid-column: span 1;
+  }
 }
 
 @media (max-width: 720px) {
@@ -2411,9 +2551,13 @@ button.button {
   }
 
   .hero-layout,
-  .about-grid,
+  .about-bento-grid,
   .education-grid {
     grid-template-columns: 1fr;
+  }
+
+  .about-bento-card {
+    grid-column: 1 / -1;
   }
 
   .hero-layout {
@@ -2440,10 +2584,6 @@ button.button {
 
   .section-heading {
     margin-bottom: 2rem;
-  }
-
-  .about-grid {
-    gap: 2rem;
   }
 
   .projects-grid {
@@ -2562,6 +2702,10 @@ button.button {
     grid-template-columns: 1fr;
   }
 
+  .skill-card {
+    grid-column: 1 / -1;
+  }
+
   .featured-project-features,
   .case-study-feature-grid {
     grid-template-columns: 1fr;
@@ -2667,6 +2811,11 @@ button.button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .about-bento-card:hover,
+  .skill-card:hover {
+    transform: none;
+  }
+
   .section[data-scroll-reveal="pending"] {
     opacity: 1;
     transform: none;
