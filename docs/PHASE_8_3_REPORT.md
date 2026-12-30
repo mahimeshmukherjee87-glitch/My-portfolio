@@ -3,10 +3,11 @@
 ## Status
 
 Implementation is on `feature/phase-8.3-about-interactive-skills`, based on
-Phase 8.2 merge `067fa7b65ed8a041750e16bf4b17585f7f1b7578`. The approved
-Phase 8.1 hero and Phase 8.2 navigation remain intact. PR #10 and its latest CI
-status will be recorded after the branch is pushed and the pull request is
-opened. No deployment or Netlify setting changes were made.
+Phase 8.2 merge `067fa7b65ed8a041750e16bf4b17585f7f1b7578`. The implementation
+commit `395e6f77694b7d4b83cfceb4dbd705703493990c` is pushed to
+[PR #10](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/10),
+which is open for owner review. The approved Phase 8.1 hero and Phase 8.2
+navigation remain intact. No deployment or Netlify setting changes were made.
 
 ## About
 
@@ -66,7 +67,8 @@ Screenshots are stored in [`docs/screenshots/phase-8-3/`](screenshots/phase-8-3/
 
 ## Delivery
 
-Push the feature branch and create PR #10 targeting `main`. Record the latest
-head SHA, required CI results, and final code review after publishing. Wait for
-owner approval before merge. Keep Netlify visibility unchanged and do not start
-Phase 8.4.
+PR #10 targets `main`. On the implementation commit, both GitHub Actions
+`Quality checks` runs passed, Netlify redirect and header checks passed, the
+Pages changed check was neutral, and GitHub's combined status was successful.
+Final code review found no blocking issues. Wait for owner approval before
+merge. Keep Netlify visibility unchanged and do not start Phase 8.4.
