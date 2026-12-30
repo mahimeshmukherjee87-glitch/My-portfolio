@@ -7,7 +7,8 @@ Phase 8.4 merge `c7e06e327cadc30b1d40a87c8b36b334c71fffc6`. Main CI passed
 before branch creation. The Phase 8.1 hero and later approved sections remain
 intact. No dependencies, Netlify visibility, security policies, or WorkSync AI
 repository settings were changed. [PR #12](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/12)
-is open; its latest required checks passed. Do not merge before owner approval.
+is open. Polished implementation commit `41a6ca48cd4f089969f6d486beb43809fbc903a3`
+passed the required checks. Do not merge before owner approval.
 
 ## Projects
 
@@ -75,9 +76,8 @@ are stored in [`docs/screenshots/phase-8-5/`](screenshots/phase-8-5/).
 
 ## Delivery
 
-PR #12 targets `main`. Before this final polish commit, both GitHub Actions
-`Quality checks` runs and the Netlify redirect/header checks passed. The Pages
-changed check was neutral, the Deploy Preview status succeeded, and GitHub
-reported the PR mergeable. The final polish commit's CI results must be
-verified after push. Wait for owner review and approval before merge. Keep
-Netlify visibility and security policies unchanged, and do not start Phase 8.6.
+PR #12 targets `main`. GitHub reports both `Quality checks` runs passed on
+commit `41a6ca48cd4f089969f6d486beb43809fbc903a3`; Netlify redirect and header
+checks passed, Pages changed was neutral, and Deploy Preview succeeded. GitHub
+reported the PR mergeable. The PR remains open for owner approval. Keep Netlify
+visibility and security policies unchanged, and do not start Phase 8.6.
