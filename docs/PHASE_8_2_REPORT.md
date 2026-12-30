@@ -3,10 +3,12 @@
 ## Status
 
 Phase 8.2 is implemented on `feature/phase-8.2-navigation-motion`, based on
-Phase 8.1 merge `cbdfea339c34585fd5dbbef67351e15a021e43d3`. The changes preserve
-the approved hero and existing routes, resume, contact, SEO, security, and
-Netlify setup. This phase does not change deployment settings. PR #9 and its CI
-status will be recorded after the branch is pushed and the PR is opened.
+Phase 8.1 merge `cbdfea339c34585fd5dbbef67351e15a021e43d3`. The implementation
+commit `2b3423b2fb4638958d0139b91d7f78ee47fc0e19` is pushed to
+[PR #9](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/9),
+which is open for owner review. The changes preserve the approved hero and
+existing routes, resume, contact, SEO, security, and Netlify setup. This phase
+does not change deployment settings.
 
 ## Changes
 
@@ -58,7 +60,9 @@ Screenshots are in [`docs/screenshots/phase-8-2/`](screenshots/phase-8-2/):
 ## Delivery
 
 The feature branch is based on the confirmed Phase 8.1 merge. PR #9 targets
-`main`; its current head, required CI checks, and review status will be added
-here after publishing. No merge or production deployment was authorized or
+`main`. On the implementation commit, both GitHub Actions `Quality checks`
+runs passed, Netlify redirect and header checks passed, the Pages changed check
+was neutral, and GitHub's combined status was successful. The feature remains
+open for owner review. No merge or production deployment was authorized or
 performed. Netlify visibility and settings were not changed. No Phase 8.3 work
 was started.
