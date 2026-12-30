@@ -138,9 +138,18 @@ describe("portfolio preview", async () => {
     expect(screen.getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBe(
       "location",
     );
+    expect(document.querySelector(".nav-active-indicator")).not.toBeNull();
+    expect(document.querySelector(".scroll-progress-track")).not.toBeNull();
 
     const menuButton = screen.getByRole("button", { name: "Open navigation menu" });
+    menuButton.focus();
     fireEvent.click(menuButton);
+    expect(document.activeElement).toBe(menuButton);
+    const firstNavigationLink = screen.getByRole("link", { name: "Home" });
+    expect(
+      menuButton.compareDocumentPosition(firstNavigationLink) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     fireEvent.keyDown(document, { key: "Escape" });
 
     const closedMenuButton = screen.getByRole("button", { name: "Open navigation menu" });

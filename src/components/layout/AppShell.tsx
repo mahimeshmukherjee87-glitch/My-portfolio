@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
+import { ScrollProgressBar } from "./ScrollProgressBar";
 import type { Theme } from "../../types/theme";
 
 interface AppShellProps {
@@ -53,6 +54,7 @@ export function AppShell({
 
   return (
     <>
+      <ScrollProgressBar />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
