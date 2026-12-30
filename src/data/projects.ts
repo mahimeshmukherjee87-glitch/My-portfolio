@@ -5,7 +5,7 @@ export const projects: readonly PortfolioProject[] = [
     id: "worksync-ai",
     name: "WorkSync AI — Team Collaboration Platform",
     description:
-      "A team collaboration and workspace management application in development, focused on secure identity and workspace access.",
+      "A team collaboration and workspace management app in development, with current work focused on secure identity and workspace access.",
     priority: "featured",
     status: "In Development",
     screenshots: [],
@@ -85,7 +85,7 @@ export const projects: readonly PortfolioProject[] = [
     id: "bank-transaction-system",
     name: "Bank Transaction System",
     description:
-      "A software learning and development project exploring authenticated account workflows and protected REST APIs. It is not an operational banking service.",
+      "A backend learning project exploring authenticated account workflows, protected REST APIs, and transaction email notifications. It is not an operational banking service.",
     priority: "standard",
     status: "Learning Project",
     screenshots: [],
@@ -145,7 +145,7 @@ export const projects: readonly PortfolioProject[] = [
     id: "music-streaming-backend",
     name: "Music Streaming Backend",
     description:
-      "A music catalogue project pairing React.js with backend APIs for library, artist, and album management.",
+      "A catalogue-focused React.js and Node.js project covering music libraries, artist and album management, role-based administration, and media storage integrations.",
     priority: "standard",
     status: "Not specified",
     screenshots: [],
@@ -206,7 +206,7 @@ export const projects: readonly PortfolioProject[] = [
     id: "imagify",
     name: "Imagify — AI Image Generator",
     description:
-      "A full-stack application that integrates an AI image generation API with protected user and image workflows.",
+      "A full-stack project integrating an external text-to-image API with protected user flows, prompt history, and image storage.",
     priority: "standard",
     status: "Not specified",
     screenshots: [],

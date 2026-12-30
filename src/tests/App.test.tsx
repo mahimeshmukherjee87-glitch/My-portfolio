@@ -414,6 +414,12 @@ describe("portfolio preview", async () => {
     expect(within(workSyncCard).getByText("Mongoose")).toBeTruthy();
     expect(within(workSyncCard).getByText("MongoDB transactions")).toBeTruthy();
     expect(within(workSyncCard).getByText("Responsive dashboard shell")).toBeTruthy();
+    expect(workSyncCard.querySelectorAll(".project-tech-icon").length).toBeGreaterThan(0);
+    expect(
+      within(workSyncCard).getByRole("list", {
+        name: "WorkSync AI — Team Collaboration Platform architecture layers",
+      }),
+    ).toBeTruthy();
     expect(
       screen.getByRole("link", { name: "Source code for Bank Transaction System" }),
     ).toBeTruthy();
@@ -445,7 +451,9 @@ describe("portfolio preview", async () => {
     }
     expect(within(section).queryByRole("img")).toBeNull();
     expect(
-      within(section).getByText("No approved project screenshots were supplied."),
+      within(section).getByText(
+        "No owner-approved project screenshots are available; this view summarizes verified architecture records.",
+      ),
     ).toBeTruthy();
   });
 
@@ -516,8 +524,26 @@ describe("portfolio preview", async () => {
       expect(screen.getByRole("heading", { level: 1, name: project.name })).toBeTruthy();
       expect(screen.getByText(`Project status: ${project.status}`)).toBeTruthy();
       expect(
-        screen.getByText("No approved project screenshots were supplied."),
+        screen.getByText(
+          "No owner-approved project screenshots are available; this view summarizes verified architecture records.",
+        ),
       ).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Project Overview" })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Problem Statement" })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Technical Architecture" })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Implemented Features" })).toBeTruthy();
+      expect(
+        screen.getByRole("heading", { name: "Current Development Status" }),
+      ).toBeTruthy();
+      const technologyList = screen.getByRole("list", {
+        name: `${project.name} technology stack`,
+      });
+      expect(technologyList.querySelectorAll(".project-tech-icon")).toHaveLength(
+        project.technologies.length,
+      );
+      for (const layer of project.caseStudy?.architecture ?? []) {
+        expect(screen.getByRole("heading", { name: layer.label })).toBeTruthy();
+      }
       expect(screen.queryByRole("img", { name: /project preview/i })).toBeNull();
       expect(screen.queryByRole("link", { name: /Live demo for/ })).toBeNull();
       unmount();
