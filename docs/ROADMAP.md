@@ -177,5 +177,5 @@ Deferred to Phase 8.7:
 - [x] Run all quality checks and verify all four direct routes and refreshes at desktop, tablet, and mobile sizes in both themes
 - [x] Capture the Projects section and all four case-study pages in dark/light desktop/mobile screenshots under `docs/screenshots/phase-8-5/`
 - [x] Prepare `docs/PHASE_8_5_REPORT.md`
-- [ ] Push the feature branch, open PR #12 targeting `main`, and verify the latest required CI checks
+- [x] Push the feature branch, open PR #12 targeting `main`, and verify both Quality checks, Netlify header/redirect checks, and a successful Deploy Preview; Pages changed was neutral
 - [ ] Wait for owner approval before merging; keep Netlify visibility/security unchanged and do not start Phase 8.6
