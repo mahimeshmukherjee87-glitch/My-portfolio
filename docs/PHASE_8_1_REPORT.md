@@ -21,6 +21,9 @@ not displayed in the hero.
 - Rebuilt only the homepage hero around the requested role, introduction,
   opportunity status, core technologies, project/CV/contact actions, and
   GitHub and LinkedIn links.
+- Added a compact desktop-only hero rhythm above the mobile breakpoint and
+  tightened the summary copy so the project and CV actions can sit higher in
+  standard laptop viewports. The existing mobile spacing rules are unchanged.
 - Replaced the hero photograph presentation with an original coding
   constellation: central code symbol, React, Node.js/API, MongoDB, and Git
   labels, connecting lines, and restrained particle movement.
@@ -44,6 +47,7 @@ not displayed in the hero.
 | `npm test`                     | Passed — 41 tests across 7 files                                                                                                                                   |
 | `npm run build`                | Passed — five prerendered route documents                                                                                                                          |
 | `npm audit`                    | Passed — 0 vulnerabilities                                                                                                                                         |
+| Dependency advisory            | Updated `minimatch` 11.0.22 to 11.0.31 and its compatible transitive dependency; clean install and audit report 0 vulnerabilities                                  |
 | Local production preview       | Homepage and all four case-study paths returned HTTP 200 with prerendered headings                                                                                 |
 | Static assets                  | Profile WebP, approved CV PDF, `robots.txt`, `sitemap.xml`, `_headers`, and `_redirects` were present in `dist`; profile and CV returned HTTP 200 from preview     |
 | SEO output                     | Five route-specific canonical URLs and structured data were emitted using the owner-supplied origin; sitemap contains all five routes and `robots.txt` links to it |
@@ -61,9 +65,9 @@ reduced-motion behavior; they do not replace visual browser verification.
 
 ## Delivery state
 
-On the implementation commit `abe3a634d395e21c6637b5578c8276d63dd3a823`, both
+On implementation commit `abe3a634d395e21c6637b5578c8276d63dd3a823`, both
 GitHub Actions `Quality checks` runs passed. Netlify redirect and header checks
-passed, and the Pages changed job completed neutral. The documentation update
-will trigger checks for a new head; see PR #8 for its current status. No merge,
-manual production deployment, Netlify visibility change, paid service, or
-Phase 8.2 work was started.
+passed, and the Pages changed job completed neutral. Every subsequent push to
+PR #8 triggers checks for its new head; use the PR for current status. No
+merge, manual production deployment, Netlify visibility change, paid service,
+or Phase 8.2 work was started.

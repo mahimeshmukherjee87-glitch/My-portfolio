@@ -155,6 +155,11 @@ describe("portfolio preview", async () => {
     expect(screen.getByText("Junior Full-Stack Developer")).toBeTruthy();
     expect(screen.getByText("Thoughtful interfaces. Reliable APIs.")).toBeTruthy();
     expect(screen.getByText("Secure backend systems.")).toBeTruthy();
+    expect(
+      screen.getByText(
+        /B\.Tech Computer Science and Engineering graduate with internship experience in backend support, functional testing, and data validation\./,
+      ),
+    ).toBeTruthy();
     expect(screen.getByText("Open to Opportunities")).toBeTruthy();
     const coreTechnologies = screen.getByRole("list", { name: "Core technologies" });
     for (const technology of ["JavaScript", "React", "Node.js", "MongoDB"]) {
