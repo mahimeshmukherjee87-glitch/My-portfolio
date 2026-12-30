@@ -1,8 +1,10 @@
 # Production readiness
 
-Phase 7 now prepares this prerendered Vite site for Netlify Free. No Netlify
-account or project is connected, no production origin has been assigned or
-confirmed, and no deployment has been made.
+Phase 7 prepared this prerendered Vite site for Netlify Free. Its report
+records the hosting account state at that time. The owner later supplied
+`https://my-portfolio-mahimesh.netlify.app` as the production origin. Phase 8.1
+uses it for local canonical and sitemap generation; this does not verify or
+change Netlify account settings or a live deployment.
 
 ## Repository and plan compatibility
 
@@ -35,11 +37,11 @@ confirmed, and no deployment has been made.
 
 ## Environment variables and SEO
 
-No production origin has been supplied or assigned. Keep `VITE_SITE_URL`
-unset until Netlify assigns the actual production site URL and the owner
-confirms it. The build intentionally omits canonical URLs, absolute Open Graph
-image URLs, and `sitemap.xml` until then. The five prerendered HTML routes and
-`robots.txt` remain available in local builds.
+The owner-confirmed origin is `https://my-portfolio-mahimesh.netlify.app`.
+Local `.env.local` uses it for canonical URLs, absolute Open Graph image URLs,
+and `sitemap.xml`. The ignored local environment file is not committed. The
+Netlify deploy-context variable and live generated responses still need direct
+verification.
 
 The owner-provided Formspree endpoint remains in the ignored local `.env.local`.
 After a Netlify project exists, add `VITE_CONTACT_FORM_ENDPOINT` and the
@@ -57,7 +59,7 @@ files. The Formspree URL is public browser configuration, not a secret.
 4. Confirm that production publishing is paused until the owner authorizes
    launch. Keep project visibility private while preparing the site; make the
    production site public only with launch approval.
-5. After Netlify assigns a real production origin, set `VITE_SITE_URL` and
+5. Set the owner-confirmed `VITE_SITE_URL` and existing
    `VITE_CONTACT_FORM_ENDPOINT` in the production environment and rebuild.
 
 ## Verification still required after account setup

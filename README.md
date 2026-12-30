@@ -2,8 +2,9 @@
 
 A responsive personal portfolio for Mahimesh Mukherjee, with an accessible
 homepage, four project case studies, and a Formspree contact form. Phase 6 adds
-route prerendering, SEO, and performance improvements. Phase 7 prepares a
-Netlify Free deployment; the public site has not been launched.
+route prerendering, SEO, and performance improvements. Phase 7 prepares the
+Netlify Free deployment. Phase 8.1 refreshes the homepage hero and visual
+identity while preserving the remaining sections.
 
 ## Getting started
 
@@ -19,9 +20,11 @@ environment values belong in the ignored `.env.local` file. The existing
 Formspree endpoint is configured there; the public form identifier is included
 in browser code and is not a private credential. Keep `.env.local` out of Git.
 
-`VITE_SITE_URL` is intentionally unset until the production origin is
-confirmed. Set it to the HTTPS origin in the production build environment to
-generate canonical URLs, absolute social image URLs, and `sitemap.xml`.
+The owner-confirmed production origin is
+`https://my-portfolio-mahimesh.netlify.app`. Set `VITE_SITE_URL` to this HTTPS
+origin for production builds to generate canonical URLs, absolute social image
+URLs, and `sitemap.xml`. Keep `.env.local` ignored and configure the same
+variable in Netlify only through its environment settings.
 
 ## Quality checks
 
@@ -36,7 +39,8 @@ npm run build
 `npm run build` type-checks and builds the client, prerenders the homepage and
 four case-study routes, and emits `robots.txt`. Sitemap and canonical output are
 omitted when `VITE_SITE_URL` is not configured with a confirmed production
-origin.
+origin. A local `.env.local` with the confirmed origin also enables canonical
+and sitemap output for local production-build verification.
 
 ## Project structure
 
@@ -63,8 +67,10 @@ docs/                                Architecture, reports, roadmap, screenshots
 
 ## Current scope
 
-- Recruiter-focused home page with the approved profile photo, verified
-  professional title, social links, resume download, and contact actions.
+- Recruiter-focused home page with a dark navy and mint-green visual identity,
+  animated coding constellation, verified professional title, social links,
+  enabled resume download, and contact actions. The approved profile photo is
+  retained at its existing asset path for possible later use.
 - About, skills, experience, education, and certification sections.
 - Responsive navigation, saved dark/light themes, visible keyboard focus,
   Escape support for the mobile menu, and reduced-motion handling.
@@ -73,8 +79,8 @@ docs/                                Architecture, reports, roadmap, screenshots
   `/projects/music-streaming-backend`, and `/projects/imagify`.
 - Unique prerendered route metadata, Open Graph and Twitter metadata,
   `Person`/`CreativeWork` structured data, and a valid `robots.txt`.
-- System font fallbacks instead of the previously blocked Google Fonts
-  requests. The hero portrait loads eagerly; gallery images load lazily.
+- System font fallbacks instead of Google Fonts requests. Gallery images load
+  lazily.
 - Formspree contact validation, a honeypot field, duplicate-submit prevention,
   and provider/network/rate-limit feedback. The owner confirmed delivery in
   Gmail; the details are in [docs/PHASE_5_REPORT.md](docs/PHASE_5_REPORT.md).
@@ -88,9 +94,9 @@ docs/                                Architecture, reports, roadmap, screenshots
 - Netlify Free build settings, security headers, and four exact case-study
   rewrites are prepared in `netlify.toml`, `public/_headers`, and
   `public/_redirects`. There is no catch-all rewrite. The repository is public
-  and compatible with Netlify Free; no Netlify project is connected and no
-  deployment has been made. Configure `VITE_CONTACT_FORM_ENDPOINT` in Netlify
-  and set `VITE_SITE_URL` only after its actual production origin is confirmed.
+  and compatible with Netlify Free. The owner-confirmed production origin is
+  `https://my-portfolio-mahimesh.netlify.app`; hosting account settings and
+  live deployment behavior still require direct verification.
 
 ## Phase history
 
@@ -103,11 +109,16 @@ docs/                                Architecture, reports, roadmap, screenshots
 - Phase 5 contact integration and owner-confirmed Gmail delivery are complete
   and merged through PR #5. See `docs/PHASE_5_REPORT.md`.
 - Phase 6 merged through [PR #6](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/6).
-- Phase 7 Netlify preparation continues on the existing [PR #7](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/7)
-  from `feature/phase-7-production-deployment`; use the PR for current CI
-  status. No public deployment has been launched. See
+- Phase 7 Netlify preparation was merged through
+  [PR #7](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/7).
+  Its report records the preparation state at that time. See
   [docs/PHASE_7_REPORT.md](docs/PHASE_7_REPORT.md) and
   [docs/FINAL_DEPLOYMENT_REPORT.md](docs/FINAL_DEPLOYMENT_REPORT.md).
+- Phase 8.1 is under owner review in
+  [PR #8](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/8)
+  from `feature/phase-8.1-premium-hero-redesign`; see
+  [docs/PHASE_8_1_REPORT.md](docs/PHASE_8_1_REPORT.md). It has not been merged
+  and does not start Phase 8.2.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
 [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), and
