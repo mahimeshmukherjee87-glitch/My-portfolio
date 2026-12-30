@@ -277,6 +277,14 @@ describe("portfolio preview", async () => {
     expect(within(section).getByText(entry.period)).toBeTruthy();
     expect(within(section).getByText(entry.project)).toBeTruthy();
     expect(within(section).getByText(entry.location)).toBeTruthy();
+    expect(section.querySelector(".experience-rail .timeline-dot")).toBeTruthy();
+    expect(section.querySelector(".experience-rail .timeline-line")).toBeTruthy();
+    expect(within(section).getByText("PROJECT CONTEXT")).toBeTruthy();
+    expect(
+      within(section).getByRole("list", {
+        name: `${entry.company} internship responsibilities`,
+      }),
+    ).toBeTruthy();
     for (const responsibility of entry.highlights) {
       expect(within(section).getByText(responsibility)).toBeTruthy();
     }
@@ -292,6 +300,7 @@ describe("portfolio preview", async () => {
     expect(educationCards.map((heading) => heading.textContent)).toEqual(
       education.map((entry) => entry.program),
     );
+    expect(section.querySelector(".education-card--featured")).toBeTruthy();
     expect(section.textContent).toContain("CGPA 6.69");
     expect(section.textContent).toContain("CGPA 7.6");
     for (const entry of education) {
@@ -311,6 +320,7 @@ describe("portfolio preview", async () => {
     const certificateLink = screen.getByRole("link", {
       name: "View Core Java certificate",
     });
+    expect(certificateLink.closest(".certification-card")).toBeTruthy();
     expect(certificateLink.getAttribute("href")).toBe(certification.certificateUrl);
     expect(certificateLink.getAttribute("target")).toBe("_blank");
     expect(certificateLink.getAttribute("rel")).toContain("noreferrer");

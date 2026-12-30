@@ -21,8 +21,10 @@ export function ExperienceSection() {
           title="Learning by contributing."
         />
         <div className="experience-list">
-          {experience.map((entry) => (
+          {experience.map((entry, index) => (
             <motion.article
+              aria-labelledby={`experience-entry-${index + 1}`}
+              className="experience-card"
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               key={`${entry.company}-${entry.role}`}
               transition={
@@ -30,31 +32,49 @@ export function ExperienceSection() {
               }
               viewport={{ once: true, amount: 0.18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              className="experience-card"
             >
-              <div className="experience-rail">
-                <span aria-hidden="true" className="timeline-dot" />
-                <span aria-hidden="true" className="timeline-line" />
+              <div aria-hidden="true" className="experience-rail">
+                <span className="timeline-index">{String(index + 1).padStart(2, "0")}</span>
+                <span className="timeline-dot" />
+                <motion.span
+                  className="timeline-line"
+                  initial={reduceMotion ? false : { scaleY: 0, opacity: 0.35 }}
+                  style={{ transformOrigin: "top center" }}
+                  transition={
+                    reduceMotion ? { duration: 0 } : { duration: 0.7, ease: "easeOut" }
+                  }
+                  viewport={{ once: true, amount: 0.2 }}
+                  whileInView={{ scaleY: 1, opacity: 1 }}
+                />
               </div>
+
               <div className="experience-main">
-                <div className="experience-heading-row">
+                <header className="experience-heading-row">
                   <div className="experience-heading-copy">
                     <p className="experience-period mono-label">{entry.period}</p>
-                    <h3>{entry.role}</h3>
+                    <h3 id={`experience-entry-${index + 1}`}>{entry.role}</h3>
                     <p className="experience-company">{entry.company}</p>
                   </div>
                   <span className="experience-type">
                     <BriefcaseBusiness aria-hidden="true" size={15} />
                     {entry.employmentType}
                   </span>
-                </div>
-                <p className="experience-project">
-                  <span className="mono-label">PROJECT</span>
+                </header>
+
+                <div className="experience-project">
+                  <span className="mono-label">PROJECT CONTEXT</span>
                   <span>{entry.project}</span>
-                </p>
+                </div>
                 <p className="experience-location">
                   <MapPin aria-hidden="true" size={15} /> {entry.location}
                 </p>
+
+                <div className="experience-responsibilities-heading">
+                  <span>Responsibilities</span>
+                  <span className="mono-label">
+                    {String(entry.highlights.length).padStart(2, "0")}
+                  </span>
+                </div>
                 <ul
                   aria-label={`${entry.company} internship responsibilities`}
                   className="experience-highlights"
