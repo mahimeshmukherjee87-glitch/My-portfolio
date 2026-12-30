@@ -1,5 +1,12 @@
-import { ArrowUpRight, Check } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Check,
+  GraduationCap,
+  ShieldCheck,
+} from "lucide-react";
+import { education } from "../../data/education";
+import { experience } from "../../data/experience";
 import { profile } from "../../data/profile";
 import { Container } from "../common/Container";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -17,69 +24,96 @@ const strengths = [
 ];
 
 export function AboutSection() {
-  const reduceMotion = useReducedMotion();
+  const degree = education[0];
+  const internship = experience[0];
 
   return (
     <section aria-labelledby="about-title" className="section section--about" id="about">
       <Container>
         <SectionHeading
-          description="The person behind the commits, with a focus on the parts of software that make products dependable."
+          description="A concise introduction to my education, experience, and approach to full-stack development."
           eyebrow="01 / A little context"
           id="about-title"
           title="Good software starts with clear thinking."
         />
-        <div className="about-grid">
-          <div className="about-copy">
-            <p className="lead-copy">
-              I’m a B.Tech Computer Science and Engineering graduate with internship
-              experience in backend application support, functional testing, and data
-              validation.
+
+        <div className="about-bento-grid">
+          <article
+            aria-labelledby="about-profile-title"
+            className="about-bento-card about-bento-card--profile"
+          >
+            <div className="about-card-kicker">
+              <span>PROFILE / 01</span>
+              <span aria-hidden="true" className="about-card-signal" />
+            </div>
+            <h3 id="about-profile-title">Full-stack development</h3>
+            <p className="about-profile-summary">
+              B.Tech Computer Science and Engineering graduate focused on secure,
+              maintainable MERN applications. Internship experience includes backend
+              support, functional testing, and data validation.
             </p>
-            <p>
-              I’ve built MERN stack projects with JavaScript, React.js, Node.js, Express.js,
-              and MongoDB, including REST APIs and authentication. I’m interested in making
-              secure, maintainable, and user-focused web applications.
-            </p>
+            <a className="text-link" href={`mailto:${profile.email}`}>
+              Start a conversation <ArrowUpRight aria-hidden="true" size={16} />
+            </a>
+          </article>
+
+          <article
+            aria-labelledby="about-education-title"
+            className="about-bento-card about-bento-card--education"
+          >
+            <div className="about-card-kicker">
+              <span>EDUCATION / 02</span>
+              <GraduationCap aria-hidden="true" size={18} />
+            </div>
+            <h3 id="about-education-title">{degree?.program}</h3>
+            <p className="about-card-organization">{degree?.institution}</p>
+            <div className="about-card-details">
+              <span>{degree?.period}</span>
+              <span>CGPA {degree?.cgpa}</span>
+              <span>{degree?.location}</span>
+            </div>
+          </article>
+
+          <article
+            aria-labelledby="about-experience-title"
+            className="about-bento-card about-bento-card--experience"
+          >
+            <div className="about-card-kicker">
+              <span>INTERNSHIP / 03</span>
+              <BriefcaseBusiness aria-hidden="true" size={17} />
+            </div>
+            <h3 id="about-experience-title">{internship?.role}</h3>
+            <p className="about-card-organization">{internship?.company}</p>
+            <div className="about-card-details">
+              <span>{internship?.period}</span>
+              <span>{internship?.location}</span>
+            </div>
+            <p className="about-experience-summary">{internship?.project}</p>
+          </article>
+
+          <article
+            aria-labelledby="about-focus-title"
+            className="about-bento-card about-bento-card--focus"
+          >
+            <div className="about-card-kicker">
+              <span>DEVELOPMENT FOCUS / 04</span>
+              <ShieldCheck aria-hidden="true" size={17} />
+            </div>
+            <h3 id="about-focus-title">Security, maintainability, and clear interfaces.</h3>
+            <ul aria-label="Development principles" className="about-principles">
+              {principles.map((principle) => (
+                <li key={principle}>
+                  <Check aria-hidden="true" size={14} />
+                  {principle}
+                </li>
+              ))}
+            </ul>
             <ul aria-label="Areas of experience and interest" className="about-strengths">
               {strengths.map((strength) => (
                 <li key={strength}>{strength}</li>
               ))}
             </ul>
-            <a className="text-link" href={`mailto:${profile.email}`}>
-              Start a conversation <ArrowUpRight aria-hidden="true" size={16} />
-            </a>
-          </div>
-          <motion.aside
-            animate={{ opacity: 1, y: 0 }}
-            aria-label="Working principles"
-            className="principles-card"
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-          >
-            <div className="principles-heading">
-              <span className="mono-label">HOW I APPROACH THE WORK</span>
-              <span aria-hidden="true" className="principles-mark">
-                01—03
-              </span>
-            </div>
-            <ul>
-              {principles.map((principle, index) => (
-                <li key={principle}>
-                  <span className="principle-number">0{index + 1}</span>
-                  <span>{principle}</span>
-                  <Check aria-hidden="true" size={16} />
-                </li>
-              ))}
-            </ul>
-            <div className="principles-footer">
-              <span>Clarity in the details</span>
-              <span aria-hidden="true" className="signal-bars">
-                <i />
-                <i />
-                <i />
-              </span>
-            </div>
-          </motion.aside>
+          </article>
         </div>
       </Container>
     </section>
