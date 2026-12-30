@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Menu, Sun, X } from "lucide-react";
 import { navigationItems } from "../../config/navigation";
 import { profile } from "../../data/profile";
@@ -14,7 +15,9 @@ interface NavbarProps {
 export function Navbar({ theme, onThemeChange, isCaseStudyPage = false }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
+  const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const reduceMotion = useReducedMotion();
   const nextTheme = theme === "dark" ? "light" : "dark";
 
   useEffect(() => {
@@ -51,12 +54,49 @@ export function Navbar({ theme, onThemeChange, isCaseStudyPage = false }: Navbar
       }
     }
 
+    function handleOutsidePointer(event: PointerEvent) {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    }
+
     document.addEventListener("keydown", handleEscape);
-    return () => document.removeEventListener("keydown", handleEscape);
+    document.addEventListener("pointerdown", handleOutsidePointer);
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("pointerdown", handleOutsidePointer);
+    };
   }, [menuOpen]);
 
+  function focusNavigationTarget(href: string) {
+    const section = document.querySelector<HTMLElement>(href);
+    const heading = section?.querySelector<HTMLElement>("h1, h2");
+    if (!heading) return;
+
+    const hadTabIndex = heading.hasAttribute("tabindex");
+    if (!hadTabIndex) heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    if (!hadTabIndex) {
+      heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), {
+        once: true,
+      });
+    }
+  }
+
   return (
-    <header className="site-header">
+    <header
+      className={`site-header${menuOpen ? " has-open-menu" : ""}`}
+      onBlur={(event) => {
+        if (
+          menuOpen &&
+          event.relatedTarget instanceof Node &&
+          !headerRef.current?.contains(event.relatedTarget)
+        ) {
+          setMenuOpen(false);
+        }
+      }}
+      ref={headerRef}
+    >
       <Container className="nav-shell">
         <a
           aria-label={`${profile.name}, home`}
@@ -68,31 +108,6 @@ export function Navbar({ theme, onThemeChange, isCaseStudyPage = false }: Navbar
           </span>
           <span className="brand-name">Mahimesh Mukherjee</span>
         </a>
-
-        <nav
-          aria-label="Main navigation"
-          className={`nav-links${menuOpen ? " is-open" : ""}`}
-          id="site-navigation"
-        >
-          {navigationItems.map((item) => (
-            <a
-              aria-current={
-                !isCaseStudyPage && activeHref === item.href ? "location" : undefined
-              }
-              className={
-                !isCaseStudyPage && activeHref === item.href ? "is-active" : undefined
-              }
-              href={isCaseStudyPage ? `/${item.href}` : item.href}
-              key={item.href}
-              onClick={() => {
-                if (!isCaseStudyPage) setActiveHref(item.href);
-                setMenuOpen(false);
-              }}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
 
         <div className="nav-actions">
           <button
@@ -113,13 +128,63 @@ export function Navbar({ theme, onThemeChange, isCaseStudyPage = false }: Navbar
             ref={menuButtonRef}
             type="button"
           >
-            {menuOpen ? (
-              <X aria-hidden="true" size={20} />
-            ) : (
-              <Menu aria-hidden="true" size={20} />
-            )}
+            <motion.span
+              animate={{ rotate: menuOpen ? 90 : 0 }}
+              className="nav-menu-icon"
+              initial={false}
+              transition={
+                reduceMotion ? { duration: 0 } : { duration: 0.18, ease: "easeOut" }
+              }
+            >
+              {menuOpen ? (
+                <X aria-hidden="true" size={20} />
+              ) : (
+                <Menu aria-hidden="true" size={20} />
+              )}
+            </motion.span>
           </button>
         </div>
+
+        <nav
+          aria-label="Main navigation"
+          className={`nav-links${menuOpen ? " is-open" : ""}`}
+          id="site-navigation"
+        >
+          {navigationItems.map((item) => (
+            <a
+              key={item.href}
+              aria-current={
+                !isCaseStudyPage && activeHref === item.href ? "location" : undefined
+              }
+              className={
+                !isCaseStudyPage && activeHref === item.href ? "is-active" : undefined
+              }
+              href={isCaseStudyPage ? `/${item.href}` : item.href}
+              onClick={() => {
+                if (!isCaseStudyPage) {
+                  setActiveHref(item.href);
+                  if (menuOpen) focusNavigationTarget(item.href);
+                }
+                setMenuOpen(false);
+              }}
+            >
+              {item.label}
+              {!isCaseStudyPage && activeHref === item.href && (
+                <motion.span
+                  aria-hidden="true"
+                  className="nav-active-indicator"
+                  initial={false}
+                  layoutId={reduceMotion ? undefined : "active-nav-indicator"}
+                  transition={
+                    reduceMotion
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 520, damping: 38, mass: 0.65 }
+                  }
+                />
+              )}
+            </a>
+          ))}
+        </nav>
       </Container>
     </header>
   );

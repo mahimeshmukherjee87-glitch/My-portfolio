@@ -6,17 +6,20 @@ import { ExperienceSection } from "../components/sections/ExperienceSection";
 import { HeroSection } from "../components/sections/HeroSection";
 import { ProjectsSection } from "../components/sections/ProjectsSection";
 import { SkillsSection } from "../components/sections/SkillsSection";
+import { ScrollRevealGroup } from "../components/layout/ScrollRevealGroup";
 
 export default function HomePage() {
   return (
     <MotionConfig reducedMotion="user">
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <ExperienceSection />
-      <ProjectsSection />
-      <EducationSection />
-      <ContactSection />
+      <ScrollRevealGroup>
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <ExperienceSection />
+        <ProjectsSection />
+        <EducationSection />
+        <ContactSection />
+      </ScrollRevealGroup>
     </MotionConfig>
   );
 }

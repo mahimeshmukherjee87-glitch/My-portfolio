@@ -131,8 +131,10 @@ a:focus-visible {
   z-index: 30;
   top: 0;
   border-bottom: 1px solid var(--line);
-  background: var(--header-bg);
-  backdrop-filter: blur(18px);
+  background: color-mix(in srgb, var(--header-bg) 92%, transparent);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 5%);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
 }
 
 .nav-shell {
@@ -171,11 +173,17 @@ a:focus-visible {
 
 .nav-links {
   display: flex;
-  align-items: center;
+  order: 2;
+  min-height: 76px;
+  align-items: stretch;
   gap: clamp(1rem, 2vw, 1.8rem);
 }
 
 .nav-links a {
+  position: relative;
+  display: inline-flex;
+  min-height: 76px;
+  align-items: center;
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: 550;
@@ -191,8 +199,21 @@ a:focus-visible {
   color: var(--primary);
 }
 
+.nav-active-indicator {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary-strong), var(--accent));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 34%, transparent);
+  pointer-events: none;
+}
+
 .nav-actions {
   display: flex;
+  order: 3;
   align-items: center;
   gap: 0.6rem;
 }
@@ -232,6 +253,50 @@ a:focus-visible {
   display: none;
   width: 2.5rem;
   padding: 0;
+}
+
+.nav-menu-icon {
+  display: grid;
+  place-items: center;
+}
+
+.scroll-progress-track {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--line-strong) 48%, transparent);
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--primary-strong), var(--accent));
+}
+
+.brand-mark,
+.site-header,
+.nav-links a,
+.theme-toggle,
+.menu-toggle,
+.section--muted,
+.principles-card,
+.skill-card,
+.project-card,
+.education-card,
+.contact-details,
+.contact-form-card,
+.footer-content {
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: 220ms;
+  transition-timing-function: ease;
 }
 
 .hero-section {
@@ -2287,7 +2352,8 @@ button.button {
     top: calc(100% + 0.5rem);
     right: 1.25rem;
     left: 1.25rem;
-    display: none;
+    display: flex;
+    min-height: auto;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -2296,13 +2362,26 @@ button.button {
     border-radius: 0.85rem;
     background: var(--surface);
     box-shadow: var(--card-shadow);
+    opacity: 0;
+    transform: translateY(-0.45rem) scale(0.985);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 180ms;
   }
 
   .nav-links.is-open {
-    display: flex;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .nav-links a {
+    display: flex;
+    min-height: 0;
     padding: 0.72rem 0.75rem;
     border-radius: 0.5rem;
     font-size: 0.82rem;
@@ -2310,6 +2389,16 @@ button.button {
 
   .nav-links a:hover {
     background: var(--surface-raised);
+  }
+
+  .nav-active-indicator {
+    top: 0.65rem;
+    right: auto;
+    bottom: 0.65rem;
+    left: 0.25rem;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(180deg, var(--primary-strong), var(--accent));
   }
 
   .menu-toggle {
@@ -2538,6 +2627,27 @@ button.button {
   }
 }
 
+.section[data-scroll-reveal="pending"] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.section[data-scroll-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.section[data-scroll-reveal] {
+  transition:
+    opacity 420ms ease,
+    transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.section[data-scroll-reveal="pending"]:focus-within {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 @media (hover: none), (pointer: coarse) {
   .constellation-orbit,
   .constellation-label,
@@ -2557,6 +2667,11 @@ button.button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .section[data-scroll-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {
