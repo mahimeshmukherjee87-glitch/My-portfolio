@@ -61,10 +61,19 @@ Screenshots are stored in [`docs/screenshots/phase-8-4/`](screenshots/phase-8-4/
 - [Mobile Education, dark](screenshots/phase-8-4/mobile-education-dark.png)
 - [Mobile Education, light](screenshots/phase-8-4/mobile-education-light.png)
 
+## Deferred refinements
+
+These owner-reviewed, non-blocking refinements are recorded for Phase 8.7:
+
+- Reduce unnecessary whitespace in mobile education cards.
+- Improve the active navigation indicator for the Education section.
+
 ## Delivery
 
 PR #11 targets `main`. On the reviewed commit, both GitHub Actions `Quality
 checks` runs passed, Netlify redirect and header checks passed, and the Pages
-changed check was neutral. GitHub reported the PR mergeable. No merge was
-performed; wait for owner approval before merging. Keep Netlify visibility
-and security policies unchanged and do not start Phase 8.5.
+changed check was neutral. GitHub reported the PR mergeable. Owner
+authorization to merge after required checks pass has been provided. The
+authorized merge and post-merge verification are the final delivery steps.
+Keep Netlify visibility and security policies unchanged and do not start
+Phase 8.5.

@@ -157,4 +157,10 @@ The owner supplied `https://my-portfolio-mahimesh.netlify.app` as the production
 - [x] Verify reduced-motion emulation and capture desktop/mobile screenshots for Experience and Education in both themes under `docs/screenshots/phase-8-4/`
 - [x] Run typecheck, lint, format check, tests, production build, and dependency audit
 - [x] Push the feature branch, create PR #11 targeting `main`, and verify both Quality checks and Netlify header/redirect CI checks; Pages changed was neutral
-- [ ] Wait for owner approval; do not merge, change Netlify visibility or security policies, or begin Phase 8.5
+- [x] Receive owner authorization to merge PR #11 after required checks pass; keep Netlify visibility/security unchanged and do not start Phase 8.5
+- [ ] Merge under repository protections, synchronize `main` with `origin/main`, verify post-merge CI/Netlify status, and confirm a clean working tree
+
+Deferred to Phase 8.7:
+
+- [ ] Reduce unnecessary whitespace in the mobile education cards
+- [ ] Improve the active navigation indicator for the Education section
