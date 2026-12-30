@@ -20,15 +20,22 @@ export function EducationSection() {
           title="A foundation for the work."
         />
         <div className="education-grid">
-          <div className="education-column">
+          <div className="education-column education-column--history">
             <h3 className="column-label">
               <GraduationCap aria-hidden="true" size={17} /> Education
             </h3>
             <div className="education-list">
-              {education.map((entry) => (
-                <article className="education-card" key={entry.program}>
-                  <span aria-hidden="true" className="education-marker" />
-                  <p className="education-period mono-label">{entry.period}</p>
+              {education.map((entry, index) => (
+                <article
+                  className={`education-card${index === 0 ? " education-card--featured" : ""}`}
+                  key={entry.program}
+                >
+                  <div className="education-card-top">
+                    <span className="education-index mono-label">
+                      EDUCATION / {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="education-period mono-label">{entry.period}</span>
+                  </div>
                   <div className="education-card-heading">
                     <h4>{entry.program}</h4>
                     <p className="education-grade">
@@ -43,7 +50,8 @@ export function EducationSection() {
               ))}
             </div>
           </div>
-          <div className="education-column">
+
+          <div className="education-column education-column--certification">
             <h3 className="column-label">
               <Award aria-hidden="true" size={17} /> Certification
             </h3>

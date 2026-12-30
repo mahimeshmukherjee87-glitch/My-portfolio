@@ -145,4 +145,22 @@ The owner supplied `https://my-portfolio-mahimesh.netlify.app` as the production
 - [x] Verify desktop, tablet, and mobile layouts in both themes; test keyboard focus, hover behavior, reduced motion, overflow, and browser console
 - [x] Run typecheck, lint, format check, tests, build, and dependency audit; capture desktop and mobile screenshots and create `docs/PHASE_8_3_REPORT.md`
 - [x] Push the feature branch, create PR #10 targeting `main`, verify implementation commit CI, and complete final code review
-- [ ] Wait for owner review and approval; do not merge, change Netlify visibility, or begin Phase 8.4
+- [x] Receive owner authorization, merge PR #10 under repository protection, verify post-merge CI, and synchronize local `main` with `origin/main` at `34bdc647f5cb6d21b81711487b028deb488e8dd2`
+
+## Phase 8.4 — Premium experience and education timeline
+
+- [x] Verify the Phase 8.3 merge base and main CI; create `feature/phase-8.4-experience-education` from synchronized `main`
+- [x] Present the verified Coactive IT Solutions internship in an animated vertical timeline with its Travclicks context, employment type, dates, location, and supplied responsibilities
+- [x] Redesign the B.Tech, Diploma, and Core Java certification cards while preserving verified institutions, CGPAs, dates, and certificate URL
+- [x] Preserve the navy/mint design system, light theme, all existing sections and functionality; respect reduced-motion preferences
+- [x] Verify desktop (1440×1000), tablet (768×1024), and mobile (390×844) layouts in dark and light themes; confirm no horizontal overflow or browser console errors
+- [x] Verify reduced-motion emulation and capture desktop/mobile screenshots for Experience and Education in both themes under `docs/screenshots/phase-8-4/`
+- [x] Run typecheck, lint, format check, tests, production build, and dependency audit
+- [x] Push the feature branch, create PR #11 targeting `main`, and verify both Quality checks and Netlify header/redirect CI checks; Pages changed was neutral
+- [x] Receive owner authorization to merge PR #11 after required checks pass; keep Netlify visibility/security unchanged and do not start Phase 8.5
+- [ ] Merge under repository protections, synchronize `main` with `origin/main`, verify post-merge CI/Netlify status, and confirm a clean working tree
+
+Deferred to Phase 8.7:
+
+- [ ] Reduce unnecessary whitespace in the mobile education cards
+- [ ] Improve the active navigation indicator for the Education section
