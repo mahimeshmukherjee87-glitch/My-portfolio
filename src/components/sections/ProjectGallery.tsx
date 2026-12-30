@@ -15,7 +15,7 @@ export function ProjectGallery({ project, compact = false }: ProjectGalleryProps
 
     return (
       <div
-        aria-label={`${project.name}: text-first architecture summary`}
+        aria-label={`${project.name}: architecture overview`}
         className={`project-architecture-summary${compact ? " project-architecture-summary--compact" : ""}`}
         role="group"
       >
@@ -24,8 +24,8 @@ export function ProjectGallery({ project, compact = false }: ProjectGalleryProps
             <Layers size={21} strokeWidth={1.7} />
           </span>
           <div>
-            <p className="mono-label">TEXT-FIRST / SYSTEM MAP</p>
-            {!compact ? <h2>{project.name}</h2> : null}
+            <p className="mono-label">ARCHITECTURE OVERVIEW</p>
+            {!compact ? <h2>{project.name} system layers</h2> : null}
           </div>
         </div>
         {architecture.length ? (
@@ -53,8 +53,7 @@ export function ProjectGallery({ project, compact = false }: ProjectGalleryProps
           </ol>
         ) : null}
         <p className="project-architecture-note">
-          No owner-approved project screenshots are available; this view summarizes verified
-          architecture records.
+          A concise view of the verified technologies and system layers.
         </p>
       </div>
     );
@@ -62,7 +61,7 @@ export function ProjectGallery({ project, compact = false }: ProjectGalleryProps
 
   return (
     <div
-      aria-label={`${project.name} project screenshots`}
+      aria-label={`${project.name} project images`}
       className={`project-gallery${compact ? " project-gallery--compact" : ""}`}
       role="group"
     >

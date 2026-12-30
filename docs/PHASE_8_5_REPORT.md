@@ -17,18 +17,22 @@ is open; its latest required checks passed. Do not merge before owner approval.
 - Reworked Bank Transaction System, Music Streaming Backend, and Imagify as
   responsive cards with icon-supported technology lists, stronger title and
   status hierarchy, and shorter verified descriptions.
-- Retained the supplied project development statuses: `In Development`,
-  `Learning Project`, and `Not specified` for the two projects whose current
-  statuses were not supplied.
-- Used the verified architecture records as a text-first system map. No
-  owner-approved screenshots were available, so no project imagery, mock
-  dashboard, features, or performance figures were fabricated.
+- Retained the supplied project status values in the project data. Public
+  status badges show the verified `In Development` and `Learning Project`
+  labels; the two `Not specified` values remain undisplayed.
+- Presented the verified architecture records as a polished Architecture
+  Overview. No owner-approved screenshots were available, so no project
+  imagery, mock dashboard, features, or performance figures were fabricated.
+- Removed internal screenshot-approval wording from the public interface. On
+  mobile, the featured project title, summary, technologies, and case-study
+  action now appear before the architecture overview.
 
 ## Case studies and links
 
 - Redesigned all four existing case-study routes with a clearer title/status
   header, technology icons, architecture layers, overview, problem statement,
-  implemented features, project status, and the supplied supporting sections.
+  implemented features, supplied current-development context, and supporting
+  sections. Cases with no supplied status omit the status badge.
 - Kept the WorkSync AI GitHub source link hidden; its repository visibility
   was not changed. No project has a verified live demo, so no demo link is
   displayed.
@@ -41,24 +45,25 @@ is open; its latest required checks passed. Do not merge before owner approval.
 
 ## Verification
 
-| Check                    | Result                                                                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `npm run typecheck`      | Passed                                                                                                                 |
-| `npm run lint`           | Passed                                                                                                                 |
-| `npm run format:check`   | Passed                                                                                                                 |
-| `npm test`               | Passed — 44 tests across 8 files                                                                                       |
-| `npm run build`          | Passed — homepage and four prerendered case-study route documents                                                      |
-| `npm audit`              | Passed — 0 vulnerabilities                                                                                             |
-| Desktop                  | Chrome headless at 1440×1000, dark and light; Projects and all four case studies rendered without horizontal overflow  |
-| Tablet                   | Chrome headless at 768×1024, dark and light; Projects and all four case studies rendered without horizontal overflow   |
-| Mobile                   | Chrome headless at 390×844, dark and light; Projects and all four case studies rendered without horizontal overflow    |
-| Direct route and refresh | All four case-study URLs loaded directly and remained correct after browser refresh at all tested viewports and themes |
-| Reduced motion           | Emulated; project-card transition was reduced to 0.01ms and document scroll behavior was `auto`                        |
-| Browser console          | No application errors or exceptions during layout, theme, direct-route, and refresh checks                             |
+| Check                    | Result                                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `npm run typecheck`      | Passed                                                                                                                    |
+| `npm run lint`           | Passed                                                                                                                    |
+| `npm run format:check`   | Passed                                                                                                                    |
+| `npm test`               | Passed — 44 tests across 8 files                                                                                          |
+| `npm run build`          | Passed — homepage and four prerendered case-study route documents                                                         |
+| `npm audit`              | Passed — 0 vulnerabilities                                                                                                |
+| Desktop                  | Chrome/Playwright at 1440×1000 in dark and light; Projects and all four case studies rendered without horizontal overflow |
+| Tablet                   | Chrome/Playwright at 768×1024 in dark and light; Projects and all four case studies rendered without horizontal overflow  |
+| Mobile                   | Chrome/Playwright at 390×844 in dark and light; featured CTA precedes Architecture Overview; no horizontal overflow       |
+| Direct route and refresh | All four case-study URLs loaded directly and passed browser refresh at all tested viewports and themes                    |
+| Reduced motion           | Original Phase 8.5 emulation passed; this final polish adds no motion behavior                                            |
+| Browser console          | No console errors or page exceptions during final viewport, theme, route, and refresh checks                              |
 
 ## Screenshots
 
-Screenshots are stored in [`docs/screenshots/phase-8-5/`](screenshots/phase-8-5/).
+Screenshots were refreshed with Chrome/Playwright after the final polish and
+are stored in [`docs/screenshots/phase-8-5/`](screenshots/phase-8-5/).
 
 | View                    | Desktop dark                                                          | Desktop light                                                          | Mobile dark                                                          | Mobile light                                                          |
 | ----------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -70,8 +75,9 @@ Screenshots are stored in [`docs/screenshots/phase-8-5/`](screenshots/phase-8-5/
 
 ## Delivery
 
-PR #12 targets `main`. On the latest checked head, both GitHub Actions `Quality checks` runs and the
-Netlify redirect/header checks passed. The Pages changed check was neutral,
-the Deploy Preview status succeeded, and GitHub reported the PR mergeable.
-Wait for owner review and approval before merge. Keep Netlify visibility and
-security policies unchanged, and do not start Phase 8.6.
+PR #12 targets `main`. Before this final polish commit, both GitHub Actions
+`Quality checks` runs and the Netlify redirect/header checks passed. The Pages
+changed check was neutral, the Deploy Preview status succeeded, and GitHub
+reported the PR mergeable. The final polish commit's CI results must be
+verified after push. Wait for owner review and approval before merge. Keep
+Netlify visibility and security policies unchanged, and do not start Phase 8.6.

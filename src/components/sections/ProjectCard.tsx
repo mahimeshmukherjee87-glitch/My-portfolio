@@ -16,7 +16,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           <p className="project-number mono-label">
             PROJECT / {String(index + 2).padStart(2, "0")}
           </p>
-          {project.status ? (
+          {project.status && project.status !== "Not specified" ? (
             <span className="project-status">
               <BriefcaseBusiness aria-hidden="true" size={12} /> {project.status}
             </span>

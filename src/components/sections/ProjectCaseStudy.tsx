@@ -62,7 +62,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           <div className="case-study-title-block">
             <p className="mono-label">PROJECT CASE STUDY</p>
             <h1 id={`${project.id}-case-study-title`}>{project.name}</h1>
-            {project.status ? (
+            {project.status && project.status !== "Not specified" ? (
               <p className="case-study-status">
                 <BriefcaseBusiness aria-hidden="true" size={15} />
                 <span>Project status: {project.status}</span>

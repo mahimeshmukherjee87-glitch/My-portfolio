@@ -1432,6 +1432,7 @@ button.button {
   position: relative;
   display: grid;
   grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+  grid-template-areas: "visual content";
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: 1.15rem;
@@ -1631,11 +1632,17 @@ button.button {
 }
 
 .featured-project-content {
+  grid-area: content;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding: clamp(1.4rem, 3vw, 2.35rem);
+}
+
+.featured-project > .project-architecture-summary,
+.featured-project > .project-gallery {
+  grid-area: visual;
 }
 
 .project-content {
@@ -2838,6 +2845,12 @@ button.button {
   .featured-project,
   .case-study-header {
     grid-template-columns: 1fr;
+  }
+
+  .featured-project {
+    grid-template-areas:
+      "content"
+      "visual";
   }
 
   .case-study-content {

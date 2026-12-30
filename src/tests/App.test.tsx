@@ -425,7 +425,7 @@ describe("portfolio preview", async () => {
     ).toBeTruthy();
   });
 
-  it("renders the featured project and three text-first cards with deep case-study links", async () => {
+  it("renders the featured project before its architecture overview and links to each case study", async () => {
     await renderApp();
 
     const section = screen.getByRole("region", {
@@ -434,6 +434,23 @@ describe("portfolio preview", async () => {
     expect(projects).toHaveLength(4);
     expect(section.querySelector(".featured-project")).toBeTruthy();
     expect(section.querySelectorAll(".project-card")).toHaveLength(3);
+    expect(
+      section
+        .querySelector(".featured-project")
+        ?.firstElementChild?.classList.contains("featured-project-content"),
+    ).toBe(true);
+    const featuredContent = section.querySelector<HTMLElement>(".featured-project-content");
+    if (!featuredContent) throw new Error("Expected featured project details");
+    expect(
+      within(featuredContent).getByRole("list", {
+        name: "WorkSync AI — Team Collaboration Platform technologies",
+      }),
+    ).toBeTruthy();
+    expect(
+      within(featuredContent).getByRole("link", {
+        name: "View case study for WorkSync AI — Team Collaboration Platform",
+      }),
+    ).toBeTruthy();
     expect(
       within(section).getByRole("heading", {
         name: "WorkSync AI — Team Collaboration Platform",
@@ -450,11 +467,17 @@ describe("portfolio preview", async () => {
       ).toBe(project.caseStudyUrl);
     }
     expect(within(section).queryByRole("img")).toBeNull();
+    expect(within(section).getAllByText("ARCHITECTURE OVERVIEW")).toHaveLength(1);
     expect(
       within(section).getByText(
-        "No owner-approved project screenshots are available; this view summarizes verified architecture records.",
+        "A concise view of the verified technologies and system layers.",
       ),
     ).toBeTruthy();
+    expect(within(section).queryByText(/owner-approved project screenshots/i)).toBeNull();
+    for (const project of projects.filter((entry) => entry.status === "Not specified")) {
+      const card = section.querySelector(`[aria-labelledby="${project.id}-title"]`);
+      expect(card?.querySelector(".project-status")).toBeNull();
+    }
   });
 
   it("shows repository actions only for publicly available repositories and hides all unverified demos", async () => {
@@ -515,19 +538,20 @@ describe("portfolio preview", async () => {
     ).toBeNull();
   });
 
-  it("renders all four case-study routes with truthful screenshot fallbacks and project status", async () => {
+  it("renders all four case studies with architecture overviews and only verified status badges", async () => {
     for (const project of projects) {
       cleanup();
       window.history.replaceState(null, "", project.caseStudyUrl ?? "/");
       const { unmount } = await renderApp();
 
       expect(screen.getByRole("heading", { level: 1, name: project.name })).toBeTruthy();
-      expect(screen.getByText(`Project status: ${project.status}`)).toBeTruthy();
-      expect(
-        screen.getByText(
-          "No owner-approved project screenshots are available; this view summarizes verified architecture records.",
-        ),
-      ).toBeTruthy();
+      if (project.status && project.status !== "Not specified") {
+        expect(screen.getByText(`Project status: ${project.status}`)).toBeTruthy();
+      } else {
+        expect(screen.queryByText(/Project status:/)).toBeNull();
+      }
+      expect(screen.getAllByText("ARCHITECTURE OVERVIEW").length).toBeGreaterThan(0);
+      expect(screen.queryByText(/owner-approved project screenshots/i)).toBeNull();
       expect(screen.getByRole("heading", { name: "Project Overview" })).toBeTruthy();
       expect(screen.getByRole("heading", { name: "Problem Statement" })).toBeTruthy();
       expect(screen.getByRole("heading", { name: "Technical Architecture" })).toBeTruthy();
