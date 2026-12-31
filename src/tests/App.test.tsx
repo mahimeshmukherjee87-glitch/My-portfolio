@@ -171,6 +171,20 @@ describe("portfolio preview", async () => {
     expect(menuButton.getAttribute("aria-expanded")).toBe("false");
   });
 
+  it("resets the scrollable mobile menu to its start when reopened", async () => {
+    await renderApp();
+
+    const menuButton = screen.getByRole("button", { name: "Open navigation menu" });
+    const navigation = screen.getByRole("navigation", { name: "Main navigation" });
+    fireEvent.click(menuButton);
+    navigation.scrollTop = 100;
+    fireEvent.click(menuButton);
+    fireEvent.click(menuButton);
+
+    expect(menuButton.getAttribute("aria-expanded")).toBe("true");
+    expect(navigation.scrollTop).toBe(0);
+  });
+
   it("marks the active navigation link and closes the menu with Escape", async () => {
     await renderApp();
 

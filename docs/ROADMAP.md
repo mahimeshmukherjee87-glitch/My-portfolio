@@ -209,3 +209,14 @@ Deferred to Phase 8.7:
 - [x] Push the feature branch, open [PR #14](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/14) targeting `main`, and verify both required `Quality checks`, Netlify header/redirect checks, neutral Pages changed status, and successful Deploy Preview on the implementation commit
 - [x] Verify all required checks again after the final report update
 - [ ] Wait for owner approval before merging or public launch; preserve security and Netlify visibility, and send no real contact email
+
+## Phase 9.4 — Mobile compatibility and responsive optimization
+
+- [x] Verify synchronized Phase 9.3 main and create a separate feature branch
+- [x] Constrain the landscape mobile menu to the viewport and support internal touch scrolling and scroll reset
+- [x] Support 280px foldable layouts, wrapping header text and scaling the coding constellation
+- [x] Improve small-screen and coarse-pointer touch targets and form typography
+- [x] Run repository quality gates, responsive browser matrix, narrow-device direct-route checks, and touch-navigation regression checks
+- [x] Document the results in `docs/PHASE_9_4_REPORT.md`
+- [ ] Publish the feature PR, verify required checks, and obtain owner merge approval
+- [ ] Verify the merged main CI and live Netlify deployment without changing the plan, visibility, or security settings
