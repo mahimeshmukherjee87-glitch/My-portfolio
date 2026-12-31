@@ -11,7 +11,7 @@ export const projects: readonly PortfolioProject[] = [
     screenshots: [],
     liveDemoUrl: null,
     githubUrl: null,
-    caseStudyUrl: "/projects/worksync-ai",
+    caseStudyUrl: "/projects/worksync-ai/",
     technologies: [
       "React.js",
       "Redux Toolkit",
@@ -91,7 +91,7 @@ export const projects: readonly PortfolioProject[] = [
     screenshots: [],
     liveDemoUrl: null,
     githubUrl: "https://github.com/Mahi-06-24/Banking-System-",
-    caseStudyUrl: "/projects/bank-transaction-system",
+    caseStudyUrl: "/projects/bank-transaction-system/",
     technologies: ["Node.js", "Express.js", "MongoDB", "JWT", "bcrypt", "Nodemailer"],
     keyFeatures: [
       "User authentication and protected REST APIs",
@@ -151,7 +151,7 @@ export const projects: readonly PortfolioProject[] = [
     screenshots: [],
     liveDemoUrl: null,
     githubUrl: "https://github.com/Mahi-06-24/Spotify---Clone-",
-    caseStudyUrl: "/projects/music-streaming-backend",
+    caseStudyUrl: "/projects/music-streaming-backend/",
     technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Cloudinary"],
     keyFeatures: [
       "Music library REST APIs",
@@ -212,7 +212,7 @@ export const projects: readonly PortfolioProject[] = [
     screenshots: [],
     liveDemoUrl: null,
     githubUrl: "https://github.com/Mahi-06-24/Imagify-",
-    caseStudyUrl: "/projects/imagify",
+    caseStudyUrl: "/projects/imagify/",
     technologies: [
       "React.js",
       "Node.js",

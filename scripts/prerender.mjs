@@ -126,6 +126,7 @@ const serverEntry = await import(
 );
 const template = await readFile(resolve(outputDirectory, "index.html"), "utf8");
 const prerenderedPaths = [];
+const canonicalUrls = [];
 
 for (const route of serverEntry.staticRoutes) {
   const { html, metadata } = await serverEntry.renderPage(route, siteUrl);
@@ -151,6 +152,12 @@ for (const route of serverEntry.staticRoutes) {
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, routeTemplate, "utf8");
   prerenderedPaths.push(route);
+  if (siteUrl) {
+    if (!metadata.canonicalUrl) {
+      throw new Error(`Missing canonical URL for prerendered route: ${route}`);
+    }
+    canonicalUrls.push(metadata.canonicalUrl);
+  }
 }
 
 const robotsPath = resolve(outputDirectory, "robots.txt");
@@ -160,11 +167,8 @@ const robots = siteUrl
 await writeFile(robotsPath, robots, "utf8");
 
 if (siteUrl) {
-  const entries = prerenderedPaths
-    .map(
-      (route) =>
-        `  <url><loc>${escapeXml(new URL(route, `${siteUrl}/`).toString())}</loc></url>`,
-    )
+  const entries = canonicalUrls
+    .map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`)
     .join("\n");
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
   await writeFile(resolve(outputDirectory, "sitemap.xml"), sitemap, "utf8");

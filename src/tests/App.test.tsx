@@ -55,7 +55,10 @@ class TestIntersectionObserver implements IntersectionObserver {
 
 async function renderApp() {
   const rendered = render(<App />);
-  const project = projects.find((entry) => entry.caseStudyUrl === window.location.pathname);
+  const requestedPath = window.location.pathname.replace(/\/$/, "");
+  const project = projects.find(
+    (entry) => entry.caseStudyUrl?.replace(/\/$/, "") === requestedPath,
+  );
   if (window.location.pathname.startsWith("/projects/") && !project) {
     await screen.findByRole(
       "heading",

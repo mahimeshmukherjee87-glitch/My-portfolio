@@ -25,16 +25,40 @@ describe("route SEO metadata", () => {
     });
   });
 
+  it("canonicalizes both URL variants to the preferred trailing-slash paths", () => {
+    const origin = "https://site.test";
+    for (const project of projects) {
+      const path = project.caseStudyUrl;
+      expect(path).toMatch(/\/$/);
+      if (!path) throw new Error("Missing project case-study route");
+
+      const expected = `${origin}${path}`;
+      for (const alias of [path, path.replace(/\/$/, "")]) {
+        const metadata = getPageMetadata(alias, origin);
+        expect(metadata.canonicalUrl).toBe(expected);
+        expect(metadata.structuredData).toMatchObject({ url: expected });
+      }
+    }
+  });
+
+  it("canonicalizes the home document alias and omits unknown-route canonicals", () => {
+    const origin = "https://site.test";
+    expect(getPageMetadata("/", origin).canonicalUrl).toBe(`${origin}/`);
+    expect(getPageMetadata("/index.html", origin).canonicalUrl).toBe(`${origin}/`);
+    expect(getPageMetadata("/projects/unknown", origin).canonicalUrl).toBeNull();
+    expect(getPageMetadata("/unknown", origin).canonicalUrl).toBeNull();
+  });
+
   it("creates absolute canonical and Open Graph image URLs from a configured origin", () => {
     const metadata = getPageMetadata("/projects/worksync-ai", "https://site.test");
 
-    expect(metadata.canonicalUrl).toBe("https://site.test/projects/worksync-ai");
+    expect(metadata.canonicalUrl).toBe("https://site.test/projects/worksync-ai/");
     expect(metadata.imageUrl).toBe("https://site.test/images/profile.webp");
     expect(metadata.openGraphType).toBe("article");
     expect(metadata.structuredData).toMatchObject({
       "@type": "CreativeWork",
       name: projects[0]?.name,
-      url: "https://site.test/projects/worksync-ai",
+      url: "https://site.test/projects/worksync-ai/",
     });
   });
 });
