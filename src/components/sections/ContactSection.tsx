@@ -33,7 +33,6 @@ export function ContactSection() {
               role="group"
             >
               <a
-                aria-label={`Email ${profile.email}`}
                 className="contact-channel-card contact-channel-card--email"
                 href={`mailto:${profile.email}`}
               >
@@ -41,7 +40,7 @@ export function ContactSection() {
                   <Mail size={18} />
                 </span>
                 <span className="contact-channel-copy">
-                  <span className="contact-channel-label">Email</span>
+                  <span className="contact-channel-label">Email</span>{" "}
                   <strong>{profile.email}</strong>
                 </span>
                 <ArrowUpRight

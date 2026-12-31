@@ -193,4 +193,19 @@ Deferred to Phase 8.7:
 - [x] Complete `docs/PHASE_8_6_REPORT.md`
 - [x] Push `feature/phase-8.6-premium-contact-footer` and create [PR #13](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/13) targeting `main`
 - [x] Verify both required GitHub `Quality checks`, Netlify header/redirect checks, neutral Pages changed status, and successful Deploy Preview
-- [ ] Wait for owner approval before merging; preserve Netlify visibility and security policies, send no real contact email, and do not start Phase 8.7
+- [x] Merge PR #13 as `07cd0a5fe20e926c984eabded80b01eb3298bf19`, verify post-merge GitHub Actions Quality checks, and synchronize local `main` with `origin/main`
+- [x] Investigate Netlify read-only status: merge check remains queued, no deployment record is available, and the production URL returns HTTP 401; keep visibility and security settings unchanged
+
+## Phase 8.7 — Final Polish & Optimization
+
+- [x] Verify PR #13 merge and passing post-merge main CI; synchronize clean local `main` at `07cd0a5fe20e926c984eabded80b01eb3298bf19` and create `feature/phase-8.7-final-polish-optimization`
+- [x] Add Education to header and footer navigation and verify its active indicator while scrolling
+- [x] Reduce mobile Education card height and improve skill-chip size and contrast
+- [x] Fix mobile menu visibility timing so keyboard focus reaches links immediately while close animation remains intact
+- [x] Run 80 production-browser route, viewport, and theme combinations; verify navigation, resume, mocked contact responses, keyboard, reduced motion, SEO, sitemap, robots, console, and network behavior
+- [x] Capture desktop/mobile homepage and Education screenshots in both themes under `docs/screenshots/phase-8-7/`
+- [x] Run Lighthouse against local production preview: desktop and mobile Performance, Accessibility, Best Practices, and SEO scores are 100 each
+- [x] Finish `npm ci`, typecheck, lint, format check, tests, production build, and `npm audit`; document results in `docs/PHASE_8_7_REPORT.md`, README, and this roadmap
+- [x] Push the feature branch, open [PR #14](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/14) targeting `main`, and verify both required `Quality checks`, Netlify header/redirect checks, neutral Pages changed status, and successful Deploy Preview on the implementation commit
+- [x] Verify all required checks again after the final report update
+- [ ] Wait for owner approval before merging or public launch; preserve security and Netlify visibility, and send no real contact email

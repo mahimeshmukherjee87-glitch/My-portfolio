@@ -99,7 +99,7 @@ export function Navbar({ theme, onThemeChange, isCaseStudyPage = false }: Navbar
     >
       <Container className="nav-shell">
         <a
-          aria-label={`${profile.name}, home`}
+          aria-label={`M. ${profile.name}`}
           className="brand"
           href={isCaseStudyPage ? "/#home" : "#home"}
         >

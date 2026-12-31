@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import App from "../App";
 import { certifications } from "../data/certifications";
@@ -14,21 +14,37 @@ const approvedPhotoUrl = profile.photoUrl;
 const approvedResumeUrl = profile.resumeUrl;
 
 class TestIntersectionObserver implements IntersectionObserver {
+  static instances: TestIntersectionObserver[] = [];
+
   readonly root: Element | Document | null;
   readonly rootMargin: string;
   readonly thresholds: readonly number[];
+  readonly targets = new Set<Element>();
 
-  constructor(_callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+  constructor(
+    private readonly callback: IntersectionObserverCallback,
+    options?: IntersectionObserverInit,
+  ) {
     this.root = options?.root ?? null;
     this.rootMargin = options?.rootMargin ?? "0px";
     this.thresholds = Array.isArray(options?.threshold)
       ? options.threshold
       : [options?.threshold ?? 0];
+    TestIntersectionObserver.instances.push(this);
+  }
+
+  observe(target: Element) {
+    this.targets.add(target);
+  }
+
+  trigger(target: Element, isIntersecting = true, intersectionRatio = 0.5) {
+    this.callback(
+      [{ isIntersecting, intersectionRatio, target } as IntersectionObserverEntry],
+      this,
+    );
   }
 
   disconnect() {}
-
-  observe() {}
 
   takeRecords() {
     return [];
@@ -64,6 +80,7 @@ afterAll(() => {
 
 afterEach(() => {
   cleanup();
+  TestIntersectionObserver.instances = [];
   vi.unstubAllEnvs();
   window.history.replaceState(null, "", "/");
   window.localStorage.clear();
@@ -85,6 +102,7 @@ describe("portfolio preview", async () => {
       ["Skills", "#skills"],
       ["Experience", "#experience"],
       ["Projects", "#projects"],
+      ["Education", "#education"],
       ["Contact", "#contact"],
     ] as const;
 
@@ -94,6 +112,24 @@ describe("portfolio preview", async () => {
       ).toBe(href);
       expect(document.querySelector(href)).not.toBeNull();
     }
+  });
+
+  it("marks Education active when its section enters the navigation observer region", async () => {
+    await renderApp();
+
+    const navigation = screen.getByRole("navigation", { name: "Main navigation" });
+    const educationSection = document.querySelector<HTMLElement>("#education");
+    const educationLink = within(navigation).getByRole("link", { name: "Education" });
+    const navigationObserver = TestIntersectionObserver.instances.find((observer) =>
+      observer.targets.has(educationSection as HTMLElement),
+    );
+
+    expect(educationSection).not.toBeNull();
+    expect(navigationObserver).toBeTruthy();
+    act(() => navigationObserver?.trigger(educationSection as HTMLElement));
+
+    expect(educationLink.getAttribute("aria-current")).toBe("location");
+    expect(educationLink.querySelector(".nav-active-indicator")).not.toBeNull();
   });
 
   it("switches the document theme and persists the preference", async () => {
@@ -390,6 +426,7 @@ describe("portfolio preview", async () => {
       ["Skills", "#skills"],
       ["Experience", "#experience"],
       ["Projects", "#projects"],
+      ["Education", "#education"],
       ["Contact", "#contact"],
     ]) {
       expect(
@@ -573,7 +610,15 @@ describe("portfolio preview", async () => {
     );
 
     const navigation = screen.getByRole("navigation", { name: "Main navigation" });
-    for (const label of ["Home", "About", "Skills", "Experience", "Projects", "Contact"]) {
+    for (const label of [
+      "Home",
+      "About",
+      "Skills",
+      "Experience",
+      "Projects",
+      "Education",
+      "Contact",
+    ]) {
       expect(
         within(navigation).getByRole("link", { name: label }).getAttribute("href"),
       ).toBe(`/#${label.toLowerCase()}`);

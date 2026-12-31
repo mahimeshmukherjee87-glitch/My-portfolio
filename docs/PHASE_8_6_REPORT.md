@@ -2,12 +2,12 @@
 
 ## Status
 
-Phase 8.6 is implemented on `feature/phase-8.6-premium-contact-footer`, based
-on synchronized `main` after Phase 8.5 PR #12 merged as
-`a225fe469300872b670b71998851ed4d048b39e7`. Main CI passed before this branch
-was created. The Phase 8.1–8.5 designs and existing project routes remain
-intact. No dependencies, Netlify visibility, security policies, or production
-settings were changed. No real contact email was sent.
+Phase 8.6 is complete and merged through [PR #13](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/13)
+as `07cd0a5fe20e926c984eabded80b01eb3298bf19`. Post-merge GitHub Actions
+Quality checks passed and local `main` was synchronized with `origin/main`.
+The Phase 8.1–8.5 designs and existing project routes remain intact. No
+dependencies, Netlify visibility, security policies, or production settings
+were changed. No real contact email was sent.
 
 ## Contact and form
 
@@ -61,9 +61,10 @@ sizes in both themes:
 
 ## Delivery
 
-[PR #13](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/13)
-targets `main` and remains open for owner review. Both required GitHub
-`Quality checks` runs passed. Netlify redirect and header checks passed, Pages
-changed was neutral, and Deploy Preview succeeded. The work is not merged. Do
-not send a real contact email, change Netlify visibility, or start Phase 8.7
-without a separate owner request.
+PR #13 was merged to `main` as `07cd0a5fe20e926c984eabded80b01eb3298bf19` after
+both required GitHub `Quality checks` runs passed. Netlify redirect and header
+checks passed, Pages changed was neutral, and Deploy Preview succeeded. The
+post-merge GitHub Actions Quality check passed. Netlify's check suite for the
+merge commit remains queued, GitHub has no deployment record for that SHA, and
+the known production URL returned HTTP 401 during a read-only request. No real
+contact email was sent and no Netlify visibility or security settings changed.

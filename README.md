@@ -34,6 +34,7 @@ npm run lint
 npm run format:check
 npm test
 npm run build
+npm audit
 ```
 
 `npm run build` type-checks and builds the client, prerenders the homepage and
@@ -72,7 +73,8 @@ docs/                                Architecture, reports, roadmap, screenshots
   enabled resume download, and contact actions. The approved profile photo is
   retained at its existing asset path for possible later use.
 - About, skills, experience, education, and certification sections.
-- Responsive navigation, saved dark/light themes, visible keyboard focus,
+- Responsive navigation for Home, About, Skills, Experience, Projects,
+  Education, and Contact; saved dark/light themes, visible keyboard focus,
   Escape support for the mobile menu, and reduced-motion handling.
 - Four project case studies at `/projects/worksync-ai`,
   `/projects/bank-transaction-system`,
@@ -95,8 +97,9 @@ docs/                                Architecture, reports, roadmap, screenshots
   rewrites are prepared in `netlify.toml`, `public/_headers`, and
   `public/_redirects`. There is no catch-all rewrite. The repository is public
   and compatible with Netlify Free. The owner-confirmed production origin is
-  `https://my-portfolio-mahimesh.netlify.app`; hosting account settings and
-  live deployment behavior still require direct verification.
+  `https://my-portfolio-mahimesh.netlify.app`. The Phase 8.6 merge's Netlify
+  check remained queued and the production URL returned HTTP 401 during
+  read-only verification; no visibility or security settings were changed.
 
 ## Phase history
 
@@ -114,11 +117,12 @@ docs/                                Architecture, reports, roadmap, screenshots
   Its report records the preparation state at that time. See
   [docs/PHASE_7_REPORT.md](docs/PHASE_7_REPORT.md) and
   [docs/FINAL_DEPLOYMENT_REPORT.md](docs/FINAL_DEPLOYMENT_REPORT.md).
-- Phase 8.1 is under owner review in
-  [PR #8](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/8)
-  from `feature/phase-8.1-premium-hero-redesign`; see
-  [docs/PHASE_8_1_REPORT.md](docs/PHASE_8_1_REPORT.md). It has not been merged
-  and does not start Phase 8.2.
+- Phases 8.1–8.6 are complete and merged through PRs #8–#13. Their reports are
+  in `docs/PHASE_8_1_REPORT.md` through `docs/PHASE_8_6_REPORT.md`.
+- Phase 8.7 final polish and optimization is in progress on
+  `feature/phase-8.7-final-polish-optimization`; see
+  [docs/PHASE_8_7_REPORT.md](docs/PHASE_8_7_REPORT.md). It is not merged or
+  publicly launched.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
 [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), and
