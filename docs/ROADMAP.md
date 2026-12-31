@@ -220,3 +220,12 @@ Deferred to Phase 8.7:
 - [x] Document the results in `docs/PHASE_9_4_REPORT.md`
 - [ ] Publish the feature PR, verify required checks, and obtain owner merge approval
 - [ ] Verify the merged main CI and live Netlify deployment without changing the plan, visibility, or security settings
+
+## Phase 9.5 — Mobile coding constellation motion
+
+- [x] Restore upright technology-label orbit animations on touch devices
+- [x] Fit badges throughout the orbit on narrow and landscape layouts
+- [x] Preserve reduced-motion preferences and disable touch parallax and decorative motion
+- [x] Verify 36 touch viewport/theme combinations and local quality gates
+- [ ] Verify PR checks and obtain owner approval before merge
+- [ ] Verify post-merge CI and live Netlify production
