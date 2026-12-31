@@ -206,5 +206,6 @@ Deferred to Phase 8.7:
 - [x] Capture desktop/mobile homepage and Education screenshots in both themes under `docs/screenshots/phase-8-7/`
 - [x] Run Lighthouse against local production preview: desktop and mobile Performance, Accessibility, Best Practices, and SEO scores are 100 each
 - [x] Finish `npm ci`, typecheck, lint, format check, tests, production build, and `npm audit`; document results in `docs/PHASE_8_7_REPORT.md`, README, and this roadmap
-- [ ] Push the feature branch, open a PR targeting `main`, and verify all required CI checks
+- [x] Push the feature branch, open [PR #14](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/14) targeting `main`, and verify both required `Quality checks`, Netlify header/redirect checks, neutral Pages changed status, and successful Deploy Preview on the implementation commit
+- [ ] Verify all required checks again after the final report update
 - [ ] Wait for owner approval before merging or public launch; preserve security and Netlify visibility, and send no real contact email
