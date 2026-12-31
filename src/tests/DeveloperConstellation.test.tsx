@@ -59,8 +59,8 @@ describe("developer constellation", () => {
     expect(constellation.style.getPropertyValue("--pointer-y")).toBe("-7.0px");
   });
 
-  it("stays static for touch and reduced-motion interactions", () => {
-    setMotionPreference(true);
+  it("does not move the core or glow in response to touch even when motion is enabled", () => {
+    setMotionPreference(false);
     render(<DeveloperConstellation />);
     const constellation = screen.getByRole("img", {
       name: /Interactive coding constellation/,
@@ -68,6 +68,19 @@ describe("developer constellation", () => {
     mockConstellationBounds(constellation);
 
     movePointer(constellation, "touch");
+
+    expect(constellation.style.getPropertyValue("--pointer-x")).toBe("");
+    expect(constellation.style.getPropertyValue("--pointer-y")).toBe("");
+  });
+
+  it("does not move the core or glow when reduced motion is requested", () => {
+    setMotionPreference(true);
+    render(<DeveloperConstellation />);
+    const constellation = screen.getByRole("img", {
+      name: /Interactive coding constellation/,
+    });
+    mockConstellationBounds(constellation);
+
     movePointer(constellation, "mouse");
 
     expect(constellation.style.getPropertyValue("--pointer-x")).toBe("");
