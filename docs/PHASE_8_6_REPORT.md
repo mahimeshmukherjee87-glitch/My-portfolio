@@ -61,7 +61,8 @@ sizes in both themes:
 
 ## Delivery
 
-The branch targets `main`. PR creation and required GitHub CI verification are
-recorded in the final delivery status after the branch is pushed. The work is
-not merged. Do not send a real contact email, change Netlify visibility, or
-start Phase 8.7 without a separate owner request.
+[PR #13](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/13)
+targets `main` and is open for owner review. Required GitHub CI checks are being
+verified on the current PR head. The work is not merged. Do not send a real
+contact email, change Netlify visibility, or start Phase 8.7 without a separate
+owner request.

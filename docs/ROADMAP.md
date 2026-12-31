@@ -191,5 +191,6 @@ Deferred to Phase 8.7:
 - [x] Verify desktop, tablet, and mobile in both themes; keyboard navigation, reduced motion, mocked Formspree success/failure, and browser console
 - [x] Capture Contact and Footer screenshots at desktop and mobile sizes in both themes under `docs/screenshots/phase-8-6/`
 - [x] Complete `docs/PHASE_8_6_REPORT.md`
-- [ ] Push the feature branch, create a PR targeting `main`, and verify all required CI checks
+- [x] Push `feature/phase-8.6-premium-contact-footer` and create [PR #13](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/13) targeting `main`
+- [ ] Verify all required PR CI checks on the latest commit
 - [ ] Wait for owner approval before merging; preserve Netlify visibility and security policies, send no real contact email, and do not start Phase 8.7
