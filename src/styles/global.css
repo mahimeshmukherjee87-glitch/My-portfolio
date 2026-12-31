@@ -1223,6 +1223,11 @@ button.button {
   color: var(--primary);
 }
 
+.project-tech-icon {
+  flex: 0 0 auto;
+  color: var(--primary);
+}
+
 .experience-list {
   max-width: 1040px;
   margin-inline: auto;
@@ -1418,36 +1423,61 @@ button.button {
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-  margin-top: 1.15rem;
+  align-items: stretch;
+  gap: 1rem;
+  margin-top: 1rem;
 }
 
 .featured-project {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+  grid-template-areas: "visual content";
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: 1.15rem;
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in srgb, var(--primary) 8%, transparent),
+      transparent 22rem
+    ),
+    var(--surface);
   transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.featured-project:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--primary) 34%, var(--line-strong));
+  box-shadow: var(--card-shadow);
 }
 
 .project-card {
+  display: flex;
   min-width: 0;
+  min-height: 100%;
+  flex-direction: column;
   border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--surface);
+  border-radius: 0.95rem;
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in srgb, var(--primary) 7%, transparent),
+      transparent 14rem
+    ),
+    var(--surface);
   transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease,
+    background-color 180ms ease;
 }
 
 .project-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--primary) 29%, var(--line));
   box-shadow: var(--card-shadow);
 }
@@ -1458,94 +1488,113 @@ button.button {
   box-shadow: var(--card-shadow);
 }
 
-.project-gallery-empty {
+.project-architecture-summary {
   position: relative;
   display: flex;
-  min-height: 280px;
+  min-width: 0;
+  min-height: 18rem;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 0.65rem;
-  padding: clamp(1.5rem, 4vw, 3rem);
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
   overflow: hidden;
   background:
     radial-gradient(
-      ellipse at 85% 10%,
-      color-mix(in srgb, var(--accent) 17%, transparent),
-      transparent 15rem
+      ellipse at 85% 0%,
+      color-mix(in srgb, var(--primary) 16%, transparent),
+      transparent 16rem
     ),
-    linear-gradient(
-      155deg,
-      var(--surface-raised),
-      color-mix(in srgb, var(--surface) 84%, #1d2f49)
-    );
+    linear-gradient(150deg, var(--surface-raised), var(--surface));
 }
 
-.project-gallery-empty::after {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  width: min(36%, 9rem);
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--primary) 10%, transparent),
-    transparent 68%
-  );
-  content: "";
-  pointer-events: none;
+.project-architecture-summary-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.project-gallery-empty--compact {
-  min-height: 100%;
-  justify-content: center;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
+.project-architecture-summary-heading > div {
+  min-width: 0;
 }
 
-.project-gallery-empty--compact::after {
-  top: 50%;
-  right: 12%;
-  transform: translateY(-50%);
-}
-
-.project-gallery-mark {
-  z-index: 1;
-  display: grid;
-  width: 3rem;
-  height: 3rem;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--line));
-  border-radius: 0.9rem;
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
-  color: var(--primary);
-}
-
-.project-gallery-empty > .mono-label,
-.project-gallery-empty h2,
-.project-gallery-note {
-  position: relative;
-  z-index: 1;
+.project-architecture-summary-heading > div > .mono-label {
   margin: 0;
-}
-
-.project-gallery-empty > .mono-label {
   color: var(--accent);
 }
 
-.project-gallery-empty h2 {
-  max-width: 24ch;
-  font-size: clamp(1.35rem, 2.5vw, 2.1rem);
-  font-weight: 620;
-  letter-spacing: -0.045em;
-  line-height: 1.25;
+.project-gallery-mark {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--primary) 34%, var(--line));
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--primary);
 }
 
-.project-gallery-note {
-  max-width: 35ch;
+.project-architecture-summary-heading h2 {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 620;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+
+.project-architecture-track {
+  display: grid;
+  gap: 0.48rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-architecture-step {
+  display: grid;
+  grid-template-columns: 1.6rem 2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.48rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 17%, var(--line));
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
+.project-architecture-index {
+  color: var(--primary);
+  font-size: 0.57rem;
+}
+
+.project-architecture-icon {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--accent);
+}
+
+.project-architecture-label {
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.project-architecture-note {
+  max-width: 42ch;
+  margin: auto 0 0;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.65rem;
+  line-height: 1.55;
+}
+
+.project-architecture-summary--compact {
+  min-height: 100%;
+  justify-content: center;
+  gap: 1.15rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .project-gallery {
@@ -1583,12 +1632,25 @@ button.button {
 }
 
 .featured-project-content {
+  grid-area: content;
   min-width: 0;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.4rem, 3vw, 2.35rem);
+}
+
+.featured-project > .project-architecture-summary,
+.featured-project > .project-gallery {
+  grid-area: visual;
 }
 
 .project-content {
+  display: flex;
   height: 100%;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
   padding: 1.2rem;
 }
 
@@ -1615,8 +1677,8 @@ button.button {
 
 .featured-project h3 {
   max-width: 27ch;
-  margin-top: 0.75rem;
-  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  margin-top: 0.85rem;
+  font-size: clamp(1.55rem, 2.45vw, 2.15rem);
 }
 
 .featured-project-meta {
@@ -1648,15 +1710,15 @@ button.button {
 }
 
 .project-description {
-  margin: 0.65rem 0 0;
+  margin: 0.7rem 0 0;
   color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.75;
+  font-size: 0.77rem;
+  line-height: 1.7;
 }
 
 .featured-project .project-description {
   max-width: 62ch;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
 }
 
 .project-card-features,
@@ -1698,7 +1760,12 @@ button.button {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-top: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.featured-project .project-actions {
+  margin-top: 0;
 }
 
 .case-study-page {
@@ -1732,8 +1799,8 @@ button.button {
 
 .case-study-header {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(270px, 0.88fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.92fr);
+  align-items: stretch;
   gap: clamp(2rem, 5vw, 4rem);
   margin-top: clamp(2rem, 5vw, 4rem);
 }
@@ -1751,7 +1818,7 @@ button.button {
 .project-not-found h1 {
   max-width: 20ch;
   margin: 0.5rem 0 0;
-  font-size: clamp(2rem, 4.7vw, 3.5rem);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
   font-weight: 650;
   letter-spacing: -0.06em;
   line-height: 1.08;
@@ -1771,18 +1838,23 @@ button.button {
   max-width: 64ch;
   margin: 1rem 0 0;
   color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.8;
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
+
+.case-study-title-block > .project-tech {
+  margin-top: 1.15rem;
 }
 
 .case-study-title-block .project-actions {
-  margin-top: 1.4rem;
+  margin-top: 0.3rem;
 }
 
 .case-study-content {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0.9rem;
   margin-top: clamp(3rem, 6vw, 5rem);
 }
 
@@ -1791,7 +1863,20 @@ button.button {
   padding: clamp(1.15rem, 2.5vw, 1.75rem);
   border: 1px solid var(--line);
   border-radius: 0.95rem;
-  background: var(--surface);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in srgb, var(--primary) 6%, transparent),
+      transparent 14rem
+    ),
+    var(--surface);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.case-study-panel:hover {
+  border-color: color-mix(in srgb, var(--primary) 24%, var(--line));
 }
 
 .case-study-panel > .mono-label {
@@ -1801,7 +1886,7 @@ button.button {
 
 .case-study-panel h2 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   font-weight: 620;
   letter-spacing: -0.035em;
   line-height: 1.4;
@@ -1823,15 +1908,48 @@ button.button {
 }
 
 .architecture-layer {
+  display: flex;
   min-width: 0;
-  padding: 0.8rem;
+  min-height: 100%;
+  flex-direction: column;
+  padding: 0.9rem;
   border: 1px solid var(--line);
   border-radius: 0.65rem;
   background: color-mix(in srgb, var(--surface-raised) 65%, transparent);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.architecture-layer:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--primary) 34%, var(--line));
+}
+
+.architecture-layer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.architecture-layer-index {
+  color: var(--accent);
+}
+
+.architecture-layer-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--line));
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+  color: var(--primary);
 }
 
 .architecture-layer h3 {
-  margin: 0;
+  margin: 0.7rem 0 0;
   color: var(--primary);
   font-size: 0.7rem;
   font-weight: 650;
@@ -1840,6 +1958,30 @@ button.button {
 .architecture-layer p {
   margin-top: 0.4rem;
   font-size: 0.66rem;
+}
+
+.case-study-panel--overview {
+  grid-column: span 7;
+}
+
+.case-study-panel--problem {
+  grid-column: span 5;
+}
+
+.case-study-panel--architecture,
+.case-study-panel--features {
+  grid-column: 1 / -1;
+}
+
+.case-study-panel--detail,
+.case-study-panel--status {
+  grid-column: span 6;
+}
+
+.case-study-panel--detail .mono-label,
+.case-study-panel--status > .mono-label {
+  margin: 0 0 0.45rem;
+  color: var(--accent);
 }
 
 .case-study-list,
@@ -2523,7 +2665,7 @@ button.button {
   }
 
   .case-study-architecture {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .education-grid {
@@ -2705,12 +2847,31 @@ button.button {
     grid-template-columns: 1fr;
   }
 
-  .featured-project .project-gallery-empty {
-    min-height: 240px;
+  .featured-project {
+    grid-template-areas:
+      "content"
+      "visual";
   }
 
   .case-study-content {
     grid-template-columns: 1fr;
+  }
+
+  .case-study-panel--overview,
+  .case-study-panel--problem,
+  .case-study-panel--detail,
+  .case-study-panel--status,
+  .case-study-panel--architecture,
+  .case-study-panel--features {
+    grid-column: 1 / -1;
+  }
+
+  .case-study-architecture {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-project .project-architecture-summary {
+    min-height: 17rem;
   }
 
   .education-list {
@@ -2926,7 +3087,10 @@ button.button {
 
 @media (prefers-reduced-motion: reduce) {
   .about-bento-card:hover,
-  .skill-card:hover {
+  .skill-card:hover,
+  .project-card:hover,
+  .featured-project:hover,
+  .architecture-layer:hover {
     transform: none;
   }
 

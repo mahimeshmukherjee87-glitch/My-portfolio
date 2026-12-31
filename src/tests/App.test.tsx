@@ -414,12 +414,18 @@ describe("portfolio preview", async () => {
     expect(within(workSyncCard).getByText("Mongoose")).toBeTruthy();
     expect(within(workSyncCard).getByText("MongoDB transactions")).toBeTruthy();
     expect(within(workSyncCard).getByText("Responsive dashboard shell")).toBeTruthy();
+    expect(workSyncCard.querySelectorAll(".project-tech-icon").length).toBeGreaterThan(0);
+    expect(
+      within(workSyncCard).getByRole("list", {
+        name: "WorkSync AI — Team Collaboration Platform architecture layers",
+      }),
+    ).toBeTruthy();
     expect(
       screen.getByRole("link", { name: "Source code for Bank Transaction System" }),
     ).toBeTruthy();
   });
 
-  it("renders the featured project and three text-first cards with deep case-study links", async () => {
+  it("renders the featured project before its architecture overview and links to each case study", async () => {
     await renderApp();
 
     const section = screen.getByRole("region", {
@@ -428,6 +434,23 @@ describe("portfolio preview", async () => {
     expect(projects).toHaveLength(4);
     expect(section.querySelector(".featured-project")).toBeTruthy();
     expect(section.querySelectorAll(".project-card")).toHaveLength(3);
+    expect(
+      section
+        .querySelector(".featured-project")
+        ?.firstElementChild?.classList.contains("featured-project-content"),
+    ).toBe(true);
+    const featuredContent = section.querySelector<HTMLElement>(".featured-project-content");
+    if (!featuredContent) throw new Error("Expected featured project details");
+    expect(
+      within(featuredContent).getByRole("list", {
+        name: "WorkSync AI — Team Collaboration Platform technologies",
+      }),
+    ).toBeTruthy();
+    expect(
+      within(featuredContent).getByRole("link", {
+        name: "View case study for WorkSync AI — Team Collaboration Platform",
+      }),
+    ).toBeTruthy();
     expect(
       within(section).getByRole("heading", {
         name: "WorkSync AI — Team Collaboration Platform",
@@ -444,9 +467,17 @@ describe("portfolio preview", async () => {
       ).toBe(project.caseStudyUrl);
     }
     expect(within(section).queryByRole("img")).toBeNull();
+    expect(within(section).getAllByText("ARCHITECTURE OVERVIEW")).toHaveLength(1);
     expect(
-      within(section).getByText("No approved project screenshots were supplied."),
+      within(section).getByText(
+        "A concise view of the verified technologies and system layers.",
+      ),
     ).toBeTruthy();
+    expect(within(section).queryByText(/owner-approved project screenshots/i)).toBeNull();
+    for (const project of projects.filter((entry) => entry.status === "Not specified")) {
+      const card = section.querySelector(`[aria-labelledby="${project.id}-title"]`);
+      expect(card?.querySelector(".project-status")).toBeNull();
+    }
   });
 
   it("shows repository actions only for publicly available repositories and hides all unverified demos", async () => {
@@ -507,17 +538,36 @@ describe("portfolio preview", async () => {
     ).toBeNull();
   });
 
-  it("renders all four case-study routes with truthful screenshot fallbacks and project status", async () => {
+  it("renders all four case studies with architecture overviews and only verified status badges", async () => {
     for (const project of projects) {
       cleanup();
       window.history.replaceState(null, "", project.caseStudyUrl ?? "/");
       const { unmount } = await renderApp();
 
       expect(screen.getByRole("heading", { level: 1, name: project.name })).toBeTruthy();
-      expect(screen.getByText(`Project status: ${project.status}`)).toBeTruthy();
+      if (project.status && project.status !== "Not specified") {
+        expect(screen.getByText(`Project status: ${project.status}`)).toBeTruthy();
+      } else {
+        expect(screen.queryByText(/Project status:/)).toBeNull();
+      }
+      expect(screen.getAllByText("ARCHITECTURE OVERVIEW").length).toBeGreaterThan(0);
+      expect(screen.queryByText(/owner-approved project screenshots/i)).toBeNull();
+      expect(screen.getByRole("heading", { name: "Project Overview" })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Problem Statement" })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Technical Architecture" })).toBeTruthy();
+      expect(screen.getByRole("heading", { name: "Implemented Features" })).toBeTruthy();
       expect(
-        screen.getByText("No approved project screenshots were supplied."),
+        screen.getByRole("heading", { name: "Current Development Status" }),
       ).toBeTruthy();
+      const technologyList = screen.getByRole("list", {
+        name: `${project.name} technology stack`,
+      });
+      expect(technologyList.querySelectorAll(".project-tech-icon")).toHaveLength(
+        project.technologies.length,
+      );
+      for (const layer of project.caseStudy?.architecture ?? []) {
+        expect(screen.getByRole("heading", { name: layer.label })).toBeTruthy();
+      }
       expect(screen.queryByRole("img", { name: /project preview/i })).toBeNull();
       expect(screen.queryByRole("link", { name: /Live demo for/ })).toBeNull();
       unmount();

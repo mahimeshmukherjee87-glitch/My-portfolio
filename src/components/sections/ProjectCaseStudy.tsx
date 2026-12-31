@@ -5,6 +5,7 @@ import { Container } from "../common/Container";
 import { ProjectActions } from "./ProjectActions";
 import { ProjectGallery } from "./ProjectGallery";
 import { ProjectTechnologyList } from "./ProjectTechnologyList";
+import { getProjectArchitectureIcon } from "./projectIcons";
 
 interface ProjectCaseStudyProps {
   project: PortfolioProject;
@@ -20,7 +21,11 @@ function CaseStudyList({ title, items }: CaseStudyListProps) {
   const headingId = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-heading`;
 
   return (
-    <section aria-labelledby={headingId} className="case-study-panel">
+    <section
+      aria-labelledby={headingId}
+      className="case-study-panel case-study-panel--detail"
+    >
+      <p className="mono-label">PROJECT NOTES</p>
       <h2 id={headingId}>{title}</h2>
       <ul className="case-study-list">
         {items.map((item) => (
@@ -39,7 +44,11 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
   }
 
   return (
-    <section aria-labelledby={`${project.id}-case-study-title`} className="case-study-page">
+    <section
+      aria-labelledby={`${project.id}-case-study-title`}
+      className="case-study-page"
+      id={`case-study-${project.id}`}
+    >
       <Container>
         <nav aria-label="Breadcrumb" className="case-study-breadcrumb">
           <a href="/#projects">
@@ -53,7 +62,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           <div className="case-study-title-block">
             <p className="mono-label">PROJECT CASE STUDY</p>
             <h1 id={`${project.id}-case-study-title`}>{project.name}</h1>
-            {project.status ? (
+            {project.status && project.status !== "Not specified" ? (
               <p className="case-study-status">
                 <BriefcaseBusiness aria-hidden="true" size={15} />
                 <span>Project status: {project.status}</span>
@@ -72,16 +81,16 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
         <div className="case-study-content">
           <section
             aria-labelledby="case-study-overview-heading"
-            className="case-study-panel"
+            className="case-study-panel case-study-panel--overview"
           >
-            <p className="mono-label">01 / CONTEXT</p>
+            <p className="mono-label">01 / PROJECT CONTEXT</p>
             <h2 id="case-study-overview-heading">Project Overview</h2>
             <p>{caseStudy.overview}</p>
           </section>
 
           <section
             aria-labelledby="case-study-problem-heading"
-            className="case-study-panel"
+            className="case-study-panel case-study-panel--problem"
           >
             <p className="mono-label">02 / PROBLEM</p>
             <h2 id="case-study-problem-heading">Problem Statement</h2>
@@ -90,25 +99,40 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
           <section
             aria-labelledby="case-study-architecture-heading"
-            className="case-study-panel"
+            className="case-study-panel case-study-panel--architecture"
           >
             <p className="mono-label">03 / SYSTEM DESIGN</p>
             <h2 id="case-study-architecture-heading">Technical Architecture</h2>
             <div className="case-study-architecture">
-              {caseStudy.architecture.map((layer) => (
-                <article className="architecture-layer" key={layer.label}>
-                  <h3>{layer.label}</h3>
-                  <p>{layer.detail}</p>
-                </article>
-              ))}
+              {caseStudy.architecture.map((layer, index) => {
+                const Icon = getProjectArchitectureIcon(layer.label);
+
+                return (
+                  <article className="architecture-layer" key={layer.label}>
+                    <div className="architecture-layer-top">
+                      <span
+                        aria-hidden="true"
+                        className="architecture-layer-index mono-label"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span aria-hidden="true" className="architecture-layer-icon">
+                        <Icon size={17} strokeWidth={1.8} />
+                      </span>
+                    </div>
+                    <h3>{layer.label}</h3>
+                    <p>{layer.detail}</p>
+                  </article>
+                );
+              })}
             </div>
           </section>
 
           <section
             aria-labelledby="case-study-features-heading"
-            className="case-study-panel"
+            className="case-study-panel case-study-panel--features"
           >
-            <p className="mono-label">04 / DELIVERY</p>
+            <p className="mono-label">04 / VERIFIED CAPABILITIES</p>
             <h2 id="case-study-features-heading">Implemented Features</h2>
             <ul className="case-study-feature-grid">
               {caseStudy.implementedFeatures.map((feature) => (
@@ -130,7 +154,10 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
             title="Testing and Verification"
           />
 
-          <section aria-labelledby="case-study-status-heading" className="case-study-panel">
+          <section
+            aria-labelledby="case-study-status-heading"
+            className="case-study-panel case-study-panel--status"
+          >
             <p className="mono-label">CURRENT STATE</p>
             <h2 id="case-study-status-heading">Current Development Status</h2>
             <p>{caseStudy.currentDevelopmentStatus}</p>

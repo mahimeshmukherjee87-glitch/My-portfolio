@@ -158,9 +158,24 @@ The owner supplied `https://my-portfolio-mahimesh.netlify.app` as the production
 - [x] Run typecheck, lint, format check, tests, production build, and dependency audit
 - [x] Push the feature branch, create PR #11 targeting `main`, and verify both Quality checks and Netlify header/redirect CI checks; Pages changed was neutral
 - [x] Receive owner authorization to merge PR #11 after required checks pass; keep Netlify visibility/security unchanged and do not start Phase 8.5
-- [ ] Merge under repository protections, synchronize `main` with `origin/main`, verify post-merge CI/Netlify status, and confirm a clean working tree
+- [x] Merge PR #11 as `c7e06e327cadc30b1d40a87c8b36b334c71fffc6`, verify post-merge CI, and synchronize clean local `main` with `origin/main`; the production URL returned HTTP 401 and Netlify's deployment API had no record for this commit
 
 Deferred to Phase 8.7:
 
 - [ ] Reduce unnecessary whitespace in the mobile education cards
 - [ ] Improve the active navigation indicator for the Education section
+
+## Phase 8.5 — Premium project showcase and case studies
+
+- [x] Verify main CI and synchronize with `origin/main` at `c7e06e327cadc30b1d40a87c8b36b334c71fffc6`; create `feature/phase-8.5-premium-project-showcase`
+- [x] Redesign WorkSync AI as the flagship and Bank Transaction System, Music Streaming Backend, and Imagify as responsive project cards
+- [x] Add technology and architecture icons, restrained hover feedback, stronger project hierarchy, and concise verified descriptions
+- [x] Redesign all four case-study pages while retaining verified architecture, features, status, and technology records
+- [x] Keep only public verified repository links and omit unavailable demos; do not expose WorkSync AI source or change its repository visibility
+- [x] Use text-first architecture summaries because no owner-approved project screenshots are available; do not fabricate product screens or metrics
+- [x] Preserve routing, prerendered SEO, security configuration, themes, reduced-motion behavior, and contact functionality
+- [x] Run all quality checks and verify all four direct routes and refreshes at desktop, tablet, and mobile sizes in both themes
+- [x] Capture the Projects section and all four case-study pages in dark/light desktop/mobile screenshots under `docs/screenshots/phase-8-5/`
+- [x] Prepare `docs/PHASE_8_5_REPORT.md`
+- [x] Push the feature branch, open PR #12 targeting `main`, and verify both Quality checks, Netlify header/redirect checks, and a successful Deploy Preview; Pages changed was neutral
+- [ ] Wait for owner approval before merging; keep Netlify visibility/security unchanged and do not start Phase 8.6

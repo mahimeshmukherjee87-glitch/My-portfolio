@@ -11,11 +11,10 @@ interface FeaturedProjectProps {
 export function FeaturedProject({ project }: FeaturedProjectProps) {
   return (
     <article aria-labelledby={`${project.id}-title`} className="featured-project">
-      <ProjectGallery compact project={project} />
       <div className="featured-project-content">
         <div className="featured-project-meta">
           <p className="mono-label">FEATURED WORK / 01</p>
-          {project.status ? (
+          {project.status && project.status !== "Not specified" ? (
             <span className="project-status">
               <BriefcaseBusiness aria-hidden="true" size={13} /> {project.status}
             </span>
@@ -39,6 +38,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
         />
         <ProjectActions featured project={project} />
       </div>
+      <ProjectGallery compact project={project} />
     </article>
   );
 }
