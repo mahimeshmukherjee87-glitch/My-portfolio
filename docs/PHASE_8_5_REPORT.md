@@ -2,13 +2,13 @@
 
 ## Status
 
-Implementation is on `feature/phase-8.5-premium-project-showcase`, based on
-Phase 8.4 merge `c7e06e327cadc30b1d40a87c8b36b334c71fffc6`. Main CI passed
-before branch creation. The Phase 8.1 hero and later approved sections remain
-intact. No dependencies, Netlify visibility, security policies, or WorkSync AI
-repository settings were changed. [PR #12](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/12)
-is open. Polished implementation commit `41a6ca48cd4f089969f6d486beb43809fbc903a3`
-passed the required checks. Do not merge before owner approval.
+Phase 8.5 was implemented on `feature/phase-8.5-premium-project-showcase`,
+based on Phase 8.4 merge `c7e06e327cadc30b1d40a87c8b36b334c71fffc6`. The
+reviewed changes were merged through [PR #12](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/12)
+as `a225fe469300872b670b71998851ed4d048b39e7`. Main CI passed after the merge,
+and local `main` was synchronized with `origin/main` before Phase 8.6 began.
+No dependencies, Netlify visibility, security policies, or WorkSync AI
+repository settings were changed.
 
 ## Projects
 
@@ -76,8 +76,7 @@ are stored in [`docs/screenshots/phase-8-5/`](screenshots/phase-8-5/).
 
 ## Delivery
 
-PR #12 targets `main`. GitHub reports both `Quality checks` runs passed on
-commit `41a6ca48cd4f089969f6d486beb43809fbc903a3`; Netlify redirect and header
-checks passed, Pages changed was neutral, and Deploy Preview succeeded. GitHub
-reported the PR mergeable. The PR remains open for owner approval. Keep Netlify
-visibility and security policies unchanged, and do not start Phase 8.6.
+PR #12 was merged into `main` as `a225fe469300872b670b71998851ed4d048b39e7`
+after its required checks passed. Post-merge main CI passed. Production-site
+verification was not available in this phase; Netlify visibility and security
+policies remain unchanged.
