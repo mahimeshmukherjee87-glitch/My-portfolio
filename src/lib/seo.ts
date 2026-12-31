@@ -54,7 +54,10 @@ export function getPageMetadata(pathname: string, siteUrl?: string): PageMetadat
     : route.type === "not-found"
       ? "The requested project case study could not be found. Browse Mahimesh Mukherjee’s software projects."
       : `${profile.name} is a ${profile.title.toLowerCase()} based in ${profile.location}.`;
-  const canonicalUrl = siteUrl ? absoluteUrl(siteUrl, pathname) : null;
+  // Netlify serves prerendered directory indexes at trailing-slash URLs.
+  // Use the preferred route, not the incoming alias, to avoid canonicalizing to a redirect.
+  const canonicalPath = route.type === "home" ? "/" : project?.caseStudyUrl;
+  const canonicalUrl = canonicalPath ? absoluteUrl(siteUrl, canonicalPath) : null;
   const imageUrl =
     siteUrl && profile.photoUrl ? absoluteUrl(siteUrl, profile.photoUrl) : null;
   const person = personStructuredData(siteUrl);

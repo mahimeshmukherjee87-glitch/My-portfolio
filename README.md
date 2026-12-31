@@ -76,9 +76,10 @@ docs/                                Architecture, reports, roadmap, screenshots
 - Responsive navigation for Home, About, Skills, Experience, Projects,
   Education, and Contact; saved dark/light themes, visible keyboard focus,
   Escape support for the mobile menu, and reduced-motion handling.
-- Four project case studies at `/projects/worksync-ai`,
-  `/projects/bank-transaction-system`,
-  `/projects/music-streaming-backend`, and `/projects/imagify`.
+- Four project case studies at `/projects/worksync-ai/`,
+  `/projects/bank-transaction-system/`,
+  `/projects/music-streaming-backend/`, and `/projects/imagify/`. The
+  extensionless variants without a trailing slash remain supported.
 - Unique prerendered route metadata, Open Graph and Twitter metadata,
   `Person`/`CreativeWork` structured data, and a valid `robots.txt`.
 - System font fallbacks instead of Google Fonts requests. Gallery images load
