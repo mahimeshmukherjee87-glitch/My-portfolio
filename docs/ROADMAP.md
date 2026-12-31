@@ -192,5 +192,5 @@ Deferred to Phase 8.7:
 - [x] Capture Contact and Footer screenshots at desktop and mobile sizes in both themes under `docs/screenshots/phase-8-6/`
 - [x] Complete `docs/PHASE_8_6_REPORT.md`
 - [x] Push `feature/phase-8.6-premium-contact-footer` and create [PR #13](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/13) targeting `main`
-- [ ] Verify all required PR CI checks on the latest commit
+- [x] Verify both required GitHub `Quality checks`, Netlify header/redirect checks, neutral Pages changed status, and successful Deploy Preview
 - [ ] Wait for owner approval before merging; preserve Netlify visibility and security policies, send no real contact email, and do not start Phase 8.7
