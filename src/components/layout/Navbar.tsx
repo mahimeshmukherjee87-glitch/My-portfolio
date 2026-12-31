@@ -17,6 +17,7 @@ export function Navbar({ theme, onThemeChange, isCaseStudyPage = false }: Navbar
   const [activeHref, setActiveHref] = useState("#home");
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const navigationRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const nextTheme = theme === "dark" ? "light" : "dark";
 
@@ -46,6 +47,9 @@ export function Navbar({ theme, onThemeChange, isCaseStudyPage = false }: Navbar
 
   useEffect(() => {
     if (!menuOpen) return;
+
+    // A scrollable landscape menu should start at Home whenever it reopens.
+    if (navigationRef.current) navigationRef.current.scrollTop = 0;
 
     function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -149,6 +153,7 @@ export function Navbar({ theme, onThemeChange, isCaseStudyPage = false }: Navbar
           aria-label="Main navigation"
           className={`nav-links${menuOpen ? " is-open" : ""}`}
           id="site-navigation"
+          ref={navigationRef}
         >
           {navigationItems.map((item) => (
             <a

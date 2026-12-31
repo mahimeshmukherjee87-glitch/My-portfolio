@@ -57,13 +57,13 @@
 }
 
 html {
-  min-width: 320px;
+  min-width: 0;
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   margin: 0;
   background:
     radial-gradient(
@@ -2910,11 +2910,16 @@ button.button {
     right: 1.25rem;
     left: 1.25rem;
     display: flex;
-    min-height: auto;
+    min-height: 0;
+    max-height: calc(100vh - 84px);
+    max-height: calc(100dvh - 84px);
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     padding: 0.45rem;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
     border: 1px solid var(--line-strong);
     border-radius: 0.85rem;
     background: var(--surface);
@@ -2939,7 +2944,8 @@ button.button {
 
   .nav-links a {
     display: flex;
-    min-height: 0;
+    min-height: 44px;
+    flex-shrink: 0;
     padding: 0.72rem 0.75rem;
     border-radius: 0.5rem;
     font-size: 0.82rem;
@@ -3094,7 +3100,20 @@ button.button {
     @apply px-4;
   }
 
+  .nav-shell {
+    gap: 0.75rem;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .nav-actions {
+    flex-shrink: 0;
+  }
+
   .brand-name {
+    min-width: 0;
     max-width: 10.5rem;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3226,6 +3245,115 @@ button.button {
 
   .contact-form-card {
     padding: 1.1rem;
+  }
+}
+
+/* Touch-friendly targets also cover wide phones in landscape. */
+@media (max-width: 720px), (pointer: coarse) {
+  .theme-toggle,
+  .menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .button,
+  .hero-socials a,
+  .footer-navigation a,
+  .footer-socials a,
+  .footer-back-to-top {
+    min-height: 44px;
+  }
+
+  .hero-socials a,
+  .footer-navigation a {
+    display: inline-flex;
+    min-width: 44px;
+    align-items: center;
+  }
+
+  .footer-navigation {
+    gap: 0.2rem 1rem;
+  }
+
+  .contact-field input,
+  .contact-field select,
+  .contact-field textarea {
+    font-size: 1rem;
+  }
+
+  .contact-field input,
+  .contact-field select {
+    min-height: 48px;
+  }
+
+  .contact-field label {
+    font-size: 0.82rem;
+  }
+
+  .contact-form-submit-row .button {
+    min-height: 48px;
+  }
+}
+
+/* Keep the constellation and cards readable on narrow outer foldable screens. */
+@media (max-width: 360px) {
+  .brand-name {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    text-overflow: clip;
+    line-height: 1.25;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.1rem, 12.5vw, 2.75rem);
+  }
+
+  .hero-layout,
+  .about-bento-grid,
+  .skills-grid,
+  .education-grid,
+  .projects-grid,
+  .featured-project,
+  .case-study-header,
+  .case-study-content,
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .constellation-core {
+    width: 34%;
+    gap: 0.25rem;
+  }
+
+  .constellation-core__icon {
+    width: 2.2rem;
+    border-radius: 0.6rem;
+  }
+
+  .constellation-core__icon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .constellation-core__eyebrow,
+  .constellation-core__caption {
+    font-size: 0.45rem;
+  }
+
+  .constellation-label {
+    min-height: 2rem;
+    gap: 0.25rem;
+    padding: 0.3rem 0.35rem;
+  }
+
+  .constellation-label svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  .footer-bottom {
+    flex-wrap: wrap;
   }
 }
 
