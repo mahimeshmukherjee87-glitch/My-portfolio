@@ -178,4 +178,19 @@ Deferred to Phase 8.7:
 - [x] Capture the Projects section and all four case-study pages in dark/light desktop/mobile screenshots under `docs/screenshots/phase-8-5/`
 - [x] Prepare `docs/PHASE_8_5_REPORT.md`
 - [x] Push the feature branch, open PR #12 targeting `main`, and verify both Quality checks, Netlify header/redirect checks, and a successful Deploy Preview; Pages changed was neutral
-- [ ] Wait for owner approval before merging; keep Netlify visibility/security unchanged and do not start Phase 8.6
+- [x] Receive owner authorization, merge PR #12 as `a225fe469300872b670b71998851ed4d048b39e7`, verify post-merge main CI, and synchronize local `main` with `origin/main`
+
+## Phase 8.6 — Premium Contact & Footer Redesign
+
+- [x] Create `feature/phase-8.6-premium-contact-footer` from synchronized `main` after verifying PR #12 merge and passing main CI
+- [x] Redesign Contact with a responsive two-column layout, verified email/GitHub/LinkedIn channels, resume link, and refined contact form
+- [x] Preserve Formspree endpoint validation, honeypot spam protection, existing field validation, and submission behavior
+- [x] Add accessible focus states and animated validation, loading, success, and error feedback; respect reduced-motion preferences
+- [x] Redesign the responsive footer with section navigation, verified social links, copyright, and Back to Top navigation
+- [x] Run typecheck, lint, format check, tests (45), production build, and `npm audit` (0 vulnerabilities)
+- [x] Verify desktop, tablet, and mobile in both themes; keyboard navigation, reduced motion, mocked Formspree success/failure, and browser console
+- [x] Capture Contact and Footer screenshots at desktop and mobile sizes in both themes under `docs/screenshots/phase-8-6/`
+- [x] Complete `docs/PHASE_8_6_REPORT.md`
+- [x] Push `feature/phase-8.6-premium-contact-footer` and create [PR #13](https://github.com/mahimeshmukherjee87-glitch/My-portfolio/pull/13) targeting `main`
+- [x] Verify both required GitHub `Quality checks`, Netlify header/redirect checks, neutral Pages changed status, and successful Deploy Preview
+- [ ] Wait for owner approval before merging; preserve Netlify visibility and security policies, send no real contact email, and do not start Phase 8.7

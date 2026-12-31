@@ -135,9 +135,10 @@ describe("portfolio preview", async () => {
   it("marks the active navigation link and closes the menu with Escape", async () => {
     await renderApp();
 
-    expect(screen.getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBe(
-      "location",
-    );
+    const navigation = screen.getByRole("navigation", { name: "Main navigation" });
+    expect(
+      within(navigation).getByRole("link", { name: "Home" }).getAttribute("aria-current"),
+    ).toBe("location");
     expect(document.querySelector(".nav-active-indicator")).not.toBeNull();
     expect(document.querySelector(".scroll-progress-track")).not.toBeNull();
 
@@ -145,7 +146,7 @@ describe("portfolio preview", async () => {
     menuButton.focus();
     fireEvent.click(menuButton);
     expect(document.activeElement).toBe(menuButton);
-    const firstNavigationLink = screen.getByRole("link", { name: "Home" });
+    const firstNavigationLink = within(navigation).getByRole("link", { name: "Home" });
     expect(
       menuButton.compareDocumentPosition(firstNavigationLink) &
         Node.DOCUMENT_POSITION_FOLLOWING,
@@ -346,19 +347,26 @@ describe("portfolio preview", async () => {
     expect(pdf.subarray(0, 5).toString("ascii")).toBe("%PDF-");
   });
 
-  it("shows centralized contact details, social links, and the accessible message form", async () => {
+  it("shows the contact channels and accessible message form", async () => {
     vi.stubEnv("VITE_CONTACT_FORM_ENDPOINT", "");
     await renderApp();
 
-    const contact = screen.getByRole("region", { name: "Have a good problem to solve?" });
-    expect(within(contact).getByText(profile.name)).toBeTruthy();
-    expect(within(contact).getByText(profile.email)).toBeTruthy();
+    const contact = screen.getByRole("region", { name: "Let’s build something useful." });
+    expect(
+      within(contact)
+        .getByRole("link", { name: `Email ${profile.email}` })
+        .getAttribute("href"),
+    ).toBe(`mailto:${profile.email}`);
     expect(within(contact).getByText(profile.location)).toBeTruthy();
     expect(
-      within(contact).getByRole("link", { name: "LinkedIn profile" }).getAttribute("href"),
+      within(contact)
+        .getByRole("link", { name: /LinkedIn\s*Professional profile/ })
+        .getAttribute("href"),
     ).toBe(profile.linkedInUrl);
     expect(
-      within(contact).getByRole("link", { name: "GitHub profile" }).getAttribute("href"),
+      within(contact)
+        .getByRole("link", { name: /GitHub\s*Code and repositories/ })
+        .getAttribute("href"),
     ).toBe(profile.githubUrl);
     for (const label of ["Full name", "Email address", "Subject", "Message"]) {
       expect(within(contact).getByLabelText(label)).toBeTruthy();
@@ -367,6 +375,47 @@ describe("portfolio preview", async () => {
       within(contact).getByRole("link", { name: "Download Resume" }).getAttribute("href"),
     ).toBe(profile.resumeUrl);
     expect(within(contact).getByText(/delivery is not configured yet/i)).toBeTruthy();
+  });
+
+  it("renders footer navigation, social links, and a back-to-top action", async () => {
+    await renderApp();
+
+    const footer = screen.getByRole("contentinfo");
+    const footerNavigation = within(footer).getByRole("navigation", {
+      name: "Footer navigation",
+    });
+    for (const [label, href] of [
+      ["Home", "#home"],
+      ["About", "#about"],
+      ["Skills", "#skills"],
+      ["Experience", "#experience"],
+      ["Projects", "#projects"],
+      ["Contact", "#contact"],
+    ]) {
+      expect(
+        within(footerNavigation).getByRole("link", { name: label }).getAttribute("href"),
+      ).toBe(href);
+    }
+
+    const socialLinks = within(footer).getByRole("group", { name: "Social links" });
+    expect(
+      within(socialLinks)
+        .getByRole("link", { name: "GitHub profile" })
+        .getAttribute("href"),
+    ).toBe(profile.githubUrl);
+    expect(
+      within(socialLinks)
+        .getByRole("link", { name: "LinkedIn profile" })
+        .getAttribute("href"),
+    ).toBe(profile.linkedInUrl);
+    expect(
+      within(socialLinks)
+        .getByRole("link", { name: `Email ${profile.email}` })
+        .getAttribute("href"),
+    ).toBe(`mailto:${profile.email}`);
+    expect(
+      within(footer).getByRole("link", { name: "Back to top" }).getAttribute("href"),
+    ).toBe("#home");
   });
 
   it("keeps the profile photo asset available while the hero uses the constellation", async () => {
@@ -523,14 +572,20 @@ describe("portfolio preview", async () => {
       "WorkSync AI — Team Collaboration Platform Case Study",
     );
 
+    const navigation = screen.getByRole("navigation", { name: "Main navigation" });
     for (const label of ["Home", "About", "Skills", "Experience", "Projects", "Contact"]) {
-      expect(screen.getByRole("link", { name: label }).getAttribute("href")).toBe(
-        `/#${label.toLowerCase()}`,
-      );
+      expect(
+        within(navigation).getByRole("link", { name: label }).getAttribute("href"),
+      ).toBe(`/#${label.toLowerCase()}`);
     }
     expect(
       screen.getByRole("link", { name: "Return to Projects" }).getAttribute("href"),
     ).toBe("/#projects");
+    expect(
+      within(screen.getByRole("contentinfo"))
+        .getByRole("link", { name: "Back to top" })
+        .getAttribute("href"),
+    ).toBe("/#home");
     expect(
       screen.queryByRole("link", {
         name: "View case study for WorkSync AI — Team Collaboration Platform",

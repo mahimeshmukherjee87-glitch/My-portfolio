@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
-import { Send } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { LoaderCircle, Send } from "lucide-react";
 import {
   isConfiguredFormspreeEndpoint,
   submitContactMessage,
@@ -25,6 +26,32 @@ const emptyValues: ContactFormValues = {
   message: "",
 };
 
+interface AnimatedFieldErrorProps {
+  id: string;
+  message: string;
+}
+
+function AnimatedFieldError({ id, message }: AnimatedFieldErrorProps) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <AnimatePresence initial={false}>
+      <motion.span
+        animate={{ opacity: 1, y: 0 }}
+        className="contact-field-error"
+        exit={reduceMotion ? undefined : { opacity: 0, y: -3 }}
+        id={id}
+        initial={reduceMotion ? false : { opacity: 0, y: -3 }}
+        key={id}
+        role="alert"
+        transition={{ duration: reduceMotion ? 0 : 0.16, ease: "easeOut" }}
+      >
+        {message}
+      </motion.span>
+    </AnimatePresence>
+  );
+}
+
 function deliveryMessage(result: ContactDeliveryResult): string {
   if (result.ok) return "Thanks, your message was accepted. I’ll follow up soon.";
 
@@ -41,6 +68,7 @@ function deliveryMessage(result: ContactDeliveryResult): string {
 }
 
 export function ContactForm() {
+  const reduceMotion = useReducedMotion();
   const [values, setValues] = useState<ContactFormValues>(emptyValues);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [feedback, setFeedback] = useState<ContactDeliveryResult | null>(null);
@@ -103,7 +131,12 @@ export function ContactForm() {
   }
 
   return (
-    <div className="contact-form-card">
+    <motion.div
+      animate={{ opacity: 1, y: 0 }}
+      className="contact-form-card"
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+      transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.2, 0.7, 0.2, 1] }}
+    >
       <div className="contact-form-heading">
         <div>
           <p className="mono-label">SEND A MESSAGE</p>
@@ -155,9 +188,7 @@ export function ContactForm() {
               value={values.name}
             />
             {errors.name ? (
-              <span className="contact-field-error" id="contact-name-error" role="alert">
-                {errors.name}
-              </span>
+              <AnimatedFieldError id="contact-name-error" message={errors.name} />
             ) : null}
           </div>
 
@@ -177,9 +208,7 @@ export function ContactForm() {
               value={values.email}
             />
             {errors.email ? (
-              <span className="contact-field-error" id="contact-email-error" role="alert">
-                {errors.email}
-              </span>
+              <AnimatedFieldError id="contact-email-error" message={errors.email} />
             ) : null}
           </div>
 
@@ -206,9 +235,7 @@ export function ContactForm() {
               ))}
             </select>
             {errors.subject ? (
-              <span className="contact-field-error" id="contact-subject-error" role="alert">
-                {errors.subject}
-              </span>
+              <AnimatedFieldError id="contact-subject-error" message={errors.subject} />
             ) : null}
           </div>
 
@@ -226,9 +253,7 @@ export function ContactForm() {
               value={values.message}
             />
             {errors.message ? (
-              <span className="contact-field-error" id="contact-message-error" role="alert">
-                {errors.message}
-              </span>
+              <AnimatedFieldError id="contact-message-error" message={errors.message} />
             ) : null}
             <span className="contact-field-hint">
               {values.message.length}/{contactFieldLimits.message} characters
@@ -236,25 +261,51 @@ export function ContactForm() {
           </div>
         </div>
 
-        {feedback ? (
-          <p
-            className={`contact-form-feedback${feedback.ok ? " is-success" : " is-error"}`}
-            role={feedback.ok ? "status" : "alert"}
-          >
-            {deliveryMessage(feedback)}
-          </p>
-        ) : null}
+        <AnimatePresence initial={false} mode="wait">
+          {feedback ? (
+            <motion.p
+              animate={{ opacity: 1, y: 0 }}
+              className={`contact-form-feedback${feedback.ok ? " is-success" : " is-error"}`}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 5 }}
+              key={feedback.ok ? "success" : feedback.reason}
+              role={feedback.ok ? "status" : "alert"}
+              transition={{ duration: reduceMotion ? 0 : 0.18, ease: "easeOut" }}
+            >
+              {deliveryMessage(feedback)}
+            </motion.p>
+          ) : null}
+        </AnimatePresence>
 
         <div className="contact-form-submit-row">
           <p className="contact-privacy-note">
             Your contact details are used only to respond to this inquiry.
           </p>
           <Button disabled={isSubmitting} type="submit" variant="primary">
-            {isSubmitting ? "Sending…" : "Send message"}
-            {!isSubmitting ? <Send aria-hidden="true" size={15} /> : null}
+            {isSubmitting ? (
+              <>
+                Sending…
+                <motion.span
+                  animate={reduceMotion ? undefined : { rotate: 360 }}
+                  aria-hidden="true"
+                  className="contact-loading-icon"
+                  transition={
+                    reduceMotion
+                      ? undefined
+                      : { duration: 1, ease: "linear", repeat: Infinity }
+                  }
+                >
+                  <LoaderCircle size={15} />
+                </motion.span>
+              </>
+            ) : (
+              <>
+                Send message <Send aria-hidden="true" size={15} />
+              </>
+            )}
           </Button>
         </div>
       </form>
-    </div>
+    </motion.div>
   );
 }

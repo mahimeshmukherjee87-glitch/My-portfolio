@@ -179,6 +179,11 @@ describe("ContactForm", () => {
     await waitFor(() =>
       expect(screen.getByRole("button", { name: "Sending…" })).toBeTruthy(),
     );
+    expect(
+      screen
+        .getByRole("button", { name: "Sending…" })
+        .querySelector(".contact-loading-icon"),
+    ).toBeTruthy();
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("button", { name: "Sending…" }).hasAttribute("disabled")).toBe(
       true,
