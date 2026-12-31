@@ -15,7 +15,7 @@ export function Footer({ isCaseStudyPage = false }: FooterProps) {
         <div className="footer-main">
           <div className="footer-intro">
             <a
-              aria-label={`${profile.name}, home`}
+              aria-label={`M. ${profile.name}`}
               className="footer-brand"
               href={sectionHref + "home"}
             >
@@ -34,6 +34,7 @@ export function Footer({ isCaseStudyPage = false }: FooterProps) {
               ["Skills", "skills"],
               ["Experience", "experience"],
               ["Projects", "projects"],
+              ["Education", "education"],
               ["Contact", "contact"],
             ].map(([label, id]) => (
               <a href={sectionHref + id} key={id}>
